@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+
+html, body {
+  font-family: 'Hiragino Kaku Gothic ProN', 'ヒラギノ角ゴ ProN W3', 'Hiragino Sans', sans-serif;
+  background: #ffffff;
+  color: #1f2a37;
+  -webkit-font-smoothing: antialiased;
+}
+
+.soma-card {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px 0 rgba(0, 0, 0, 0.04);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up { animation: fadeUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }
+
+/* ---------- Bento tile backgrounds (palette, slowly drifting) ---------- */
+.tile-bg { background-size: 200% 200%; animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+
+.tile-sweep {
+  background:
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.18) 0 2px, transparent 2px 7px),
+    linear-gradient(160deg, transparent 38%, #FBFF8C 52%, #62C9C8 66%, #67C1E3 80%, #407FEB 100%);
+  background-size: 200% 200%;
+  clip-path: polygon(0 100%, 0 70%, 40% 50%, 100% 22%, 100% 100%);
+}
+.tile-rise {
+  background: linear-gradient(180deg, transparent 30%, #F5FBFC 45%, #FBFF8C 62%, #67C1E3 82%, #407FEB 100%);
+  background-size: 100% 200%;
+}
+.tile-lines {
+  background:
+    repeating-linear-gradient(135deg, rgba(98,201,200,0.35) 0 1px, transparent 1px 9px),
+    linear-gradient(200deg, #F5FBFC 10%, #67C1E3 70%, #407FEB 100%);
+  background-size: 200% 200%;
+  clip-path: polygon(55% 0, 100% 0, 100% 100%, 0 100%, 0 60%);
+}
+.tile-dots {
+  background:
+    radial-gradient(circle, rgba(64,127,235,0.35) 1px, transparent 1.6px) 0 0 / 14px 14px,
+    radial-gradient(ellipse at 50% 60%, rgba(103,193,227,0.25), transparent 65%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 60%, #000 30%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 50% 60%, #000 30%, transparent 70%);
+}
+.tile-arc {
+  background:
+    radial-gradient(circle at 110% 110%, #407FEB 0%, #67C1E3 22%, #62C9C8 38%, #FBFF8C 55%, transparent 70%);
+  background-size: 200% 200%;
+}
+
+@keyframes pingSoft { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
+.ping-soft { animation: pingSoft 2.4s ease-out infinite; }
+@keyframes wave { 0%,100% { transform: scaleY(0.6); } 50% { transform: scaleY(1); } }
+.wave-bar { transform-origin: bottom; animation: wave 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-bg, .ping-soft, .wave-bar { animation: none; }
+}

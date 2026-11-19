@@ -1,0 +1,160 @@
+// Placeholder "screenshots" of the Soma app, drawn in HTML/CSS.
+// Swap any of these for a real <Image src="/app/xxx.png" /> when screenshots exist.
+
+export function PhoneTap() {
+  return (
+    <div className="w-[230px] rounded-[38px] bg-slate-900 p-3 shadow-2xl">
+      <div className="relative flex h-[440px] flex-col items-center rounded-[28px] bg-white px-5 pt-10">
+        <div className="absolute top-2 h-1.5 w-16 rounded-full bg-slate-200" />
+        <div className="relative flex h-24 w-24 items-center justify-center">
+          <span className="ping-soft absolute inset-0 rounded-full bg-soma-sky/40" />
+          <span className="ping-soft absolute inset-3 rounded-full bg-soma-teal/40 [animation-delay:0.6s]" />
+          <span className="relative h-12 w-12 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff,#67C1E3)]" />
+        </div>
+        <p className="mt-6 text-[12px] tracking-widest text-slate-400">NFC TOKEN</p>
+        <p className="mt-1 text-[15px] text-slate-700">「不安」トークンを検出</p>
+        <p className="mt-6 text-[40px] font-light tracking-wider text-slate-900">3:00</p>
+        <p className="text-[11px] text-slate-400">ソマティック・セッション</p>
+        <div className="mt-6 w-full space-y-2 text-[11px] text-slate-500">
+          <div className="flex justify-between border-b border-slate-100 pb-2"><span>音楽</span><span>呼吸のリズム</span></div>
+          <div className="flex justify-between"><span>記録</span><span className="text-soma-teal">自動</span></div>
+        </div>
+        <div className="mt-auto mb-6 w-full rounded-lg bg-soma-blue py-2.5 text-center text-[12px] text-white">はじめる</div>
+      </div>
+    </div>
+  );
+}
+
+export function SessionPlayer() {
+  const bars = [6, 12, 18, 10, 22, 30, 16, 26, 34, 20, 14, 28, 36, 24, 12, 18, 30, 22, 10, 16, 26, 14, 8, 12];
+  return (
+    <div className="w-[420px] overflow-hidden rounded-xl bg-white shadow-xl ring-1 ring-slate-900/5">
+      <div className="flex items-center gap-1.5 border-b border-slate-100 bg-slate-50/70 px-4 py-3">
+        <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
+        <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
+        <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
+        <span className="mx-auto rounded-full bg-white px-6 py-1 text-[10px] text-slate-400 ring-1 ring-slate-100">app.soma.jp/session</span>
+      </div>
+      <div className="p-6">
+        <p className="text-[13px] font-semibold tracking-wider text-slate-800">SOMA</p>
+        <p className="mt-5 text-[11px] text-slate-400">いまのセッション</p>
+        <p className="mt-1 text-[17px] text-slate-800">肩と首のマイクロムーブメント</p>
+        <div className="mt-6 flex h-12 items-end gap-[5px]">
+          {bars.map((h, i) => (
+            <span
+              key={i}
+              className="wave-bar w-[9px] rounded-full bg-gradient-to-t from-soma-blue to-soma-teal"
+              style={{ height: h + 8, animationDelay: `${i * 0.08}s` }}
+            />
+          ))}
+        </div>
+        <div className="mt-6 h-1.5 w-full rounded-full bg-slate-100">
+          <div className="h-full w-[42%] rounded-full bg-gradient-to-r from-soma-teal to-soma-blue" />
+        </div>
+        <div className="mt-2 flex justify-between text-[10px] text-slate-400"><span>1:16</span><span>3:00</span></div>
+        <div className="mt-6 grid grid-cols-3 gap-2 text-center text-[11px]">
+          {["不安", "根付", "エネルギ"].map((t, i) => (
+            <span key={t} className={`rounded-md py-2 ${i === 0 ? "bg-soma-sky/15 text-soma-blue" : "bg-slate-50 text-slate-500"}`}>{t}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function VitalityMini() {
+  const r = 52;
+  const c = 2 * Math.PI * r;
+  const bars = [20, 28, 24, 34, 30, 40, 36, 46, 38, 52, 44, 58, 50, 62, 56, 70, 60, 66, 74, 68];
+  return (
+    <div className="space-y-4">
+      <div className="rounded-xl bg-white p-5 shadow-lg ring-1 ring-slate-900/5">
+        <p className="text-[12px] text-slate-400">会社活力性スコア</p>
+        <div className="mt-3 flex items-center gap-5">
+          <svg width="128" height="128" viewBox="0 0 128 128" aria-hidden>
+            <defs>
+              <linearGradient id="vring" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#62C9C8" />
+                <stop offset="100%" stopColor="#407FEB" />
+              </linearGradient>
+            </defs>
+            <circle cx="64" cy="64" r={r} stroke="#EEF6F8" strokeWidth="12" fill="none" />
+            <circle cx="64" cy="64" r={r} stroke="url(#vring)" strokeWidth="12" fill="none" strokeLinecap="round"
+              strokeDasharray={c} strokeDashoffset={c * 0.26} transform="rotate(-90 64 64)" />
+            <text x="64" y="70" textAnchor="middle" fontSize="24" fill="#0f172a">74%</text>
+          </svg>
+          <div>
+            <p className="text-[13px] text-slate-700">自律神経バランス</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-soma-teal">安定・回復モード</p>
+          </div>
+        </div>
+      </div>
+      <div className="rounded-xl bg-white p-5 shadow-lg ring-1 ring-slate-900/5">
+        <p className="text-[12px] text-slate-400">過去30日間のセッション数</p>
+        <p className="mt-1 text-[17px] text-slate-800">12,480</p>
+        <div className="mt-4 flex h-28 items-end gap-[6px]">
+          {bars.map((h, i) => (
+            <span key={i} className="flex-1 rounded-sm bg-gradient-to-t from-soma-blue to-soma-sky" style={{ height: `${h + 20}%` }} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function TokensCard() {
+  const t = [
+    { n: "不安", d: "呼吸を整え、心拍をゆるめる", c: "#67C1E3" },
+    { n: "根付", d: "足裏から重心を取り戻す", c: "#62C9C8" },
+    { n: "エネルギ", d: "背骨をほどき、目を覚ます", c: "#FBFF8C" },
+  ];
+  return (
+    <div className="w-[300px] space-y-3">
+      {t.map((x) => (
+        <div key={x.n} className="flex items-center gap-4 rounded-xl bg-white p-4 shadow-lg ring-1 ring-slate-900/5">
+          <span className="h-11 w-11 shrink-0 rounded-full" style={{ background: `radial-gradient(circle at 35% 30%, #fff, ${x.c})` }} />
+          <div>
+            <p className="text-[14px] text-slate-800">{x.n}</p>
+            <p className="text-[11px] text-slate-400">{x.d}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function CheckInChat() {
+  return (
+    <div className="w-[300px] space-y-3 text-[12px] leading-relaxed">
+      <div className="rounded-xl bg-white p-4 text-slate-600 shadow-lg ring-1 ring-slate-900/5">
+        いまの身体の感じに、いちばん近いものは？
+      </div>
+      <div className="ml-8 rounded-xl bg-soma-blue p-4 text-white shadow-lg">肩がこわばっていて、少し焦っています。</div>
+      <div className="rounded-xl bg-white p-4 text-slate-600 shadow-lg ring-1 ring-slate-900/5">
+        ありがとうございます。3分間、肩をほどくセッションを用意しました。評価はしません。
+      </div>
+      <div className="rounded-lg bg-soma-mist py-2.5 text-center text-soma-blue ring-1 ring-soma-sky/30">セッションをはじめる</div>
+    </div>
+  );
+}
+
+export function RoiCard() {
+  return (
+    <div className="w-[300px] rounded-xl bg-white p-5 shadow-lg ring-1 ring-slate-900/5">
+      <p className="text-[12px] text-slate-400">今月回復した生産性</p>
+      <p className="mt-2 bg-gradient-to-r from-soma-teal to-soma-blue bg-clip-text text-[30px] font-light text-transparent">350 時間</p>
+      <p className="bg-gradient-to-r from-soma-teal to-soma-blue bg-clip-text text-[22px] font-light text-transparent">1,200,000 円</p>
+      <svg viewBox="0 0 260 80" className="mt-4 w-full" aria-hidden>
+        <defs>
+          <linearGradient id="roiFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#62C9C8" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#62C9C8" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M0 70 C40 66 60 58 90 52 S150 40 180 26 S230 12 260 8 L260 80 L0 80 Z" fill="url(#roiFill)" />
+        <path d="M0 70 C40 66 60 58 90 52 S150 40 180 26 S230 12 260 8" stroke="#407FEB" strokeWidth="2" fill="none" />
+      </svg>
+      <p className="mt-2 text-[10px] text-slate-400">ケアと昼寝の合計から算出された、予防できた損失</p>
+    </div>
+  );
+}
