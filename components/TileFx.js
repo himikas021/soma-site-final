@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 // Pointer-reactive bento tile surface:
 //  - the tile's gradient background drifts slowly toward the cursor (gentle parallax)
 //  - a large, faint palette glow trails the pointer while hovering
-//  - the content drifts the opposite way (depth); the tile itself never moves
+//  - the tile and its content never move; only the background layers react
 // Everything is heavily eased so it feels calm rather than responsive-twitchy.
 // Writes CSS variables on the tile (no React re-renders). Skipped on touch-only devices and
 // for prefers-reduced-motion, where the tile stays static.
@@ -78,7 +78,7 @@ export default function TileFx({ className = "", bg, soft = false, children }) {
         <div className={`tile-bg absolute inset-0 ${bg}`} />
       </div>
       <div className="tile-spot pointer-events-none absolute inset-0" aria-hidden />
-      {/* Content drifts gently against the background for a layered, depth-y feel. */}
+      {/* Content stays put; only the background layers above react to the pointer. */}
       <div className="tile-content relative h-full">{children}</div>
     </div>
   );

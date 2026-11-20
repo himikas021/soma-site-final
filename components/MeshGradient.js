@@ -104,6 +104,9 @@ void main() {
   col = mix(col, c4, smoothstep(0.42, 0.85, k));
   // Soft white light streaks drifting through.
   col = mix(col, c3, smoothstep(0.45, 0.95, n2) * 0.45);
+  // Softer, airier grade: pull ~20% of the saturation out, then lift toward white ~12%.
+  col = mix(vec3(dot(col, vec3(0.299, 0.587, 0.114))), col, 0.8);
+  col = mix(col, vec3(1.0), 0.12);
   // Fine flow lines, like Stripe's ribbon texture.
   col += 0.025 * sin((d + n1 * 0.04) * uRes.y * 0.9);
   // Film grain (~5%), zero-mean so it adds texture without lifting or washing out the colours.

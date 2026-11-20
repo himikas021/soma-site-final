@@ -98,24 +98,39 @@ html, body {
 }
 @media (prefers-reduced-motion: reduce) { .roi-tile { animation: none; } }
 
-/* Interactive tiles (TileFx): slow, gentle parallax toward the pointer + a large faint glow. */
+/* Interactive tiles (TileFx): only the background reacts to the pointer; the tile and its
+   content never move. All motion is slow and heavily eased so it reads as calm, not twitchy:
+   - the gradient layer drifts a little toward the pointer (eased in JS)
+   - on hover it slowly swells and warms, growing out from where the pointer is
+   - a large, faint palette glow follows the pointer and gently "breathes" */
 .tile-parallax {
-  transform: translate3d(calc(var(--mx, 0) * 9px), calc(var(--my, 0) * 9px), 0);
+  transform: translate3d(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 14px), 0);
   will-change: transform;
 }
+.tile-bg {
+  /* Wrapper overhangs the tile by 24px (-inset-6), so offset the pointer position to match. */
+  transform-origin: calc(var(--px, 50%) + 24px) calc(var(--py, 50%) + 24px);
+  transition: transform 3.2s cubic-bezier(0.22, 1, 0.36, 1), filter 3.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tile-fx:hover .tile-bg { transform: scale(1.08); filter: saturate(1.18) brightness(1.03); }
 .tile-spot {
   opacity: 0;
-  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-  background: radial-gradient(560px circle at var(--px, 50%) var(--py, 50%), rgba(103, 193, 227, 0.2), rgba(251, 255, 140, 0.12) 45%, transparent 72%);
+  transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(620px circle at var(--px, 50%) var(--py, 50%), rgba(103, 193, 227, 0.2), rgba(251, 255, 140, 0.12) 45%, transparent 72%);
+}
+.tile-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--px, 50%) var(--py, 50%), rgba(98, 201, 200, 0.22), transparent 70%);
 }
 .tile-fx:hover .tile-spot { opacity: 1; }
-/* Hover: the tile itself stays fixed; only what's inside it moves (content parallax against
-   the background drift, plus the spotlight). */
-.tile-content {
-  transform: translate3d(calc(var(--mx, 0) * -5px), calc(var(--my, 0) * -5px), 0);
-}
+.tile-fx:hover .tile-spot::after { animation: spotBreathe 7s ease-in-out infinite; }
+@keyframes spotBreathe { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .tile-content { transform: none; }
+  .tile-bg { transition: none; }
+  .tile-fx:hover .tile-bg { transform: none; filter: none; }
 }
 /* Soft, misty edge for the diagonal-cut tile gradients. */
 .tile-soft { filter: blur(22px); }

@@ -1,16 +1,19 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { animate, cubicBezier, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import bg from "@/public/img/soma-cta-bg.jpg";
 
-// Closing CTA band (modelled on the Base44 "Go ahead. Build it yourself." footer CTA), scroll-driven:
-//   1. as the band scrolls in, the headline and the link sit together in the middle
-//   2. scrolling on, they part — headline up, link down — as the image row opens from its centre line
+// Closing CTA band (modelled on the Base44 "Go ahead. Build it yourself." footer CTA):
+//   1. the headline and the link first sit together in the middle of the band
+//   2. once the band is on screen, it waits 0.5 seconds, then they part — headline up, link down —
+//      as the image row opens from its centre line
 //   3. then the tiles fade/scale in one after another
-// Everything is tied to scroll position, so scrolling back reverses it.
-// Background: g2 gradient artwork (public/img/soma-cta-bg.jpg, cropped from Desktop/SVG/g2port.svg).
+// Scrolling away closes it again (texts come back together, pictures disappear); coming back
+// restarts the 0.5-second wait. The band has a FIXED height and its content is vertically centred,
+// so the opening row pushes the two texts apart symmetrically without the band or page resizing.
+// Background: g2 gradient artwork (public/img/soma-cta-bg.jpg, the area visible on the Desktop/SVG/g2port.svg artboard, lightly deepened and saturated; full resolution).
 
 function Handle({ className }) {
   return <span aria-hidden className={`absolute h-[7px] w-[7px] bg-[#0d1b2a] ${className}`} />;
@@ -78,11 +81,15 @@ const GAP = 8;
 const ROW_H = 156;
 const ROW_W = TILES.reduce((sum, t) => sum + t.w, 0) + GAP * (TILES.length - 1);
 
+// Snappy ease-out with a small overshoot, for a bolder, more decisive motion.
+const POP = cubicBezier(0.34, 1.45, 0.64, 1);
+
 function RevealTile({ t, i, progress }) {
   // Tiles appear only once the row is mostly open, staggered left to right.
-  const start = 0.55 + i * 0.07;
-  const opacity = useTransform(progress, [start, start + 0.12], [0, 1]);
-  const scale = useTransform(progress, [start, start + 0.16], [0.82, 1]);
+  // Tiles pop in strictly one after another (each finishes before the next starts).
+  const start = 0.42 + i * 0.11;
+  const opacity = useTransform(progress, [start, start + 0.06], [0, 1]);
+  const scale = useTransform(progress, [start, start + 0.1], [0.6, 1], { ease: POP });
   return (
     <motion.div
       className="overflow-hidden"
@@ -96,18 +103,38 @@ function RevealTile({ t, i, progress }) {
 export default function BuildBand() {
   const ref = useRef(null);
   const reduce = useReducedMotion();
-  // 0 when the band's top reaches the bottom of the screen, 1 when its centre is at screen centre.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
-  const p = useTransform(scrollYProgress, (v) => (reduce ? 1 : v));
-  // Row opening (0 → 1) over the first part of the scroll; the text parts as the row grows.
-  const open = useTransform(p, [0.25, 0.65], [0, 1], { clamp: true });
-  const handles = useTransform(p, [0.55, 0.7], [0, 1]);
+  // Animation progress 0 → 1, played on a timer rather than scrubbed by scroll.
+  const p = useMotionValue(reduce ? 1 : 0);
+  const inView = useInView(ref, { amount: 0.5 });
+
+  useEffect(() => {
+    if (reduce) { p.set(1); return; }
+    let anim;
+    let timer;
+    if (inView) {
+      // Wait 0.5 s after the band comes into view, then play the opening.
+      timer = setTimeout(() => {
+        anim = animate(p, 1, { duration: 1.6, ease: "linear" });
+      }, 500);
+    } else {
+      // Leaving the band: close back up from wherever it is.
+      anim = animate(p, 0, { duration: 1, ease: "linear" });
+    }
+    return () => { clearTimeout(timer); anim?.stop(); };
+  }, [inView, reduce, p]);
+
+  // Row opening (0 → 1) over the first part of the animation; the text parts as the row grows.
+  // Fast and bold: the texts snap apart in ~0.6 s with a slight overshoot.
+  const open = useTransform(p, [0, 0.375], [0, 1], { ease: POP });
+  const handles = useTransform(p, [0.28, 0.42], [0, 1]);
 
   return (
-    <section ref={ref} className="relative overflow-hidden text-[#14bddb]">
-      <Image src={bg} alt="" fill placeholder="blur" sizes="100vw" className="object-cover" />
+    <section ref={ref} className="relative overflow-hidden text-white [text-shadow:0_1px_2px_rgba(13,27,42,0.22),0_0_28px_rgba(13,27,42,0.2)]">
+      {/* unoptimized: serve the full-resolution, high-quality JPG as-is (Next's resize + q75 re-encode
+          visibly softened the gradient). */}
+      <Image src={bg} alt="" fill unoptimized placeholder="blur" className="object-cover" />
 
-      <div className="relative mx-auto flex max-w-[1180px] flex-col items-center px-6 py-24 text-center md:py-28">
+      <div className="relative mx-auto flex h-[560px] max-w-[1180px] flex-col items-center justify-center px-6 text-center sm:h-[620px] md:h-[680px]">
         <h2 className="text-[34px] font-semibold leading-[1.25] tracking-[0.02em] md:text-[56px]">
           さあ、はじめよう。
           <br />
