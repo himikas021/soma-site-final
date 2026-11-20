@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Header from "@/components/Header";
+import ChatWidget from "@/components/ChatWidget";
 
 export default function MarketingLayout({ children }) {
   return (
@@ -6,6 +8,10 @@ export default function MarketingLayout({ children }) {
       <div className="relative z-30 bg-[#0d1b2a] px-6 py-3 text-center text-[14px] text-white/90">
         法定外福利厚生費として導入可能。利用実績に応じたPayPayポイント還元に対応。
         <Link href="/pricing" className="ml-2 font-semibold text-white">詳細を表示 ›</Link>
+      </div>
+      {/* Zero-height sticky rail: header floats over content so the glass blurs what scrolls beneath */}
+      <div className="sticky top-0 z-50 h-0">
+        <Header />
       </div>
       <main className="bg-soma-mist">{children}</main>
       <footer className="border-t border-slate-900/[0.06] bg-white">
@@ -24,6 +30,7 @@ export default function MarketingLayout({ children }) {
         </div>
         <p className="pb-10 text-center text-[12px] tracking-widest text-slate-400">© Soma</p>
       </footer>
+      <ChatWidget />
     </>
   );
 }

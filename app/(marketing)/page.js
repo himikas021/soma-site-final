@@ -1,7 +1,9 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import Bento from "@/components/Bento";
-import CtaBand from "@/components/CtaBand";
+import StoryBand from "@/components/StoryBand";
+import PricingStrip from "@/components/PricingStrip";
+import BuildBand from "@/components/BuildBand";
 
 export default function Home() {
   return (
@@ -18,11 +20,13 @@ export default function Home() {
         </div>
       </Hero>
 
-      <section className="mx-auto max-w-[1180px] px-6 py-24 md:px-16">
+      <section className="mx-auto max-w-[1180px] px-6 py-16 md:px-16">
         <Bento />
       </section>
 
-      <CtaBand />
+      <StoryBand />
+      <PricingStrip />
+      <BuildBand />
     </>
   );
 }

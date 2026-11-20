@@ -29,20 +29,20 @@ html, body {
 @keyframes drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
 
 .tile-sweep {
-  background:
-    repeating-linear-gradient(115deg, rgba(255,255,255,0.18) 0 2px, transparent 2px 7px),
-    linear-gradient(160deg, transparent 38%, #FBFF8C 52%, #62C9C8 66%, #67C1E3 80%, #407FEB 100%);
+  background: linear-gradient(160deg, transparent 38%, #FBFF8C 52%, #62C9C8 66%, #67C1E3 80%, #407FEB 100%);
   background-size: 200% 200%;
   clip-path: polygon(0 100%, 0 70%, 40% 50%, 100% 22%, 100% 100%);
 }
 .tile-rise {
   background: linear-gradient(180deg, transparent 30%, #F5FBFC 45%, #FBFF8C 62%, #67C1E3 82%, #407FEB 100%);
   background-size: 100% 200%;
+  /* Fixed mask (doesn't move with the drift/parallax): the top ~45% of the tile always stays white,
+     colour only rises in from the lower part. */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 42%, #000 72%);
+  mask-image: linear-gradient(180deg, transparent 0%, transparent 42%, #000 72%);
 }
 .tile-lines {
-  background:
-    repeating-linear-gradient(135deg, rgba(98,201,200,0.35) 0 1px, transparent 1px 9px),
-    linear-gradient(200deg, #F5FBFC 10%, #67C1E3 70%, #407FEB 100%);
+  background: linear-gradient(200deg, #F5FBFC 10%, #67C1E3 70%, #407FEB 100%);
   background-size: 200% 200%;
   clip-path: polygon(55% 0, 100% 0, 100% 100%, 0 100%, 0 60%);
 }
@@ -59,6 +59,68 @@ html, body {
   background-size: 200% 200%;
 }
 
+/* ROI tile: one animated variable (--roi-p, 0..1) drives BOTH the gradient's reach and the gauge
+   text colour, so the text turns white exactly while the blue is behind it. Registered with
+   @property so it interpolates smoothly in keyframes. */
+@property --roi-p { syntax: "<number>"; inherits: true; initial-value: 0; }
+.roi-tile { animation: roiTide 18s ease-in-out infinite; }
+@keyframes roiTide {
+  0%, 12% { --roi-p: 0; }
+  45%, 62% { --roi-p: 1; }
+  95%, 100% { --roi-p: 0; }
+}
+.tile-bg.tile-roi {
+  animation: none; /* no background drift: the tide above is the motion */
+  background-size: 100% 100%;
+  background: radial-gradient(circle at 104% 106%,
+    #407FEB calc(var(--roi-p) * 58%),
+    #67C1E3 calc(14% + var(--roi-p) * 56%),
+    #62C9C8 calc(26% + var(--roi-p) * 54%),
+    #FBFF8C calc(40% + var(--roi-p) * 50%),
+    transparent calc(54% + var(--roi-p) * 46%));
+  /* Top-left corner (behind the title) always stays white. */
+  -webkit-mask-image: linear-gradient(140deg, transparent 0%, transparent 30%, #000 58%);
+  mask-image: linear-gradient(140deg, transparent 0%, transparent 30%, #000 58%);
+}
+/* Each line turns white as the blue front (moving from the bottom-right corner) reaches it:
+   the small lines first, then 推定目標, then the big score — 0 = original colour, 1 = white. */
+.roi-ink-sub {
+  --ink: clamp(0, calc((var(--roi-p) - 0.42) / 0.12), 1);
+  color: color-mix(in srgb, #ffffff calc(var(--ink) * 100%), #64748b);
+}
+.roi-ink-accent {
+  --ink: clamp(0, calc((var(--roi-p) - 0.45) / 0.12), 1);
+  color: color-mix(in srgb, #ffffff calc(var(--ink) * 100%), #1ECDCA);
+}
+.roi-ink-main {
+  --ink: clamp(0, calc((var(--roi-p) - 0.74) / 0.12), 1);
+  color: color-mix(in srgb, #ffffff calc(var(--ink) * 100%), #22313a);
+}
+@media (prefers-reduced-motion: reduce) { .roi-tile { animation: none; } }
+
+/* Interactive tiles (TileFx): slow, gentle parallax toward the pointer + a large faint glow. */
+.tile-parallax {
+  transform: translate3d(calc(var(--mx, 0) * 9px), calc(var(--my, 0) * 9px), 0);
+  will-change: transform;
+}
+.tile-spot {
+  opacity: 0;
+  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(560px circle at var(--px, 50%) var(--py, 50%), rgba(103, 193, 227, 0.2), rgba(251, 255, 140, 0.12) 45%, transparent 72%);
+}
+.tile-fx:hover .tile-spot { opacity: 1; }
+/* Hover: the tile itself stays fixed; only what's inside it moves (content parallax against
+   the background drift, plus the spotlight). */
+.tile-content {
+  transform: translate3d(calc(var(--mx, 0) * -5px), calc(var(--my, 0) * -5px), 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile-content { transform: none; }
+}
+/* Soft, misty edge for the diagonal-cut tile gradients. */
+.tile-soft { filter: blur(22px); }
+@media (prefers-reduced-motion: reduce) { .tile-spot { display: none; } }
+
 @keyframes pingSoft { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
 .ping-soft { animation: pingSoft 2.4s ease-out infinite; }
 @keyframes wave { 0%,100% { transform: scaleY(0.6); } 50% { transform: scaleY(1); } }
@@ -66,4 +128,14 @@ html, body {
 
 @media (prefers-reduced-motion: reduce) {
   .tile-bg, .ping-soft, .wave-bar { animation: none; }
+}
+
+/* ---------- Hero: WebGL gradient + teal overlapping headline ---------- */
+/* Overlapping hero text (clip-pathed to the ribbon by HeroFx): deep teal from the brand teal's
+   hue — #1ECDCA itself would vanish on the teal parts of the ribbon. ~5:1 on teal, ~9:1 on yellow. */
+.hero-ink-teal { color: #0b5c5a; }
+/* No-WebGL fallback: static palette wave in the same position as the shader's */
+.mesh-gradient[data-fallback="true"] {
+  background: linear-gradient(120deg, #FFFFFF 0%, #FAFF77 30%, #1ECDCA 60%, #3DC5E6 100%);
+  clip-path: polygon(40% 0, 100% 0, 100% 100%, 86% 100%);
 }

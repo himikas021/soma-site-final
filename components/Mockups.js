@@ -2,24 +2,23 @@
 // Swap any of these for a real <Image src="/app/xxx.png" /> when screenshots exist.
 
 export function PhoneTap() {
+  // Real app prototype recording (public/videos/soma-sample.mp4, 540x1126 H.264, faststart).
+  // The recording includes its own iPhone bezel (screen = x 17–520, y 14–1107 of 540x1126), so the
+  // video is over-sized and offset to push that bezel outside this screen's rounded mask —
+  // otherwise you'd see a phone inside a phone. (108% / 105.4% keep the video's exact aspect.)
   return (
     <div className="w-[230px] rounded-[38px] bg-slate-900 p-3 shadow-2xl">
-      <div className="relative flex h-[440px] flex-col items-center rounded-[28px] bg-white px-5 pt-10">
-        <div className="absolute top-2 h-1.5 w-16 rounded-full bg-slate-200" />
-        <div className="relative flex h-24 w-24 items-center justify-center">
-          <span className="ping-soft absolute inset-0 rounded-full bg-soma-sky/40" />
-          <span className="ping-soft absolute inset-3 rounded-full bg-soma-teal/40 [animation-delay:0.6s]" />
-          <span className="relative h-12 w-12 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff,#67C1E3)]" />
-        </div>
-        <p className="mt-6 text-[12px] tracking-widest text-slate-400">NFC TOKEN</p>
-        <p className="mt-1 text-[15px] text-slate-700">「不安」トークンを検出</p>
-        <p className="mt-6 text-[40px] font-light tracking-wider text-slate-900">3:00</p>
-        <p className="text-[11px] text-slate-400">ソマティック・セッション</p>
-        <div className="mt-6 w-full space-y-2 text-[11px] text-slate-500">
-          <div className="flex justify-between border-b border-slate-100 pb-2"><span>音楽</span><span>呼吸のリズム</span></div>
-          <div className="flex justify-between"><span>記録</span><span className="text-soma-teal">自動</span></div>
-        </div>
-        <div className="mt-auto mb-6 w-full rounded-lg bg-soma-blue py-2.5 text-center text-[12px] text-white">はじめる</div>
+      <div className="relative h-[440px] overflow-hidden rounded-[28px] bg-slate-900">
+        <video
+          className="absolute left-[-3.8%] top-[-2.5%] h-[105.4%] w-[108%] max-w-none object-cover"
+          src="/videos/soma-sample.mp4"
+          poster="/videos/soma-sample-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-label="Somaアプリのデモ"
+        />
       </div>
     </div>
   );
