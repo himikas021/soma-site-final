@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { animate, cubicBezier, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
-import bg from "@/public/img/soma-cta-bg.jpg";
+import bg from "@/public/img/soma-cta-bg.png";
 
 // Closing CTA band (modelled on the Base44 "Go ahead. Build it yourself." footer CTA):
 //   1. the headline and the link first sit together in the middle of the band
@@ -13,7 +13,7 @@ import bg from "@/public/img/soma-cta-bg.jpg";
 // Scrolling away closes it again (texts come back together, pictures disappear); coming back
 // restarts the 0.5-second wait. The band has a FIXED height and its content is vertically centred,
 // so the opening row pushes the two texts apart symmetrically without the band or page resizing.
-// Background: g2 gradient artwork (public/img/soma-cta-bg.jpg, the area visible on the Desktop/SVG/g2port.svg artboard, lightly deepened and saturated; full resolution).
+// Background: g2 gradient artwork exactly as uploaded (public/img/soma-cta-bg.png: the area visible on the Desktop/SVG/g2port.svg artboard, extracted losslessly with no colour changes; full resolution).
 
 function Handle({ className }) {
   return <span aria-hidden className={`absolute h-[7px] w-[7px] bg-[#0d1b2a] ${className}`} />;

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
+import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "@/components/buttons";
 
 export const metadata = { title: "料金体系 | Soma" };
 
@@ -16,9 +17,9 @@ export default function Pricing() {
         lines={["組織の規模に合わせたプラン"]}
         sub="法定外福利厚生費として導入可能。利用実績に応じたPayPayポイント還元に対応。"
       />
-      <section className="mx-auto grid max-w-[1180px] gap-6 px-6 py-24 md:grid-cols-2 md:px-16">
+      <section className="mx-auto grid max-w-[1180px] gap-6 px-3 py-24 md:grid-cols-2">
         {PLANS.map((p) => (
-          <div key={p.t} className="relative overflow-hidden rounded-[24px] bg-white p-10 shadow-soft ring-1 ring-slate-900/[0.05] md:p-14">
+          <div key={p.t} className="relative overflow-hidden rounded-[24px] bg-white px-5 py-10 shadow-soft ring-1 ring-slate-900/[0.05] md:px-10 md:py-14">
             <div className={`tile-bg ${p.bg} absolute inset-0 opacity-70`} aria-hidden />
             <div className="relative">
               <p className="text-[13px] tracking-[0.2em] text-slate-400">{p.t.toUpperCase()}</p>
@@ -27,11 +28,10 @@ export default function Pricing() {
               <p className="mt-6 text-[16px] leading-relaxed text-slate-600">{p.d}</p>
               <Link
                 href="/demo"
-                className={`mt-12 inline-block rounded-md px-8 py-4 text-[16px] font-semibold transition ${
-                  p.solid ? "bg-soma-blue text-white hover:brightness-110" : "bg-white text-soma-blue ring-1 ring-slate-900/10 hover:bg-slate-50"
-                }`}
+                className={`mt-12 inline-flex h-14 px-8 text-[16px] ${p.solid ? BTN_PRIMARY : `bg-white ${BTN_OUTLINE}`}`}
               >
-                お問い合わせ ›
+                {p.solid && <BtnDot />}
+                お問い合わせ
               </Link>
             </div>
           </div>

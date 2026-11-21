@@ -4,6 +4,10 @@ import Bento from "@/components/Bento";
 import StoryBand from "@/components/StoryBand";
 import PricingStrip from "@/components/PricingStrip";
 import BuildBand from "@/components/BuildBand";
+import AboutSoma from "@/components/AboutSoma";
+import Rv from "@/components/Rv";
+import SectionHeading from "@/components/SectionHeading";
+import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "@/components/buttons";
 
 export default function Home() {
   return (
@@ -15,13 +19,24 @@ export default function Home() {
         sub="音楽とマイクロムーブメントで、自律神経に自然な余白を。"
       >
         <div className="flex flex-wrap gap-4">
-          <Link href="/demo" className="rounded-md bg-soma-blue px-8 py-4 text-[17px] font-semibold text-white transition hover:brightness-110">デモを依頼 ›</Link>
-          <Link href="/pricing" className="rounded-md bg-white px-8 py-4 text-[17px] font-semibold text-soma-blue ring-1 ring-slate-900/10 transition hover:bg-slate-50">料金体系を見る</Link>
+          {/* Same looks as the navbar buttons (components/buttons.js), hero-sized. */}
+          <Link href="/demo" className={`inline-flex h-14 px-8 text-[17px] ${BTN_PRIMARY}`}><BtnDot />デモを依頼</Link>
+          <Link href="/pricing" className={`inline-flex h-14 bg-white/80 px-8 text-[17px] backdrop-blur ${BTN_OUTLINE}`}>料金体系を見る</Link>
         </div>
       </Hero>
 
-      <section className="mx-auto max-w-[1180px] px-6 py-16 md:px-16">
-        <Bento />
+      {/* ABOUT SOMA on a white band (like GO) */}
+      <section id="about" className="scroll-mt-24 bg-white">
+        <div className="mx-auto max-w-[1180px] px-3 pb-24 md:pb-32">
+          <AboutSoma />
+        </div>
+      </section>
+
+      <section id="features" className="mx-auto max-w-[1180px] scroll-mt-24 px-3 py-24">
+        <SectionHeading eyebrow="Somaの機能" title="FEATURES" className="mb-10 md:mb-14" />
+        <Rv type="fade">
+          <Bento />
+        </Rv>
       </section>
 
       <StoryBand />

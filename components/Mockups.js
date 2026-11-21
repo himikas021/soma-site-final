@@ -128,7 +128,7 @@ export function CheckInChat() {
       <div className="rounded-xl bg-white p-4 text-slate-600 shadow-lg ring-1 ring-slate-900/5">
         いまの身体の感じに、いちばん近いものは？
       </div>
-      <div className="ml-8 rounded-xl bg-soma-blue p-4 text-white shadow-lg">肩がこわばっていて、少し焦っています。</div>
+      <div className="ml-8 rounded-xl bg-[#1ECDCA] p-4 text-white shadow-lg">肩がこわばっていて、少し焦っています。</div>
       <div className="rounded-xl bg-white p-4 text-slate-600 shadow-lg ring-1 ring-slate-900/5">
         ありがとうございます。3分間、肩をほどくセッションを用意しました。評価はしません。
       </div>
@@ -154,6 +154,21 @@ export function RoiCard() {
         <path d="M0 70 C40 66 60 58 90 52 S150 40 180 26 S230 12 260 8" stroke="#407FEB" strokeWidth="2" fill="none" />
       </svg>
       <p className="mt-2 text-[10px] text-slate-400">ケアと昼寝の合計から算出された、予防できた損失</p>
+    </div>
+  );
+}
+
+// Body check-in screen (public/img/app-body-checkin.svg, from Desktop/body.svg, 393x852), shown as
+// is on the tile (transparent background, no phone frame), cropped just below the body map.
+export function BodyCheckIn() {
+  return (
+    <div className="relative h-[452px] w-[260px] overflow-hidden">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/img/app-body-checkin.svg"
+        alt="Somaのからだのチェックイン画面。からだのイラストの「あたま」「むね」「かた」「おなか」をタップして感覚を選ぶ"
+        className="absolute left-0 top-[-48px] h-auto w-full max-w-none"
+      />
     </div>
   );
 }

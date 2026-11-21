@@ -21,6 +21,7 @@ const FRAG = `
 precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
+uniform float uShape; // 0 = home hero diagonal wave; 1 = top band with a soft wavy bottom edge
 uniform vec3 c1, c2, c3, c4;
 
 // --- 3D simplex noise (Ashima Arts / Stefan Gustavson, MIT) ---
@@ -87,12 +88,21 @@ void main() {
   // Portrait / phone screens: shift the wave right so it doesn't swallow the headline.
   edge += 0.3 * smoothstep(1.0, 0.5, aspect);
   float d = (p.x - edge) * aspect;          // distance from the wave, in hero-height units
+  vec2 flow = vec2(d, p.y);
+  if (uShape > 0.5) {
+    // Band shape: colour fills from the top down to a slow, rolling wavy edge (~70% of the height),
+    // deepest colour at the top. Flow runs horizontally along the band.
+    float yEdge = 0.70 + 0.07 * sin(p.x * aspect * 1.6 + t * 0.45)
+                + 0.04 * sin(p.x * aspect * 3.1 - t * 0.27 + 1.3);
+    d = (yEdge - p.y) * 1.6;
+    flow = vec2(d, p.x * aspect * 0.55);
+  }
   // Misty, diffused boundary (~30px each side of the wave). Only the diagonal is feathered:
   // nothing fades toward the top/right/bottom, so colour runs cleanly to every outer edge.
   float mask = smoothstep(-0.035, 0.035, d);
 
   // Domain-warped noise flowing along the ribbon.
-  vec2 q = vec2(d, p.y);
+  vec2 q = flow;
   float n1 = snoise(vec3(q * vec2(1.2, 1.6), t * 0.07));
   float n2 = snoise(vec3(q * 2.4 + n1 * 0.7, t * 0.11 + 10.0));
   float k = clamp(d * 1.25 + n1 * 0.2 + n2 * 0.09, 0.0, 1.0);
@@ -104,9 +114,9 @@ void main() {
   col = mix(col, c4, smoothstep(0.42, 0.85, k));
   // Soft white light streaks drifting through.
   col = mix(col, c3, smoothstep(0.45, 0.95, n2) * 0.45);
-  // Softer, airier grade: pull ~20% of the saturation out, then lift toward white ~12%.
-  col = mix(vec3(dot(col, vec3(0.299, 0.587, 0.114))), col, 0.8);
-  col = mix(col, vec3(1.0), 0.12);
+  // Richer grade: push saturation ~25% past the palette, with only a light ~4% lift toward white.
+  col = mix(vec3(dot(col, vec3(0.299, 0.587, 0.114))), col, 1.25);
+  col = mix(col, vec3(1.0), 0.04);
   // Fine flow lines, like Stripe's ribbon texture.
   col += 0.025 * sin((d + n1 * 0.04) * uRes.y * 0.9);
   // Film grain (~5%), zero-mean so it adds texture without lifting or washing out the colours.
@@ -141,7 +151,7 @@ export function edgeX(y, t, aspect) {
   );
 }
 
-export default function MeshGradient({ className = "", onFrame }) {
+export default function MeshGradient({ className = "", onFrame, shape = 0 }) {
   const ref = useRef(null);
   const onFrameRef = useRef(onFrame);
   onFrameRef.current = onFrame;
@@ -178,6 +188,7 @@ export default function MeshGradient({ className = "", onFrame }) {
 
     const uRes = gl.getUniformLocation(prog, "uRes");
     const uTime = gl.getUniformLocation(prog, "uTime");
+    gl.uniform1f(gl.getUniformLocation(prog, "uShape"), shape);
     Object.entries(PALETTE).forEach(([k, hex]) => gl.uniform3fv(gl.getUniformLocation(prog, k), hexToRgb(hex)));
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

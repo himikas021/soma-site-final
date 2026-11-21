@@ -1,9 +1,10 @@
 "use client";
+import { BTN_PRIMARY } from "@/components/buttons";
 export default function PdfButton() {
   return (
     <button
       onClick={() => window.print()}
-      className="print:hidden rounded-md bg-soma-blue px-5 py-3 text-[14px] font-semibold text-white transition hover:brightness-110"
+      className={`print:hidden inline-flex h-12 px-6 text-[14px] ${BTN_PRIMARY}`}
     >
       PDFレポートを出力
     </button>

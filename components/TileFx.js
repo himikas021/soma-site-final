@@ -16,6 +16,7 @@ export default function TileFx({ className = "", bg, soft = false, children }) {
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!el || !fine || reduce) return;
+    el.dataset.live = ""; // enables the pointer-local colour flip in CSS
 
     let raf = 0;
     let last = 0;
@@ -47,11 +48,16 @@ export default function TileFx({ className = "", bg, soft = false, children }) {
       const r = el.getBoundingClientRect();
       cpx = tpx = e.clientX - r.left;
       cpy = tpy = e.clientY - r.top;
+      el.style.setProperty("--rx", `${tpx}px`);
+      el.style.setProperty("--ry", `${tpy}px`);
     };
     const onMove = (e) => {
       const r = el.getBoundingClientRect();
       tpx = e.clientX - r.left;
       tpy = e.clientY - r.top;
+      // Raw (un-eased) pointer position: the colour flip sits exactly under the cursor.
+      el.style.setProperty("--rx", `${tpx.toFixed(1)}px`);
+      el.style.setProperty("--ry", `${tpy.toFixed(1)}px`);
       tx = (tpx / r.width) * 2 - 1;
       ty = (tpy / r.height) * 2 - 1;
       kick();
@@ -76,6 +82,10 @@ export default function TileFx({ className = "", bg, soft = false, children }) {
           never pulls white in from the tile's own borders. */}
       <div className={`tile-parallax absolute -inset-6 ${soft ? "tile-soft" : ""}`} aria-hidden>
         <div className={`tile-bg absolute inset-0 ${bg}`} />
+        {/* Same gradient, colour-dodged onto the tile in a circle under the pointer. */}
+        <div className="tile-flip absolute inset-0">
+          <div className={`tile-bg tile-bg-flip absolute inset-0 ${bg}`} />
+        </div>
       </div>
       <div className="tile-spot pointer-events-none absolute inset-0" aria-hidden />
       {/* Content stays put; only the background layers above react to the pointer. */}

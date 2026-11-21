@@ -9,15 +9,15 @@ import HeroFx from "./HeroFx";
 
 export default function Hero(props) {
   const { large = false } = props;
-  const frame = `mx-auto w-full max-w-[1180px] border-x border-slate-900/[0.06] px-6 md:px-16 ${
+  const frame = `mx-auto w-full max-w-[1180px] px-8 md:px-[52px] ${
     large ? "flex flex-1 flex-col justify-center py-12" : "pb-28 pt-16 md:pt-20"
   }`;
 
   return (
     <section
       className={`relative overflow-hidden bg-white pt-[88px] ${
-        // large: hero fills the rest of the first screen below the announcement bar (45px)
-        large ? "flex min-h-[calc(100svh-45px)] flex-col" : ""
+        // large: hero fills the first screen
+        large ? "flex min-h-[100svh] flex-col" : ""
       }`}
     >
       {/* 1. base copy (in flow — sets the height) */}

@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
 import gradient from "@/public/img/soma-gradient.jpg";
+import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "./buttons";
 
 // Stripe-style band: copy on the white left, a short employee ↔ Soma exchange floating on the gradient right.
 export default function StoryBand() {
   return (
-    <section id="story" className="scroll-mt-0 border-y border-slate-900/[0.06] bg-white">
-      <div className="mx-auto max-w-[1180px] border-x border-slate-900/[0.06] px-6 py-16 md:px-16">
+    <section id="story" className="scroll-mt-0 bg-white">
+      <div className="mx-auto max-w-[1180px] px-3 py-16">
         <Reveal>
           <div className="relative min-h-[460px] overflow-hidden rounded-[24px] ring-1 ring-slate-900/[0.06] md:min-h-[520px]">
             <Image
@@ -24,7 +25,7 @@ export default function StoryBand() {
               className="absolute inset-0 bg-[linear-gradient(100deg,#fff_0%,#fff_22%,rgba(255,255,255,0.6)_40%,rgba(255,255,255,0)_58%)] max-md:bg-[linear-gradient(180deg,#fff_0%,#fff_38%,rgba(255,255,255,0)_70%)]"
             />
 
-            <div className="relative grid h-full gap-12 p-8 md:grid-cols-[3fr_2fr] md:p-12">
+            <div className="relative grid h-full gap-12 px-5 py-8 md:grid-cols-[3fr_2fr] md:px-10 md:py-12">
               <div className="max-w-[640px]">
                 <h2 className="text-[24px] font-normal leading-[1.6] tracking-[0.06em] text-slate-900 md:text-[30px]">
                   休むことに、許可はいらない。
@@ -34,9 +35,9 @@ export default function StoryBand() {
                 </h2>
                 <Link
                   href="/concept"
-                  className="mt-10 inline-block rounded-md bg-white/80 px-7 py-4 text-[15px] font-semibold text-soma-blue ring-1 ring-soma-blue/30 backdrop-blur transition hover:bg-white"
+                  className={`mt-10 inline-flex h-14 bg-white/80 px-8 text-[15px] backdrop-blur ${BTN_OUTLINE}`}
                 >
-                  ソマのストーリーを読む ›
+                  ソマのストーリーを読む
                 </Link>
               </div>
 

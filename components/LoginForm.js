@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "./buttons";
 
 const field =
   "mt-2 w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-[15px] outline-none transition focus:border-soma-blue focus:ring-4 focus:ring-soma-blue/10";
@@ -41,7 +42,7 @@ export default function LoginForm() {
       </div>
       <button
         disabled={busy}
-        className="w-full rounded-md bg-soma-blue py-4 text-[16px] font-semibold text-white transition hover:brightness-110 disabled:opacity-60"
+        className={`flex h-14 w-full justify-center text-[16px] disabled:opacity-60 ${BTN_PRIMARY}`}
       >
         {busy ? "ログイン中…" : "ログイン"}
       </button>
@@ -52,7 +53,7 @@ export default function LoginForm() {
       <button
         type="button"
         onClick={() => router.push("/dashboard")}
-        className="w-full rounded-md bg-white py-4 text-[15px] font-semibold text-slate-800 ring-1 ring-slate-200 transition hover:bg-slate-50"
+        className={`flex h-14 w-full justify-center bg-white text-[15px] ${BTN_OUTLINE}`}
       >
         SSO（SAML）でログイン
       </button>

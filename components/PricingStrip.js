@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "./buttons";
 
 // Stripe-style one-line pricing summary that leads into the closing CTA.
 export default function PricingStrip() {
   return (
-    <section className="mx-auto flex max-w-[1180px] flex-col gap-8 px-6 py-16 md:flex-row md:items-end md:justify-between md:px-16">
+    <section className="mx-auto flex max-w-[1180px] flex-col gap-8 px-8 py-16 md:flex-row md:items-end md:justify-between md:px-[52px]">
       <div>
         <h2 className="text-[26px] font-normal tracking-[0.06em] text-slate-900 md:text-[32px]">
           会社が導入して、従業員は無料。
@@ -14,9 +15,10 @@ export default function PricingStrip() {
       </div>
       <Link
         href="/pricing"
-        className="shrink-0 self-start rounded-md bg-soma-blue px-8 py-4 text-[16px] font-semibold text-white transition hover:brightness-110 md:self-auto"
+        className={`inline-flex h-14 shrink-0 self-start px-8 text-[16px] md:self-auto ${BTN_PRIMARY}`}
       >
-        料金の詳細はこちら ›
+        <BtnDot />
+        料金の詳細はこちら
       </Link>
     </section>
   );

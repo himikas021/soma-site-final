@@ -1,12 +1,12 @@
 import TileFx from "./TileFx";
-import { PhoneTap, SessionPlayer, TokensCard, CheckInChat } from "./Mockups";
+import { PhoneTap, SessionPlayer, CheckInChat, BodyCheckIn } from "./Mockups";
 import RoiGauge from "./RoiGauge";
 import WeeklyProgress from "./WeeklyProgress";
 
 function Tile({ title, bg, big, soft, className = "", children }) {
   return (
     <TileFx bg={bg} soft={soft} className={className}>
-      <h3 className={`relative z-10 whitespace-pre-line px-8 pt-8 font-normal leading-[1.5] tracking-[0.03em] text-slate-900 ${big ? "text-[22px] lg:text-[30px]" : "text-[22px] lg:text-[24px]"}`}>
+      <h3 className={`relative z-10 whitespace-pre-line px-5 pt-8 md:px-10 font-normal leading-[1.5] tracking-[0.03em] text-slate-900 ${big ? "text-[22px] lg:text-[30px]" : "text-[22px] lg:text-[24px]"}`}>
         {title}
       </h3>
       <div className="relative z-10">{children}</div>
@@ -37,8 +37,8 @@ export default function Bento() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
-        <Tile title={"感情別トークンで\n入力の手間はゼロ"} bg="tile-lines" soft className="min-h-[560px]">
-          <div className="flex justify-center px-6 pb-10 pt-16"><TokensCard /></div>
+        <Tile title={"体チェックイン"} bg="tile-lines" soft className="min-h-[560px]">
+          <div className="flex justify-center px-6 pb-10 pt-12"><BodyCheckIn /></div>
         </Tile>
         <Tile title={"評価されない、\n急かされない時間"} bg="tile-dots" className="min-h-[560px]">
           <div className="flex justify-center px-6 pb-10 pt-12"><CheckInChat /></div>

@@ -9,7 +9,15 @@ html, body {
   background: #ffffff;
   color: #1f2a37;
   -webkit-font-smoothing: antialiased;
+  /* Japanese line breaking: wrap only between phrases (bunsetsu), never inside a word, and avoid
+     a lone last character/word on a paragraph's final line. Needs <html lang="ja"> (set in layout).
+     Browsers without support fall back to normal breaking. */
+  word-break: auto-phrase;
+  text-wrap: pretty;
 }
+h1, h2, h3, h4 { text-wrap: balance; }
+/* Numbers, labels and buttons: never wrap mid-label. */
+button, .whitespace-nowrap { text-wrap: nowrap; }
 
 .soma-card {
   background: #fff;
@@ -25,16 +33,24 @@ html, body {
 @media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }
 
 /* ---------- Bento tile backgrounds (palette, slowly drifting) ---------- */
-.tile-bg { background-size: 200% 200%; animation: drift 14s ease-in-out infinite alternate; }
-@keyframes drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+/* Seamless loop: the gradient travels a circle (one registered angle, linear, 0 -> 360deg), so
+   there is no stop-and-reverse and the end of each cycle is identical to the start.
+   `div.tile-bg` out-specifies the per-tile `background:` shorthands below, which would otherwise
+   reset background-position. The hover colour-flip copy runs the same animation in sync. */
+@property --drift { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.tile-bg { background-size: 200% 200%; animation: drift 20s linear infinite; }
+div.tile-bg {
+  background-position: calc(50% + 50% * cos(var(--drift))) calc(50% + 50% * sin(var(--drift)));
+}
+@keyframes drift { to { --drift: 360deg; } }
 
 .tile-sweep {
-  background: linear-gradient(160deg, transparent 38%, #FBFF8C 52%, #62C9C8 66%, #67C1E3 80%, #407FEB 100%);
+  background: linear-gradient(160deg, transparent 38%, #FBFF8C 50%, #1ECDCA 62%, #67C1E3 76%, #407FEB 90%, #1ECDCA 100%);
   background-size: 200% 200%;
   clip-path: polygon(0 100%, 0 70%, 40% 50%, 100% 22%, 100% 100%);
 }
 .tile-rise {
-  background: linear-gradient(180deg, transparent 30%, #F5FBFC 45%, #FBFF8C 62%, #67C1E3 82%, #407FEB 100%);
+  background: linear-gradient(180deg, transparent 30%, #F5FBFC 45%, #FBFF8C 60%, #1ECDCA 74%, #67C1E3 86%, #407FEB 100%);
   background-size: 100% 200%;
   /* Fixed mask (doesn't move with the drift/parallax): the top ~45% of the tile always stays white,
      colour only rises in from the lower part. */
@@ -42,7 +58,8 @@ html, body {
   mask-image: linear-gradient(180deg, transparent 0%, transparent 42%, #000 72%);
 }
 .tile-lines {
-  background: linear-gradient(200deg, #F5FBFC 10%, #67C1E3 70%, #407FEB 100%);
+  background: linear-gradient(200deg, #F5FBFC 0%, #8FE3D6 22%, #1ECDCA 42%, #67C1E3 62%, #407FEB 80%, #1ECDCA 100%);
+  /* Distinct stops (not a near-flat teal) so the 200% drift is clearly visible. */
   background-size: 200% 200%;
   clip-path: polygon(55% 0, 100% 0, 100% 100%, 0 100%, 0 60%);
 }
@@ -55,7 +72,7 @@ html, body {
 }
 .tile-arc {
   background:
-    radial-gradient(circle at 110% 110%, #407FEB 0%, #67C1E3 22%, #62C9C8 38%, #FBFF8C 55%, transparent 70%);
+    radial-gradient(circle at 110% 110%, #1ECDCA 0%, #62C9C8 22%, #67C1E3 38%, #FBFF8C 55%, transparent 70%);
   background-size: 200% 200%;
 }
 
@@ -73,9 +90,10 @@ html, body {
   animation: none; /* no background drift: the tide above is the motion */
   background-size: 100% 100%;
   background: radial-gradient(circle at 104% 106%,
-    #407FEB calc(var(--roi-p) * 58%),
-    #67C1E3 calc(14% + var(--roi-p) * 56%),
-    #62C9C8 calc(26% + var(--roi-p) * 54%),
+    #407FEB calc(var(--roi-p) * 26%),
+    #1ECDCA calc(8% + var(--roi-p) * 50%),
+    #62C9C8 calc(16% + var(--roi-p) * 54%),
+    #8FE3D6 calc(26% + var(--roi-p) * 54%),
     #FBFF8C calc(40% + var(--roi-p) * 50%),
     transparent calc(54% + var(--roi-p) * 46%));
   /* Top-left corner (behind the title) always stays white. */
@@ -110,9 +128,34 @@ html, body {
 .tile-bg {
   /* Wrapper overhangs the tile by 24px (-inset-6), so offset the pointer position to match. */
   transform-origin: calc(var(--px, 50%) + 24px) calc(var(--py, 50%) + 24px);
-  transition: transform 3.2s cubic-bezier(0.22, 1, 0.36, 1), filter 3.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 3.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* Hover: the gradient gently swells; the complementary-colour flip is local to the pointer (below). */
 .tile-fx:hover .tile-bg { transform: scale(1.08); filter: saturate(1.18) brightness(1.03); }
+/* Pointer-local colour dodge: a copy of the tile's gradient (same shape and transparency) is
+   colour-dodged onto the tile through a soft circle that sits exactly under the cursor (--rx/--ry,
+   raw from TileFx), so the colours there blow out into a bright, luminous glow (blue -> cyan-white,
+   teal -> mint, yellow -> near white). The circle grows in on hover and shrinks away on leave.
+   Its position is offset for the 24px wrapper overhang and the parallax shift so it stays under
+   the cursor. The blend sits on the masked wrapper (a mask isolates its children, so blending the
+   inner layer would have nothing to dodge against). */
+@property --flip-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.tile-flip {
+  --flip-r: 0px;
+  --fx: calc(var(--rx, -999px) + 24px - var(--mx, 0) * 14px);
+  --fy: calc(var(--ry, -999px) + 24px - var(--my, 0) * 14px);
+  -webkit-mask-image: radial-gradient(circle var(--flip-r) at var(--fx) var(--fy), #000 40%, transparent 100%);
+  mask-image: radial-gradient(circle var(--flip-r) at var(--fx) var(--fy), #000 40%, transparent 100%);
+  mix-blend-mode: color-dodge;
+  transition: --flip-r 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Hidden with visibility, not display: display:none pauses the copy's drift animation, so it would
+   start later than the original and its pattern (e.g. the dot grid) would sit offset = doubled dots. */
+.tile-fx:not([data-live]) .tile-flip { visibility: hidden; }
+.tile-fx[data-live]:hover .tile-flip { --flip-r: 170px; }
+/* The dodge copy keeps the tile's own colours (no hue change). */
+.tile-bg.tile-bg-flip,
+.tile-fx:hover .tile-bg.tile-bg-flip { filter: saturate(1.15); }
 .tile-spot {
   opacity: 0;
   transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1);
@@ -154,3 +197,100 @@ html, body {
   background: linear-gradient(120deg, #FFFFFF 0%, #FAFF77 30%, #1ECDCA 60%, #3DC5E6 100%);
   clip-path: polygon(40% 0, 100% 0, 100% 100%, 86% 100%);
 }
+
+/* ---------- Concept page: presenteeism stats + soft particle blob (PresenteeismBlob) ---------- */
+/* Brand-gradient hairline on the stats row's borders; its centre (--ax) follows the cursor. */
+/* --ax is set on the card by PresenteeismBlob and inherited here; don't redeclare it on this rule
+   (a local --ax would override the inherited value and freeze the gradient). */
+.stat-accent {
+  background: linear-gradient(90deg,
+    transparent calc(var(--ax, 22%) - 20%),
+    #1ECDCA calc(var(--ax, 22%) - 7%),
+    #3DC5E6 calc(var(--ax, 22%) + 5%),
+    transparent calc(var(--ax, 22%) + 20%));
+  opacity: 0.85;
+}
+
+/* ---------- Scroll reveals (components/Rv.js), GO-style: slow, eased, staggered ---------- */
+html { scroll-behavior: smooth; }
+.rv { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+.rv-fade { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1.1s var(--ease) var(--d, 0s), transform 1.1s var(--ease) var(--d, 0s); }
+.rv-fade.is-in { opacity: 1; transform: none; }
+.rv-line { transform: scaleX(0); transform-origin: left center; transition: transform 1.2s var(--ease) var(--d, 0s); }
+.rv-line.is-in { transform: scaleX(1); }
+.rv-wipe .rv-mask { clip-path: inset(0 100% 0 0); transition: clip-path 1.4s var(--ease) var(--d, 0s); }
+.rv-wipe.from-right .rv-mask { clip-path: inset(0 0 0 100%); }
+.rv-wipe.is-in .rv-mask { clip-path: inset(0 0 0 0); }
+.rv-wipe .rv-zoom { transform: scale(1.12); transition: transform 2.2s var(--ease) var(--d, 0s); }
+.rv-wipe.is-in .rv-zoom { transform: none; }
+/* Characters slide up out of a mask; the wrapper clips them until they arrive. */
+.rv-chars { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.rv-chars .ch, .rv-chars .word { display: inline-block; transform: translate3d(0, 110%, 0); transition: transform 1s var(--ease); transition-delay: calc(var(--d, 0s) + var(--i, 0) * 0.045s); }
+.rv-chars.is-in .ch, .rv-chars.is-in .word { transform: none; }
+/* Lines fade up one after another. */
+.rv-lines .ln { display: block; opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--d, 0s) + var(--i, 0) * 0.07s); }
+.rv-lines.is-in .ln { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv-fade, .rv-line, .rv-wipe .rv-mask, .rv-wipe .rv-zoom, .rv-chars .ch, .rv-chars .word, .rv-lines .ln { opacity: 1; transform: none; clip-path: none; transition: none; }
+}
+
+/* ---------- Concept pillars (components/ConceptPillars.js): icon motion ---------- */
+/* Played once when the card reveals (.rv.is-in). No hover animation. */
+@keyframes heartBeat { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.14); } 40% { transform: scale(0.96); } 60% { transform: scale(1.08); } }
+@keyframes barGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes plantGrow { 0% { transform: scale(0.3) rotate(-10deg); opacity: 0; } 70% { transform: scale(1.06) rotate(2deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes plantSway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+.ico-heart { transform-origin: 50% 60%; }
+/* 成長: the baseline draws, then the bars rise one after another in ascending order. */
+.ico-bars .bar, .ico-bars .base { transform-box: view-box; }
+.ico-bars .bar { transform-origin: 0 151.26px; }
+.ico-bars .base { transform-origin: 15px 0; }
+@keyframes baseDraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ico-sprout .plant { transform-origin: 50% 100%; transform-box: fill-box; }
+.rv.is-in .ico-heart { animation: heartBeat 1.2s ease-in-out 0.4s both; }
+.rv.is-in .ico-bars .base { animation: baseDraw 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
+.rv.is-in .ico-bars .bar { animation: barGrow 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) both; animation-delay: calc(0.7s + var(--b, 0) * 0.22s); }
+.rv.is-in .ico-sprout .plant { animation: plantGrow 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+.rv-line.\!origin-center { transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .ico-heart, .ico-bars .bar, .ico-bars .base, .ico-sprout .plant { animation: none !important; }
+}
+
+
+/* ---------- Footer (components/Footer.js): slowly flowing gradient ---------- */
+.footer-flow {
+  background: linear-gradient(120deg, #2BB8BF, #3FB0D9, #4A8FE8, #3FB0D9, #62C9C8, #2BB8BF);
+  background-size: 300% 300%;
+  animation: footerFlow 18s ease-in-out infinite;
+}
+@keyframes footerFlow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.footer-glow-a { animation: footerGlowA 14s ease-in-out infinite; }
+.footer-glow-b { animation: footerGlowB 17s ease-in-out infinite; }
+@keyframes footerGlowA { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(260px, 60px); } }
+@keyframes footerGlowB { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-300px, 40px); } }
+@media (prefers-reduced-motion: reduce) { .footer-flow, .footer-glow-a, .footer-glow-b { animation: none; } }
+
+/* ---------- 使い方 step circles (components/HowToUse.js): ring draws a full circle once ---------- */
+.step-ring circle { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.step-ring.is-in circle { animation: ringDraw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards; }
+.step-ring-label { opacity: 0; transition: opacity 0.6s ease 1.2s; }
+.step-ring.is-in .step-ring-label { opacity: 1; }
+@keyframes ringDraw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .step-ring circle { stroke-dashoffset: 0; animation: none !important; }
+  .step-ring-label { opacity: 1; transition: none; }
+}
+
+/* ---------- 使い方 hero banner (components/HowToUse.js): horizontal gradient flow ---------- */
+/* The gradient repeats every 50% of its 200% width, so sliding it one full width loops seamlessly. */
+.howto-flow {
+  background: linear-gradient(90deg,
+    #FBFF8C 0%, #8FE3D6 12.5%, #1ECDCA 25%, #67C1E3 37.5%,
+    #FBFF8C 50%, #8FE3D6 62.5%, #1ECDCA 75%, #67C1E3 87.5%, #FBFF8C 100%);
+  background-size: 200% 100%;
+  animation: howtoFlow 16s linear infinite;
+  opacity: 0.85;
+}
+@keyframes howtoFlow { from { background-position: 0% 50%; } to { background-position: -200% 50%; } }
+@media (prefers-reduced-motion: reduce) { .howto-flow { animation: none; } }

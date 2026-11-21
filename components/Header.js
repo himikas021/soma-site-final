@@ -2,13 +2,36 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, LayoutGroup, useReducedMotion } from "framer-motion";
+import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "./buttons";
+import { motion, AnimatePresence, LayoutGroup, useReducedMotion } from "framer-motion";
 
+// Navbar menus (Japanese versions of: How It Works / For You / For Organizations / Resources).
+// Items without a page yet are listed as 準備中 (no link) so nothing leads to a dead page.
 const NAV = [
-  { href: "/concept", label: "コンセプト" },
-  { href: "/features", label: "機能" },
-  { href: "/pricing", label: "料金体系" },
-  { href: "/login", label: "管理者ログイン" },
+  {
+    id: "how",
+    label: "仕組み",
+    items: [
+      { href: "/concept", label: "コンセプト" },
+      { href: "/features", label: "使い方" },
+    ],
+  },
+  {
+    id: "org",
+    label: "法人の方へ",
+    items: [
+      { href: "/pricing", label: "料金体系" },
+      { href: "/employers", label: "企業・人事ご担当者さまへ" },
+    ],
+  },
+  {
+    id: "res",
+    label: "リソース",
+    items: [
+      { href: "/resources/news", label: "お知らせ" },
+      { href: "/resources/articles", label: "健康コラム" },
+    ],
+  },
 ];
 
 // Clean frosted surface shared by both halves.
@@ -28,19 +51,34 @@ const jelly = {
   ].join(", "),
 };
 
+function Chevron({ open }) {
+  return (
+    <svg
+      width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden
+      className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+    >
+      <path d="M3 4.5 6 7.5 9 4.5" />
+    </svg>
+  );
+}
+
 export default function Header() {
   const path = usePathname();
   const reduce = useReducedMotion();
-  const [hovered, setHovered] = useState(null);
+  const [hovered, setHovered] = useState(null); // menu id under the pointer / focus
+  const [open, setOpen] = useState(null); // menu id whose dropdown is open
 
   const jellySpring = reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 28, mass: 0.8 };
-
-  // Which link wears the jelly bean: hovered one, else the current page.
-  const lit = hovered ?? NAV.find((n) => n.href === path)?.href ?? null;
+  // Menu containing the current page (its label stays #1ECDCA).
+  const current = NAV.find((n) => n.items.some((it) => it.href === path))?.id ?? null;
+  // Which menu wears the jelly bean: hovered one, else the one containing the current page.
+  const lit = hovered ?? current;
 
   return (
     <LayoutGroup>
-      <header className="pointer-events-none mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 pt-4 md:px-6">
+      {/* The navbar is wider than the content frame on purpose (its own margins, up to 1440px). */}
+      <header className="pointer-events-none mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 pt-4 md:px-8">
         {/* Logo pill */}
         <div className={`pointer-events-auto h-[68px] flex-none rounded-full ${surface}`}>
           <Link href="/" aria-label="Soma ホーム" className="flex h-full items-center gap-3 pl-4 pr-5 sm:gap-4 sm:pl-6 sm:pr-7">
@@ -54,11 +92,24 @@ export default function Header() {
 
         {/* Nav pill */}
         <nav className={`pointer-events-auto flex h-[68px] flex-none items-center gap-1 rounded-full p-2 pl-3 ${surface}`}>
-          <ul className="hidden items-center gap-1 text-[15px] md:flex" onMouseLeave={() => setHovered(null)}>
+          <ul
+            className="hidden items-center gap-1 text-[15px] lg:flex"
+            onMouseLeave={() => { setHovered(null); setOpen(null); }}
+          >
             {NAV.map((n) => {
-              const on = lit === n.href;
+              const on = lit === n.id;
+              const isOpen = open === n.id;
+              const teal = hovered === n.id || isOpen || current === n.id;
               return (
-                <li key={n.href} className="relative">
+                <li
+                  key={n.id}
+                  className="relative"
+                  onMouseEnter={() => { setHovered(n.id); setOpen(n.id); }}
+                  onKeyDown={(e) => { if (e.key === "Escape") setOpen(null); }}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget)) { setOpen(null); setHovered(null); }
+                  }}
+                >
                   {on && (
                     <motion.span
                       layoutId="jelly"
@@ -67,28 +118,91 @@ export default function Header() {
                       style={jelly}
                     />
                   )}
-                  <Link
-                    href={n.href}
-                    aria-current={path === n.href ? "page" : undefined}
-                    onMouseEnter={() => setHovered(n.href)}
-                    onFocus={() => setHovered(n.href)}
-                    onBlur={() => setHovered(null)}
-                    className={`relative block rounded-full px-6 py-3 outline-none transition-colors duration-200 ${
-                      on ? "text-soma-blue" : "text-slate-800"
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`menu-${n.id}`}
+                    onClick={() => setOpen(isOpen ? null : n.id)}
+                    onFocus={() => setHovered(n.id)}
+                    className={`relative flex items-center gap-1.5 rounded-full px-5 py-3 outline-none transition-colors duration-200 ${
+                      teal ? "text-[#1ECDCA]" : "text-slate-800"
                     }`}
                   >
                     {n.label}
-                  </Link>
+                    <Chevron open={isOpen} />
+                  </button>
+
+                  {/* Dropdown. The pt-3 wrapper bridges the gap so the pointer can travel into it. */}
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div
+                        id={`menu-${n.id}`}
+                        initial={reduce ? false : { opacity: 0, y: -6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: -6 }}
+                        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute left-0 top-full z-50 pt-3"
+                      >
+                        <ul className="w-[240px] rounded-2xl bg-white/95 p-2 shadow-[0_18px_40px_-16px_rgba(31,42,55,0.28)] ring-1 ring-slate-900/[0.06] backdrop-blur-xl">
+                          {n.items.map((it) =>
+                            it.href ? (
+                              <li key={it.label}>
+                                <Link
+                                  href={it.href}
+                                  onClick={() => { setOpen(null); setHovered(null); }}
+                                  aria-current={path === it.href ? "page" : undefined}
+                                  className="group block rounded-xl px-4 py-3 outline-none transition-colors hover:bg-slate-50 focus-visible:bg-slate-50"
+                                >
+                                  <span className={`block text-[15px] transition-colors group-hover:text-[#1ECDCA] group-focus-visible:text-[#1ECDCA] ${path === it.href ? "text-[#1ECDCA]" : "text-slate-800"}`}>
+                                    {it.label}
+                                  </span>
+                                </Link>
+                              </li>
+                            ) : (
+                              <li key={it.label} className="px-4 py-3">
+                                <span className="block text-[15px] text-slate-400">{it.label}</span>
+                              </li>
+                            )
+                          )}
+                        </ul>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </li>
               );
             })}
           </ul>
+
+          {/* Admin login (user icon) */}
+          <Link
+            href="/login"
+            aria-label="管理者ログイン"
+            title="管理者ログイン"
+            className={`ml-1 hidden h-11 w-11 flex-none items-center justify-center rounded-full transition-colors hover:text-[#1ECDCA] sm:flex ${
+              path === "/login" ? "text-[#1ECDCA]" : "text-slate-800"
+            }`}
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4.5 20.5c1.2-3.6 4.2-5.5 7.5-5.5s6.3 1.9 7.5 5.5" />
+            </svg>
+          </Link>
+
+          {/* Check eligibility (filled). No eligibility page yet, so it goes to the demo page. */}
           <Link
             href="/demo"
-            className="ml-1 flex h-full items-center gap-2 rounded-full bg-gradient-to-b from-[#5A93F0] to-soma-blue px-6 text-[15px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_-8px_rgba(64,127,235,0.75)] transition hover:brightness-110 active:scale-[0.98] md:px-8"
+            className={`ml-1 flex h-full px-5 text-[15px] md:px-6 ${BTN_PRIMARY}`}
           >
-            <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-soma-yellow" />
-            デモを依頼
+            <BtnDot />
+            利用資格を確認
+          </Link>
+
+          {/* Request business demo (outline) */}
+          <Link
+            href="/demo"
+            className={`ml-1 hidden h-full px-5 text-[15px] xl:flex md:px-6 ${BTN_OUTLINE}`}
+          >
+            法人向けデモを依頼
           </Link>
         </nav>
       </header>
