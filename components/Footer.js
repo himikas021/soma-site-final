@@ -20,6 +20,7 @@ const COLS = [
     title: "サービス",
     links: [
       { href: "/features", label: "使い方" },
+      { href: "/for-you", label: "従業員の皆さまへ" },
       { href: "/pricing", label: "料金体系" },
       { href: "/employers", label: "企業・人事ご担当者さまへ" },
     ],

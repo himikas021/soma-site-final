@@ -17,6 +17,11 @@ const NAV = [
     ],
   },
   {
+    id: "you",
+    label: "あなたへ",
+    href: "/for-you", // plain link, no dropdown
+  },
+  {
     id: "org",
     label: "法人の方へ",
     items: [
@@ -71,7 +76,7 @@ export default function Header() {
 
   const jellySpring = reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 28, mass: 0.8 };
   // Menu containing the current page (its label stays #1ECDCA).
-  const current = NAV.find((n) => n.items.some((it) => it.href === path))?.id ?? null;
+  const current = NAV.find((n) => n.href === path || n.items?.some((it) => it.href === path))?.id ?? null;
   // Which menu wears the jelly bean: hovered one, else the one containing the current page.
   const lit = hovered ?? current;
 
@@ -100,6 +105,31 @@ export default function Header() {
               const on = lit === n.id;
               const isOpen = open === n.id;
               const teal = hovered === n.id || isOpen || current === n.id;
+              // Plain link entry (no dropdown): same jelly-bean hover, no chevron.
+              if (n.href) {
+                return (
+                  <li
+                    key={n.id}
+                    className="relative"
+                    onMouseEnter={() => { setHovered(n.id); setOpen(null); }}
+                    onBlur={() => setHovered(null)}
+                  >
+                    {on && (
+                      <motion.span layoutId="jelly" transition={jellySpring} className="absolute inset-0 rounded-full" style={jelly} />
+                    )}
+                    <Link
+                      href={n.href}
+                      onFocus={() => { setHovered(n.id); setOpen(null); }}
+                      aria-current={path === n.href ? "page" : undefined}
+                      className={`relative flex items-center rounded-full px-5 py-3 outline-none transition-colors duration-200 ${
+                        teal ? "text-[#1ECDCA]" : "text-slate-800"
+                      }`}
+                    >
+                      {n.label}
+                    </Link>
+                  </li>
+                );
+              }
               return (
                 <li
                   key={n.id}

@@ -162,13 +162,13 @@ function RowA({ r, first, children }) {
 function RowB({ r }) {
   const top = r.badge ? 110 : 220; // panel top
   return (
-    <div className={`relative mt-16 md:min-h-[calc(23.6cqw+72px)] ${r.badge ? "md:-mt-[110px]" : "md:mt-6"}`}>
+    <div className={`relative mt-16 md:min-h-[calc(23.6cqw+192px)] ${r.badge ? "md:-mt-[110px]" : "md:mt-6"}`}>
       {/* Badge row: pulled up by its panel's top offset (110px) so this panel starts exactly where
           the previous row's panel ends; the two text panels touch. */}
       <Rv type="wipe" dir="left" aria-hidden maskClassName={PANEL} className="absolute bottom-0 left-[3%] right-[42%] hidden md:block" style={{ top }} />
       {/* Badge row: the image drops down to overlap the panel's top-right edge (stopping just
           short of the copy column, which ends 70px inside the panel). */}
-      <div className={`relative z-10 md:absolute md:w-[42%] ${r.badge ? "md:right-[4%] md:top-[var(--img-top)]" : "md:right-[8%] md:top-0"}`} style={r.badge ? { "--img-top": `${top + 110}px` } : undefined}>
+      <div className={`relative z-10 md:absolute md:w-[42%] ${r.badge ? "md:right-[4%] md:top-[var(--img-top)]" : "md:right-[8%] md:top-[120px]"}`} style={r.badge ? { "--img-top": `${top + 110}px` } : undefined}>
         <Photo r={r} dir="right" />
       </div>
       {r.badge && (

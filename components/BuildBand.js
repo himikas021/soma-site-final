@@ -15,66 +15,20 @@ import bg from "@/public/img/soma-cta-bg.png";
 // so the opening row pushes the two texts apart symmetrically without the band or page resizing.
 // Background: g2 gradient artwork exactly as uploaded (public/img/soma-cta-bg.png: the area visible on the Desktop/SVG/g2port.svg artboard, extracted losslessly with no colour changes; full resolution).
 
-function Handle({ className }) {
-  return <span aria-hidden className={`absolute h-[7px] w-[7px] bg-[#0d1b2a] ${className}`} />;
-}
 
-function StatsCard() {
-  return (
-    <div className="flex h-full w-full flex-col justify-between bg-[#FAFF77] p-3 text-[#0d1b2a]">
-      <div className="flex items-center gap-3 text-[11px] font-semibold">
-        <span>−18% <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#407FEB] align-middle" /></span>
-        <span>+3% <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#1ECDCA] align-middle" /></span>
-      </div>
-      <p className="text-[11px] font-semibold">週間ストレス推移</p>
-      <svg viewBox="0 0 160 60" className="h-[58px] w-full" aria-hidden>
-        <path d="M0 40 C20 30 30 48 50 36 S80 18 100 30 S135 10 160 16" fill="none" stroke="#407FEB" strokeWidth="2" />
-        <path d="M0 50 C25 44 40 52 60 46 S95 38 115 42 S145 30 160 34" fill="none" stroke="#1ECDCA" strokeWidth="2" strokeDasharray="3 3" />
-      </svg>
-    </div>
-  );
-}
-
-function IconTile() {
-  return (
-    <div className="grid h-full w-full place-items-center bg-[#62C9C8]">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/soma-blob.svg" alt="" className="h-[70%] w-auto" />
-    </div>
-  );
-}
-
-function BarsTile() {
-  const bars = [30, 52, 40, 68, 48, 80, 60];
-  return (
-    <div className="flex h-full w-full flex-col justify-between bg-[#CFF3EE] p-2.5">
-      <p className="text-[9px] font-semibold text-[#0d1b2a]">自律神経</p>
-      <div className="flex h-[40%] items-end gap-[3px]">
-        {bars.map((h, i) => (
-          <span key={i} className="flex-1 bg-[#1ECDCA]" style={{ height: `${h}%` }} />
-        ))}
-      </div>
-      <div className="grid grid-cols-2 gap-1.5">
-        {[0, 1, 2, 3].map((i) => (
-          <span key={i} className="aspect-square rounded-full bg-[#0d1b2a]/80" />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Photo({ src }) {
+function Sticker({ src, alt }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt="" className="h-full w-full object-cover" />;
+  return <img src={src} alt={alt} className="h-full w-full object-contain" draggable={false} />;
 }
 
-// width / height in px at desktop; "top" items are short and hang from the top of the row.
+// Illustrated stickers (from Desktop/SVG/Layer_1*.svg), each sized to its own aspect ratio.
+// width / height in px at desktop; all stickers share the same top line (the row is items-start).
 const TILES = [
-  { w: 200, h: 156, el: <StatsCard /> },
-  { w: 72, h: 72, top: true, el: <IconTile /> },
-  { w: 150, h: 156, el: <Photo src="/placeholders/person-1.svg" /> },
-  { w: 66, h: 156, el: <BarsTile /> },
-  { w: 130, h: 156, el: <Photo src="/placeholders/person-2.svg" /> },
+  { w: 170, h: 156, src: "/img/cta-meditate.svg", alt: "瞑想するSomaのキャラクター" },
+  { w: 72, h: 72, src: "/img/cta-tea.svg", alt: "お茶を飲むSomaのキャラクター" },
+  { w: 109, h: 156, src: "/img/cta-camera.svg", alt: "カメラを構えるSomaのキャラクター" },
+  { w: 101, h: 130, src: "/img/cta-pond.svg", alt: "池に浮かぶSomaのキャラクター" },
+  { w: 173, h: 112, src: "/img/cta-sleep.svg", alt: "枕で眠るSomaのキャラクター" },
 ];
 
 const GAP = 8;
@@ -91,11 +45,8 @@ function RevealTile({ t, i, progress }) {
   const opacity = useTransform(progress, [start, start + 0.06], [0, 1]);
   const scale = useTransform(progress, [start, start + 0.1], [0.6, 1], { ease: POP });
   return (
-    <motion.div
-      className="overflow-hidden"
-      style={{ width: t.w, height: t.h, opacity, scale, transformOrigin: t.top ? "top center" : "center" }}
-    >
-      {t.el}
+    <motion.div style={{ width: t.w, height: t.h, opacity, scale, transformOrigin: "top center" }}>
+      <Sticker src={t.src} alt={t.alt} />
     </motion.div>
   );
 }
@@ -126,7 +77,6 @@ export default function BuildBand() {
   // Row opening (0 → 1) over the first part of the animation; the text parts as the row grows.
   // Fast and bold: the texts snap apart in ~0.6 s with a slight overshoot.
   const open = useTransform(p, [0, 0.375], [0, 1], { ease: POP });
-  const handles = useTransform(p, [0.28, 0.42], [0, 1]);
 
   return (
     <section ref={ref} className="relative overflow-hidden text-white [text-shadow:0_1px_2px_rgba(13,27,42,0.22),0_0_28px_rgba(13,27,42,0.2)]">
@@ -149,12 +99,6 @@ export default function BuildBand() {
           className="relative my-6 [--k:0.52] sm:[--k:0.85] md:my-8 md:[--k:1]"
           style={{ width: `calc(${ROW_W}px * var(--k))`, height: `calc(${ROW_H}px * var(--k) * var(--open))`, "--open": open }}
         >
-          <motion.div style={{ opacity: handles }}>
-            <Handle className="-left-[3px] -top-[3px]" />
-            <Handle className="-right-[3px] -top-[3px]" />
-            <Handle className="-bottom-[3px] -left-[3px]" />
-            <Handle className="-bottom-[3px] -right-[3px]" />
-          </motion.div>
           <div className="absolute inset-0 overflow-hidden">
             <div
               className="absolute left-0 top-1/2 flex items-start"
@@ -172,7 +116,7 @@ export default function BuildBand() {
             <circle cx="12" cy="12" r="10" />
             <path d="M8 12h8M13 8l4 4-4 4" />
           </svg>
-          <span className="underline decoration-[3px] underline-offset-[10px] transition-[text-decoration-color] duration-700 group-hover:decoration-[#0d1b2a] md:decoration-4 md:underline-offset-[14px]">
+          <span className="underline decoration-[3px] underline-offset-[10px] md:decoration-4 md:underline-offset-[14px]">
             デモを依頼する
           </span>
         </Link>

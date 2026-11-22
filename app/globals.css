@@ -63,6 +63,19 @@ div.tile-bg {
   background-size: 200% 200%;
   clip-path: polygon(55% 0, 100% 0, 100% 100%, 0 100%, 0 60%);
 }
+/* 体チェックイン tile: livelier than the other tiles. The colours travel a wider circle (300%) at
+   twice the speed, and the diagonal edge slowly sweeps back and forth like a tide. Both animations
+   also run on the hover colour-dodge copy (same classes), so the two layers stay in sync. */
+div.tile-bg.tile-lines {
+  background-size: 300% 300%;
+  animation: drift 10s linear infinite, linesEdge 9s ease-in-out infinite;
+}
+@keyframes linesEdge {
+  0%, 100% { clip-path: polygon(55% 0, 100% 0, 100% 100%, 0 100%, 0 60%); }
+  33% { clip-path: polygon(32% 0, 100% 0, 100% 100%, 0 100%, 0 42%); }
+  66% { clip-path: polygon(72% 0, 100% 0, 100% 100%, 0 100%, 0 78%); }
+}
+@media (prefers-reduced-motion: reduce) { div.tile-bg.tile-lines { animation: none; } }
 .tile-dots {
   background:
     radial-gradient(circle, rgba(64,127,235,0.35) 1px, transparent 1.6px) 0 0 / 14px 14px,
@@ -294,3 +307,30 @@ html { scroll-behavior: smooth; }
 }
 @keyframes howtoFlow { from { background-position: 0% 50%; } to { background-position: -200% 50%; } }
 @media (prefers-reduced-motion: reduce) { .howto-flow { animation: none; } }
+
+
+/* ---------- あなたへ page (app/(marketing)/for-you) ---------- */
+/* Soft organic blob that slowly changes shape behind illustrations. */
+.fy-blob { border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%; filter: blur(2px); animation: fyMorph 14s ease-in-out infinite; }
+@keyframes fyMorph {
+  0%, 100% { border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%; }
+  33% { border-radius: 44% 56% 46% 54% / 58% 44% 56% 42%; }
+  66% { border-radius: 52% 48% 38% 62% / 42% 52% 48% 58%; }
+}
+/* 01: the person sways a little from the feet, as if lost in thought. */
+.fy-sway { transform-origin: 50% 100%; animation: fySway 6s ease-in-out infinite; }
+@keyframes fySway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+/* 02: the sleep scene breathes slowly. */
+.fy-breathe { transform-origin: 50% 100%; animation: fyBreathe 5s ease-in-out infinite; }
+@keyframes fyBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015) translateY(-2px); } }
+.fy-twinkle { animation: fyTwinkle 3s ease-in-out infinite; animation-delay: var(--tw, 0s); }
+@keyframes fyTwinkle { 0%, 100% { opacity: 0.2; transform: scale(0.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(20deg); } }
+/* 03-05: calm ripples spreading out from the body-part blob. */
+.fy-ripple { animation: fyRipple 4s ease-out infinite; }
+@keyframes fyRipple { from { transform: scale(0.85); opacity: 0.9; } to { transform: scale(1.25); opacity: 0; } }
+/* Opening mascot floats gently. */
+.fy-float { animation: fyFloat 4.5s ease-in-out infinite; }
+@keyframes fyFloat { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .fy-blob, .fy-sway, .fy-breathe, .fy-twinkle, .fy-ripple, .fy-float { animation: none; }
+}
