@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { animate, cubicBezier, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
-import bg from "@/public/img/soma-cta-bg.png";
+import bg from "@/public/img/soma-cta-bg-fresh-strong.png";
 
 // Closing CTA band (modelled on the Base44 "Go ahead. Build it yourself." footer CTA):
 //   1. the headline and the link first sit together in the middle of the band
@@ -13,7 +13,7 @@ import bg from "@/public/img/soma-cta-bg.png";
 // Scrolling away closes it again (texts come back together, pictures disappear); coming back
 // restarts the 0.5-second wait. The band has a FIXED height and its content is vertically centred,
 // so the opening row pushes the two texts apart symmetrically without the band or page resizing.
-// Background: g2 gradient artwork exactly as uploaded (public/img/soma-cta-bg.png: the area visible on the Desktop/SVG/g2port.svg artboard, extracted losslessly with no colour changes; full resolution).
+// Background: the g2 artwork (public/img/soma-cta-bg.png, from Desktop/SVG/g2port.svg) keeps only its light/shade (the wave); every pixel is repainted along a clean palette ramp #1ECDCA → aqua → mint → white (sky blue toward the top right), plus soft #FAFF77 glows on the light areas only, so there are no muddy greys. This band has white text, so it uses the stronger version (soma-cta-bg-fresh-strong.png); StoryBand uses the airier soma-cta-bg-fresh.png. Older versions kept for reverting.
 
 
 function Sticker({ src, alt }) {
@@ -79,7 +79,7 @@ export default function BuildBand() {
   const open = useTransform(p, [0, 0.375], [0, 1], { ease: POP });
 
   return (
-    <section ref={ref} className="relative overflow-hidden text-white [text-shadow:0_1px_2px_rgba(13,27,42,0.22),0_0_28px_rgba(13,27,42,0.2)]">
+    <section ref={ref} className="relative overflow-hidden text-white [text-shadow:0_1px_2px_rgba(22,120,128,0.18),0_0_20px_rgba(30,150,158,0.14)]">
       {/* unoptimized: serve the full-resolution, high-quality JPG as-is (Next's resize + q75 re-encode
           visibly softened the gradient). */}
       <Image src={bg} alt="" fill unoptimized placeholder="blur" className="object-cover" />

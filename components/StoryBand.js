@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
-import gradient from "@/public/img/soma-gradient.jpg";
+// Airy version of the closing BuildBand CTA artwork (same clean teal → mint → white ramp + yellow, no greys);
+// this band has dark text, so it can use the lighter, calmer variant.
+import gradient from "@/public/img/soma-cta-bg-fresh.png";
 import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "./buttons";
 
 // Stripe-style band: copy on the white left, a short employee ↔ Soma exchange floating on the gradient right.
@@ -16,7 +18,7 @@ export default function StoryBand() {
               alt=""
               fill
               placeholder="blur"
-              sizes="(min-width: 1180px) 1050px, 100vw"
+              unoptimized
               className="object-cover object-right"
             />
             {/* White wash on the left so the copy sits on white, colour blooms to the right (as on Stripe) */}
@@ -43,7 +45,7 @@ export default function StoryBand() {
 
               <div className="flex flex-col justify-center gap-4 self-end pb-2 md:self-center md:pt-24">
                 <Reveal delay={0.3} className="max-w-[340px] self-end">
-                  <p className="rounded-xl bg-[#0d1b2a] px-5 py-4 text-[15px] leading-relaxed text-white shadow-[0_16px_40px_-16px_rgba(13,27,42,0.6)]">
+                  <p className="rounded-xl bg-[#1ECDCA] px-5 py-4 text-[15px] font-medium leading-relaxed text-white shadow-[0_16px_40px_-16px_rgba(20,140,138,0.6)]">
                     今日はなんだか、肩が重くて集中できない。
                   </p>
                 </Reveal>

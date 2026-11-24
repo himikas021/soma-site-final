@@ -1,4 +1,5 @@
 import Image from "next/image";
+import MeshGradient from "@/components/MeshGradient";
 import Link from "next/link";
 import Rv, { Lines } from "@/components/Rv";
 import { BtnDot } from "@/components/buttons";
@@ -18,52 +19,50 @@ const PARTS = [
   {
     n: "01",
     tags: ["トラウマ", "慢性的なストレス", "言葉にできない気持ち"],
-    title: "からだに残った\n緊張を、ほどく。",
+    title: "「見えないストレス」を、\n体から手放す",
     lines: [
-      "つらい出来事や、続くストレス。からだは、そのときの緊張を覚えたままになることがあります。",
-      "ソマティック・ケアは、ゆっくりとした動きで、張りつめた神経を落ち着かせ、たまった緊張を少しずつ手放していくケアです。",
-      "うまく言葉にできない気持ちにも、からだから、そっと向き合えます。",
+      "頭で考えすぎる前に、まずは体を動かす。",
+      "微細なムーブメント（動き）を通して、心の中に溜まった不安やプレッシャーを自然に解きほぐします。",
     ],
     art: "stress",
   },
   {
     n: "02",
     tags: ["寝つけない", "夜中に目が覚める"],
-    title: "ぐっすり眠れる\n夜のために。",
+    title: "睡眠の質を改善し、\n深く穏やかな眠りへ導く",
     lines: [
-      "頭もからだも休まらず、眠れない夜はありませんか。",
-      "深くリラックスすると、神経が「休むモード」に切りかわります。",
-      "眠りの質をととのえ、すっきりとした朝へつなげます。",
+      "常にオンになっている交感神経を、ソマティックなアプローチでリセット。",
+      "就寝前に自律神経の波を整えることで、心地よく深い眠りをサポートします。",
     ],
     art: "sleep",
   },
   {
     n: "03",
     tags: ["肩こり"],
-    title: "重たい肩を、\nふっと軽く。",
+    title: "無意識の「力み」を抜き、\n肩をふっと軽くする",
     lines: [
-      "長いデスクワークやスマホで、肩はこわばりがちです。",
-      "小さな動きをくり返して、肩まわりの緊張をゆるめます。",
+      "緊張や焦りからくる、肩周りの無意識のこわばり。",
+      "痛みを無理にほぐすのではなく、体が安心感を取り戻すことで、自然と肩の力が抜けていきます。",
     ],
     art: "肩",
   },
   {
     n: "04",
     tags: ["胸のつかえ"],
-    title: "ぎゅっとした胸に、\n深い呼吸を。",
+    title: "ストレスによる息苦しさを\n手放し、胸をすっと軽くする",
     lines: [
-      "不安や緊張が続くと、胸がぎゅっと苦しく感じることがあります。",
-      "呼吸とやさしい動きで胸まわりをひらき、楽に息ができるように。",
+      "ストレスを感じると、無意識のうちに呼吸は浅く、胸は閉じてしまいます。",
+      "心臓周辺の緊張を優しくほどき、深く穏やかな呼吸を取り戻します。",
     ],
     art: "胸",
   },
   {
     n: "05",
     tags: ["腰痛"],
-    title: "がんばる腰を、\nやさしくいたわる。",
+    title: "こわばった背中と腰に、\nしなやかさを取り戻す",
     lines: [
-      "座りっぱなしの毎日は、知らないうちに腰へ負担をかけています。",
-      "からだの声を聞きながら、腰まわりをじっくりほぐします。",
+      "働き詰めの姿勢と感情の重圧は、背骨や腰に蓄積されます。",
+      "無理なストレッチではなく、自分自身の心地よいペースで、本来の体のしなやかさを回復させます。",
     ],
     art: "腰",
   },
@@ -105,17 +104,33 @@ function Art({ kind }) {
       </div>
     );
   }
-  // Pain parts: a soft palette blob with the body part as a large character, and calm ripples.
+  // Pain parts: the illustration (person + Soma mascot; transparent 350ppi exports from
+  // Desktop/SVG/350ppi/*port.png, figure interiors made opaque) over a soft palette blob, like part 01.
+  const pain = PAIN_ART[kind];
   return (
-    <div className="relative mx-auto grid aspect-square w-[240px] place-items-center md:w-[300px]">
-      <span aria-hidden className="fy-ripple absolute inset-[8%] rounded-full border border-[#1ECDCA]/50" />
-      <span aria-hidden className="fy-ripple absolute inset-[8%] rounded-full border border-[#1ECDCA]/50" style={{ animationDelay: "2s" }} />
-      <span aria-hidden className="fy-blob absolute inset-[12%] bg-gradient-to-br from-[#FAFF77] via-[#8FE3D6] to-[#67C1E3]" />
-      <span className="relative text-[88px] font-bold leading-none text-white [text-shadow:0_4px_18px_rgba(30,140,160,0.35)] md:text-[110px]">{kind}</span>
+    <div className={`relative py-4 ${pain.box ?? "mx-auto w-full max-w-[440px]"}`}>
+      <span aria-hidden className="fy-blob absolute inset-x-[2%] bottom-[2%] top-[28%] bg-gradient-to-br from-[#FAFF77]/55 via-[#8FE3D6]/45 to-[#67C1E3]/35" />
+      <Image src={pain.src} alt={pain.alt} width={pain.w} height={pain.h} className="fy-breathe relative h-auto w-full" sizes={pain.sizes ?? "(min-width: 768px) 440px, 90vw"} />
     </div>
   );
 }
 
+const PAIN_ART = {
+  // The shoulder scene is much wider than the others, so at the shared 440px width its people came out
+  // ~25% smaller. It gets a wider box (580px on desktop ≈ the same figure height as 01/04/05, ~545px),
+  // centred on its column and spilling evenly into the column gap / page padding.
+  肩: {
+    src: "/img/foryou-shoulder.png?v=2", w: 1483, h: 1396, alt: "肩をおさえて腕をのばす人と、手をふるSomaのキャラクターのイラスト",
+    box: "left-1/2 w-[calc(100%+48px)] max-w-none -translate-x-1/2 md:w-[580px]",
+    sizes: "(min-width: 768px) 580px, 100vw",
+  },
+  胸: { src: "/img/foryou-chest.png?v=3", w: 1069, h: 1396, alt: "胸に手をあてる人と、となりに座るSomaのキャラクターのイラスト" },
+  腰: { src: "/img/foryou-back.png?v=2", w: 1150, h: 1396, alt: "腰に手をあてる人と、見上げるSomaのキャラクターのイラスト" },
+};
+
+// Type hierarchy in each part: title (h2, 36px regular weight, the 見出し; set apart by size, not boldness) > number (light gradient 40px, a
+// marker) > body (16px) > tags (12px pills). Titles break at a 13-character max so the 36px
+// line fits the ~500px desktop column (24px on phones fits a 326px column).
 function Part({ p, i }) {
   const flip = i % 2 === 1; // alternate: text left / art right, then art left / text right
   return (
@@ -123,17 +138,17 @@ function Part({ p, i }) {
       <div className={`flex flex-col items-center gap-12 md:flex-row md:gap-20 ${flip ? "md:flex-row-reverse" : ""}`}>
         <div className="w-full md:w-1/2">
           <Rv type="fade">
-            <p className="bg-gradient-to-r from-[#1ECDCA] to-[#407FEB] bg-clip-text text-[44px] font-light leading-none tracking-[0.04em] text-transparent md:text-[56px]">{p.n}</p>
+            <p className="bg-gradient-to-r from-[#1ECDCA] to-[#407FEB] bg-clip-text text-[32px] font-light leading-none tracking-[0.04em] text-transparent md:text-[40px]">{p.n}</p>
           </Rv>
-          <Rv type="fade" delay={0.08} className="mt-6 flex flex-wrap gap-2">
+          <Rv type="fade" delay={0.08} className="mt-4 flex flex-wrap gap-2">
             {p.tags.map((t) => (
-              <span key={t} className="rounded-full bg-white px-4 py-1.5 text-[13px] tracking-[0.08em] text-slate-700 ring-1 ring-[#1ECDCA]/40">{t}</span>
+              <span key={t} className="rounded-full bg-white px-3.5 py-1 text-[12px] tracking-[0.08em] text-slate-600 ring-1 ring-[#1ECDCA]/40">{t}</span>
             ))}
           </Rv>
-          <Rv as="h2" type="fade" delay={0.14} className="mt-6 whitespace-pre-line text-[26px] font-medium leading-[1.7] tracking-[0.12em] text-slate-900 md:text-[32px]">
+          <Rv as="h2" type="fade" delay={0.14} className="mt-5 whitespace-pre-line text-[24px] font-normal leading-[1.5] tracking-[0.02em] text-slate-900 md:text-[36px]">
             {p.title}
           </Rv>
-          <Rv as="p" type="lines" delay={0.2} className="mt-8 text-[15px] leading-[2.2] tracking-[0.1em] text-slate-600 md:text-[16px] [&_.ln+.ln]:mt-4">
+          <Rv as="p" type="lines" delay={0.2} className="mt-5 text-[15px] leading-[2.1] tracking-[0.08em] text-slate-600 md:text-[16px] [&_.ln+.ln]:mt-3">
             <Lines lines={p.lines} />
           </Rv>
         </div>
@@ -148,21 +163,33 @@ function Part({ p, i }) {
 export default function ForYou() {
   return (
     <div className="overflow-hidden bg-soma-mist">
-      {/* Opening: large, airy lines (yamatoen's first screen), with the mascot waving. */}
-      <section className="mx-auto max-w-[1180px] px-8 pb-16 pt-[168px] md:px-[52px] md:pb-24 md:pt-[220px]">
-        <div className="flex flex-col gap-16 md:flex-row md:items-center md:justify-between">
-          <Rv as="h1" type="lines" className="text-[24px] font-medium leading-[2.3] tracking-[0.16em] text-slate-900 md:text-[34px]">
-            <Lines lines={["はたらく毎日のなかで、", "からだが、こわばることがある。", "眠れない夜も、", "なかなか消えない痛みもある。"]} />
-          </Rv>
-          <div className="relative mx-auto w-[150px] flex-none md:mx-0 md:mr-[6%] md:w-[190px]">
-            <span aria-hidden className="fy-blob absolute -inset-6 bg-gradient-to-br from-[#FAFF77]/70 to-[#8FE3D6]/60" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/mascot-wave.svg" alt="手をふるSomaのキャラクター" className="fy-float relative w-full" />
-          </div>
+      {/* Hero: one short benefit + product headline (Hinge Health's "Get rapid migraine relief with
+          Enso" pattern), a one-line explainer, centred (no CTA here; the closing band has it).
+          Background: the same live WebGL gradient as the 使い方 banner (components/MeshGradient.js),
+          but shape 2: a full-bleed vortex that slowly curls around the headline, deep teal at the
+          centre, white only in the corners, no grain. All hero text is white. Bottom-edge fade: .fy-hero-fade in globals.css. */}
+      {/* Same dimensions as the 使い方 hero banner (components/HowToUse.js: h-[320px] md:h-[420px], full width,
+          running up behind the floating navbar); text is centred in the area below the navbar. */}
+      <section className="relative isolate flex h-[320px] flex-col justify-center overflow-hidden px-6 pb-3 pt-[72px] text-center md:h-[420px] md:px-[52px] md:pb-6 md:pt-[84px]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <MeshGradient shape={2} className="absolute inset-0 h-full w-full" />
+          <span className="fy-hero-fade" />
         </div>
-        <Rv as="p" type="lines" delay={0.3} className="mt-20 text-[18px] leading-[2.3] tracking-[0.14em] text-slate-700 md:ml-[42%] md:mt-24 md:text-[22px]">
-          <Lines lines={["そんなとき、Somaは", "「からだ」から、あなたをととのえます。", "ソマティック・ケアが届ける、5つのやさしさ。"]} />
-        </Rv>
+        <div className="relative mx-auto max-w-[880px]">
+          <Rv type="fade">
+            <p className="text-[12px] font-semibold tracking-[0.2em] text-white [text-shadow:0_1px_2px_rgba(10,110,108,0.55),0_0_16px_rgba(12,130,128,0.5)] md:text-[13px]">はたらくあなたへ</p>
+          </Rv>
+          <Rv as="h1" type="fade" delay={0.08} className="mt-3 text-[28px] font-semibold leading-[1.4] tracking-[0.06em] text-white [text-shadow:0_1px_2px_rgba(10,110,108,0.45),0_2px_24px_rgba(12,130,128,0.45)] md:mt-4 md:text-[52px] md:leading-[1.35]">
+            からだのこわばりを、
+            <br />
+            Somaでほどく。
+          </Rv>
+          <Rv as="p" type="fade" delay={0.16} className="mx-auto mt-4 max-w-[560px] text-[14px] font-medium leading-[1.9] tracking-[0.06em] text-white [text-shadow:0_1px_2px_rgba(10,110,108,0.55),0_0_18px_rgba(12,130,128,0.5)] md:mt-5 md:text-[16px]">
+            ストレス、眠り、肩・胸・腰の痛みに。
+            <br />
+            1日3分のソマティック・ケアで、からだからととのえます。
+          </Rv>
+        </div>
       </section>
 
       {PARTS.map((p, i) => (
@@ -183,14 +210,28 @@ export default function ForYou() {
         </svg>
         <div className="bg-gradient-to-r from-[#1ECDCA] via-[#67C1E3] to-[#62C9C8] pb-24 pt-6 text-white md:pb-32">
           <div className="mx-auto max-w-[1180px] px-8 text-center md:px-[52px]">
-            <Rv as="h2" type="fade" className="text-[26px] font-medium leading-[1.8] tracking-[0.14em] md:text-[34px]">
-              まずは、1日3分から。
+            {/* Closing CTA, after Hinge Health's "$0 cost to you / Build your care plan today / Check
+                eligibility" block: eyebrow with a dot (the cost claim matches PricingStrip: employees
+                pay nothing), headline, one supporting line, then the eligibility button. No eligibility
+                page exists yet, so it goes to /demo, like the navbar button. */}
+            <Rv type="fade">
+              <p className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-[0.12em] md:text-[15px]">
+                <BtnDot />従業員の自己負担 0円
+              </p>
             </Rv>
-            <Rv as="p" type="fade" delay={0.1} className="mt-4 text-[15px] leading-[2.1] tracking-[0.1em] text-white/90 md:text-[16px]">
-              Somaは、あなたの会社が届ける福利厚生プログラムです。
+            <Rv as="h2" type="fade" delay={0.06} className="mt-4 text-[28px] font-medium leading-[1.6] tracking-[0.08em] md:text-[40px]">
+              今日から、からだのケアをはじめよう。
             </Rv>
-            <Rv type="fade" delay={0.2} className="mt-10 flex justify-center">
-              <Link href="/demo" className="inline-flex h-14 items-center gap-2 rounded-full bg-white px-8 text-[17px] font-semibold text-[#1a9e9b] shadow-[0_10px_24px_-10px_rgba(13,60,80,0.45)] transition hover:brightness-105 active:scale-[0.98]"><BtnDot />利用資格を確認</Link>
+            <Rv as="p" type="fade" delay={0.12} className="mx-auto mt-4 max-w-[560px] text-[15px] leading-[2.1] tracking-[0.08em] text-white/90 md:text-[17px]">
+              Somaは、会社の福利厚生として使えるプログラムです。
+              <br className="hidden md:block" />
+              あなたの勤務先が導入しているか、かんたんに確認できます。
+            </Rv>
+            <Rv type="fade" delay={0.18} className="mt-10 flex justify-center">
+              <Link href="/demo" className="inline-flex h-14 items-center gap-2 rounded-full bg-white px-8 text-[17px] font-semibold text-[#14a3a0] shadow-[0_10px_24px_-10px_rgba(13,60,80,0.45)] transition hover:brightness-105 active:scale-[0.98]">
+                利用資格を確認
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </Link>
             </Rv>
             <p className="mx-auto mt-14 max-w-[640px] text-[12px] leading-[2] tracking-[0.06em] text-white/80">
               ※Somaは医療行為・治療を目的としたものではありません。強い痛みや症状が続く場合、特に胸の痛みがある場合は、医療機関にご相談ください。

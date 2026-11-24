@@ -334,3 +334,13 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .fy-blob, .fy-sway, .fy-breathe, .fy-twinkle, .fy-ripple, .fy-float { animation: none; }
 }
+
+/* ---------- Footer characters marquee (components/Footer.js) ---------- */
+.footer-marquee { animation: footerMarquee 65s linear infinite; will-change: transform; }
+@keyframes footerMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .footer-marquee { animation: none; } }
+
+/* ---------- あなたへ hero (app/(marketing)/for-you) ----------
+   Background is <MeshGradient shape={2}> (WebGL vortex). This only melts its bottom edge into the
+   page mist so the next section joins cleanly. */
+.fy-hero-fade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(245,251,252,0) 86%, #F5FBFC 100%); }

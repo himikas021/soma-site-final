@@ -21,7 +21,8 @@ const FRAG = `
 precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
-uniform float uShape; // 0 = home hero diagonal wave; 1 = top band with a soft wavy bottom edge
+uniform float uShape; // 0 = home hero diagonal wave; 1 = top band with a soft wavy bottom edge;
+                      // 2 = あなたへ hero: full-bleed vortex swirl, white only in the corners
 uniform vec3 c1, c2, c3, c4;
 
 // --- 3D simplex noise (Ashima Arts / Stefan Gustavson, MIT) ---
@@ -122,6 +123,34 @@ void main() {
   // Film grain (~5%), zero-mean so it adds texture without lifting or washing out the colours.
   col += (hash(gl_FragCoord.xy + fract(t * 13.0) * 97.0) - 0.5) * 0.05;
 
+  if (uShape > 1.5) {
+    // Vortex swirl (あなたへ hero). Colour fills the whole hero and curls around the centre, where
+    // the headline sits; white comes in only toward the corners. Different flow from shapes 0/1:
+    // instead of drifting along a ribbon, the field rotates like a slow whirlpool (inner turns
+    // faster than outer), and the amount of twist slowly tightens and relaxes.
+    // Horizontal scale capped so on a wide, short banner (1440x420) the core stretches across
+    // the headline instead of shrinking to a small circle.
+    vec2 c = (p - vec2(0.5, 0.52)) * vec2(min(aspect, 1.6), 1.0);
+    float r = length(c);
+    float twist = 1.6 + 0.6 * sin(t * 0.13);
+    float ang = atan(c.y, c.x) + twist / (r + 0.35) - t * 0.12;
+    vec2 sw = vec2(cos(ang), sin(ang)) * r;
+    float m1 = snoise(vec3(sw * 1.3, t * 0.06));
+    float m2 = snoise(vec3(sw * 2.6 + m1 * 0.8, t * 0.09 + 4.0));
+    // Deeper teal toward the centre (behind the white text), lighter/yellower outward.
+    float kk = clamp(1.1 - r * 0.8 + m1 * 0.22 + m2 * 0.1, 0.0, 1.0);
+    vec3 sc = mix(mix(c1, c3, 0.45), c2, smoothstep(0.1, 0.55, kk)); // soft pale yellow -> teal
+    sc = mix(sc, c4, smoothstep(0.55, 0.95, kk) * 0.55);       // a little sky in the deepest swirls
+    sc = mix(sc, c2 * 0.86, smoothstep(0.7, 1.0, kk) * 0.5);   // saturated deep teal core (clean, not grey)
+    // Soft white light curling through the swirl.
+    sc = mix(sc, c3, smoothstep(0.55, 1.0, m2) * 0.3 * (1.0 - smoothstep(0.0, 0.5, kk - 0.3)));
+    // White only in the corners (elliptical distance from the centre).
+    float cr = length((p - 0.5) * 2.0);
+    sc = mix(sc, c3, smoothstep(0.85, 1.32, cr + m1 * 0.08));
+    sc = mix(vec3(dot(sc, vec3(0.299, 0.587, 0.114))), sc, 1.15);  // gentle saturation lift, no grain
+    gl_FragColor = vec4(clamp(sc, 0.0, 1.0), 1.0);
+    return;
+  }
   gl_FragColor = vec4(clamp(col, 0.0, 1.0) * mask, mask);
 }
 `;

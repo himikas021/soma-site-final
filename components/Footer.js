@@ -3,6 +3,8 @@ import Link from "next/link";
 // Site footer, laid out like EHONICA's: a soft, slowly flowing palette-gradient band with dotted
 // link columns, two outlined action boxes and a bottom row, with a row of illustrated characters
 // standing right on top of it (public/img/footer-characters.svg, from Desktop/SVG/employeeport.svg).
+// The strip is cut into its 9 characters (CHARS) so the space between every character, including
+// where the loop restarts, is one even CSS gap. Bump ?v= on CHAR_SRC whenever the SVG changes.
 // Gradient: teal -> sky -> brand blue (deep enough for white text), with faint yellow and mint
 // glows so it feels soothing and matches the rest of the site.
 
@@ -36,6 +38,31 @@ const COLS = [
   },
 ];
 
+// Each character's left / right edge in footer-characters.svg units (viewBox "0 66 1653.84 200.6"),
+// measured from a render on a black background (so near-white gradient areas count) and padded by
+// 4 units so anti-aliased edges aren't clipped.
+const CHAR_SRC = "/img/footer-characters.svg?v=4";
+const SVG_W = 1653.84;
+const SVG_H = 200.6;
+const CHARS = [[93, 181], [255, 362], [435, 570], [643, 733], [806, 898], [971, 1075], [1149, 1238], [1312, 1416], [1489, 1579]];
+
+// One character: a clipping box as wide as the character, with the whole strip slid left behind it.
+// --s (set on the track) = rendered height / SVG height, so sizes stay in SVG units.
+function Character({ x0, x1 }) {
+  return (
+    <div className="flex-none overflow-hidden" style={{ width: `calc(${x1 - x0}px * var(--s))`, height: `calc(${SVG_H}px * var(--s))` }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={CHAR_SRC}
+        alt=""
+        draggable={false}
+        className="block max-w-none"
+        style={{ width: `calc(${SVG_W}px * var(--s))`, height: `calc(${SVG_H}px * var(--s))`, marginLeft: `calc(${-x0}px * var(--s))` }}
+      />
+    </div>
+  );
+}
+
 function Dot() {
   return <span aria-hidden className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-white/90" />;
 }
@@ -43,10 +70,20 @@ function Dot() {
 export default function Footer() {
   return (
     <footer className="relative bg-soma-mist">
-      {/* Characters standing right on top of the footer band */}
-      <div className="mx-auto max-w-[1180px] px-3 pt-24 md:pt-32">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/footer-characters.svg" alt="" aria-hidden className="relative z-10 block h-auto w-full" />
+      {/* Characters standing right on top of the footer band, evenly spaced edge to edge and drifting
+          slowly to the left forever. The track holds the 9 characters 4 times (each half ~2,900px at
+          desktop, wider than a 2560px screen) and moves by exactly -50%, so the loop is seamless.
+          The gap is padding on each item (not flex gap) so the two halves are exactly equal. */}
+      <div className="relative z-10 overflow-hidden pt-24 md:pt-32" aria-hidden>
+        <div className="footer-marquee flex w-max items-end [--s:0.548] md:[--s:0.698]">
+          {Array.from({ length: 4 }, (_, r) =>
+            CHARS.map(([x0, x1], i) => (
+              <div key={`${r}-${i}`} className="flex-none pr-14 md:pr-24">
+                <Character x0={x0} x1={x1} />
+              </div>
+            ))
+          )}
+        </div>
       </div>
       <div className="footer-flow relative overflow-hidden text-white">
         <div aria-hidden className="footer-glow-a pointer-events-none absolute -left-24 -top-24 h-[360px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(143,227,214,0.55),rgba(143,227,214,0))] blur-[30px]" />
