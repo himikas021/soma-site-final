@@ -43,7 +43,7 @@ const COL_B = [["v02", "aspect-[4/5]", 75, "bl", "/img/mascot/suit.svg"], ["v04"
 
 // Corner notch geometry per corner: the notch box, its rounded inner corner, and the two concave
 // pieces (radial-gradient, radius 20px) where the photo's edges meet the notch.
-const MIST = "#F5FBFC";
+const MIST = "#FFFFFF"; // page colour (the notch blends into the page)
 const NOTCH = {
   tl: { box: "left-0 top-0 rounded-br-[20px]", a: "left-full top-0", b: "left-0 top-full", at: "100% 100%" },
   tr: { box: "right-0 top-0 rounded-bl-[20px]", a: "right-full top-0", b: "right-0 top-full", at: "0% 100%" },
@@ -58,7 +58,7 @@ function WallPhoto({ f, ratio, x, corner, pose }) {
     <div className={`relative w-full overflow-hidden rounded-[24px] ${ratio}`}>
       <Image src={`/img/voices/${f}.jpg`} alt="" fill sizes="(min-width: 1024px) 320px, 50vw" className="object-cover" style={{ objectPosition: `${x}% 50%` }} />
       {n && (
-        <div className={`absolute h-[84px] w-[84px] bg-soma-mist ${n.box}`}>
+        <div className={`absolute h-[84px] w-[84px] bg-white ${n.box}`}>
           <span aria-hidden className={`absolute h-5 w-5 ${n.a}`} style={concave} />
           <span aria-hidden className={`absolute h-5 w-5 ${n.b}`} style={concave} />
           <Mascot src={pose} className="absolute inset-[8px] h-[68px] w-[68px] object-contain" delay={(f.charCodeAt(2) % 4) * 0.7} />
@@ -131,7 +131,14 @@ export default function Voices() {
       <div className="mx-auto grid max-w-[1180px] gap-12 px-3 lg:h-[calc(100svh-120px)] lg:max-h-[760px] lg:min-h-[500px] lg:grid-cols-2 lg:gap-10">
         {/* Copy: vertically centred in the one-screen block */}
         <div className="flex flex-col justify-center">
-          <SectionHeading eyebrow="体験者の声" title="VOICES" />
+          {/* Heading with the coffee mascot standing right beside the title */}
+          <div className="relative">
+            <SectionHeading eyebrow="体験者の声" title="VOICES" />
+            {/* Stands right after the "VOICES" title (title ≈ 130px wide on mobile, ≈ 235px from md),
+                still, no bob. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/mascot/coffee.svg" alt="" aria-hidden draggable={false} className="pointer-events-none absolute bottom-0 left-[170px] h-[80px] w-auto select-none md:left-[300px] md:h-[104px]" />
+          </div>
           <div className="mt-8 px-5 md:px-10 [@media(max-height:720px)]:mt-5">
             <Rv type="fade" delay={0.16} className="relative">
               <QuoteRotator />

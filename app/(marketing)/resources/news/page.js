@@ -1,6 +1,5 @@
-import Hero from "@/components/Hero";
 import Rv from "@/components/Rv";
-import Placeholder from "@/components/Placeholder";
+import Image from "next/image";
 import SectionHeading from "@/components/SectionHeading";
 import Marquee from "@/components/Marquee";
 
@@ -8,7 +7,7 @@ export const metadata = { title: "お知らせ | Soma" };
 
 // News / announcements (layout modelled on linknavi.fukushima.jp): an endless "PICK UP" card row
 // (thumbnail + boxed English tag + title), then a 3-column grid of cards (framed image, date + tag,
-// title, summary, hashtag pill). Placeholder entries and images; replace with real announcements.
+// title, summary, hashtag pill). Placeholder announcements with images in public/img/news.
 // No detail pages exist yet, so nothing here links anywhere (the pill is a category label).
 const NEWS = [
   {
@@ -16,6 +15,7 @@ const NEWS = [
     tag: "お知らせ",
     en: "NEWS",
     t: "Somaのウェブサイトをリニューアルしました",
+    img: "/img/news/renewal.jpg", fit: "cover", pos: "50% 50%",
     d: "Somaの考え方や機能が、よりわかりやすく伝わるデザインに生まれ変わりました。",
   },
   {
@@ -23,6 +23,7 @@ const NEWS = [
     tag: "アップデート",
     en: "UPDATE",
     t: "Oura Ring・Apple Watchとの連携機能を追加しました",
+    img: "/img/news/wearable.jpg", fit: "cover", pos: "55% 45%",
     d: "ウェアラブルデバイスのデータを、日々のセルフケアに活かせるようになりました。",
   },
   {
@@ -30,6 +31,7 @@ const NEWS = [
     tag: "アップデート",
     en: "UPDATE",
     t: "「からだのチェックイン」機能をリリースしました",
+    img: "/img/news/checkin.png", fit: "contain", pos: "50% 50%",
     d: "からだの部位をタップして、いまの感覚を記録できる新しい機能です。",
   },
   {
@@ -37,6 +39,7 @@ const NEWS = [
     tag: "イベント",
     en: "EVENT",
     t: "人事ご担当者さま向けオンラインセミナーを開催します",
+    img: "/img/news/seminar.jpg", fit: "cover", pos: "50% 40%",
     d: "プレゼンティーズム対策とソマティック・ケアについて、事例を交えてご紹介します。",
   },
   {
@@ -44,15 +47,25 @@ const NEWS = [
     tag: "お知らせ",
     en: "NEWS",
     t: "法定外福利厚生費としての導入に関するご案内を公開しました",
+    img: "/img/news/about.jpg", fit: "cover", pos: "0% 50%",
     d: "Somaを法定外福利厚生費として導入する際の手続きやポイントをまとめました。",
   },
 ];
 
-function PickupCard({ en, date, t }) {
+// News image: photos fill the frame (cover); the check-in illustration (white background) sits whole on white (contain).
+function NewsImage({ img, fit, pos, sizes, className = "" }) {
+  return (
+    <div className={`relative overflow-hidden ${fit === "contain" ? "bg-white ring-1 ring-slate-900/[0.04]" : ""} ${className}`}>
+      <Image src={img} alt="" fill sizes={sizes} className={fit === "contain" ? "object-contain p-3" : "object-cover"} style={{ objectPosition: pos }} />
+    </div>
+  );
+}
+
+function PickupCard({ en, date, t, img, fit, pos }) {
   return (
     <article className="flex w-[340px] flex-none items-center gap-5 rounded-[20px] bg-white p-4 shadow-soft ring-1 ring-slate-900/[0.05] md:w-[540px]">
-      <Placeholder label="Image Placeholder" ratio="aspect-[4/3]" className="hidden w-[42%] flex-none md:block" />
-      <div className="py-2 pr-2">
+      <NewsImage img={img} fit={fit} pos={pos} sizes="230px" className="hidden aspect-[4/3] w-[42%] flex-none rounded-[20px] md:block" />
+      <div className="min-w-0 py-2 pr-2">
         <div className="flex items-center gap-3">
           <span className="inline-block rounded-[6px] px-2.5 py-0.5 text-[12px] font-semibold tracking-[0.14em] text-slate-700 ring-1 ring-slate-300">{en}</span>
           <time className="text-[12px] tracking-[0.08em] text-slate-400">{date}</time>
@@ -66,12 +79,11 @@ function PickupCard({ en, date, t }) {
 export default function News() {
   return (
     <>
-      <Hero eyebrow="リソース" lines={["お知らせ"]} sub="Somaからの最新情報やアップデートをお届けします。" />
-
-      {/* PICK UP: endless horizontal scroll (full-bleed) */}
-      <section className="pt-24">
+      {/* PICK UP: endless horizontal scroll (full-bleed). No hero: top padding clears the floating
+          header, and this heading is the page's h1. */}
+      <section className="pt-36 md:pt-44">
         <div className="mx-auto max-w-[1180px] px-3">
-          <SectionHeading eyebrow="注目のお知らせ" title="PICK UP" />
+          <SectionHeading as="h1" eyebrow="お知らせ" title="PICK UP" />
         </div>
         <Rv type="fade" delay={0.1} className="mt-10 md:mt-14">
           <Marquee duration={60} className="py-6">
@@ -89,7 +101,7 @@ export default function News() {
               <article className="flex h-full flex-col rounded-[24px] bg-white p-5 shadow-soft ring-1 ring-slate-900/[0.05] md:p-6">
                 {/* Framed image, like the site screenshots on linknavi */}
                 <div className="rounded-[16px] bg-white p-1.5 shadow-[0_10px_30px_-12px_rgba(31,42,55,0.18)] ring-1 ring-slate-900/[0.06]">
-                  <Placeholder label="Image Placeholder" ratio="aspect-[16/10]" className="!rounded-[12px] ring-0" />
+                  <NewsImage img={n.img} fit={n.fit} pos={n.pos} sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw" className="aspect-[16/10] rounded-[12px]" />
                 </div>
                 <div className="flex flex-1 flex-col px-1 pt-7 md:px-2">
                   <div className="flex items-center gap-3">

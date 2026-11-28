@@ -65,10 +65,10 @@ export default function PresenteeismBlob() {
   }, []);
 
   return (
-    // Full-bleed band on the site-wide page colour (soma-mist); content stays on the site frame
+    // Full-bleed band on the site-wide page colour (white); content stays on the site frame
     // (1180px).
     <section className="pb-16">
-      <div ref={ref} className="relative overflow-hidden bg-soma-mist">
+      <div ref={ref} className="relative overflow-hidden bg-white">
         {/* Stats row */}
         <div className="relative">
           <span aria-hidden className="stat-accent absolute inset-x-0 top-0 h-px" />

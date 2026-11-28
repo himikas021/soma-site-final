@@ -174,7 +174,7 @@ function Leaf({ active }) {
             </div>
           ))}
           {/* Airy fade toward the lower edge, so the leaf melts into the page (calmer, like daico) */}
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(195deg,rgba(245,251,252,0)_45%,rgba(245,251,252,0.6)_100%)]" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(195deg,rgba(255,255,255,0)_45%,rgba(255,255,255,0.6)_100%)]" />
           {/* Veins: thin white lines between the facets */}
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
             <g stroke="#fff" strokeOpacity="0.85" strokeWidth="2.5" vectorEffect="non-scaling-stroke" fill="none" strokeLinecap="round">

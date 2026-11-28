@@ -18,7 +18,7 @@ const PARAS = [
 
 export default function EvidenceHero() {
   return (
-    <section className="relative overflow-hidden bg-soma-mist pt-[88px]">
+    <section className="relative overflow-hidden bg-white pt-[88px]">
       <div className="relative mx-auto grid max-w-[1180px] items-center gap-14 px-8 pb-10 pt-16 md:px-[52px] md:pb-14 md:pt-24 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         {/* Photo card (left on desktop, below the text on mobile), modelled on the clinic hero:
             a rounded photo with a notch cut into its top-left corner, where the mascot sits. The notch
@@ -36,7 +36,7 @@ export default function EvidenceHero() {
                 className="object-cover object-[0%_50%]"
               />
               {/* Notch + mascot */}
-              <div className="absolute left-0 top-0 w-[27%] rounded-br-[28px] bg-soma-mist">
+              <div className="absolute left-0 top-0 w-[27%] rounded-br-[28px] bg-white">
                 <div className="relative aspect-[1/1.12]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -46,9 +46,9 @@ export default function EvidenceHero() {
                     draggable={false}
                   />
                   {/* concave corner where the photo's top edge meets the notch */}
-                  <span aria-hidden className="absolute left-full top-0 h-7 w-7 bg-[radial-gradient(circle_at_100%_100%,transparent_27.5px,#F5FBFC_28px)]" />
+                  <span aria-hidden className="absolute left-full top-0 h-7 w-7 bg-[radial-gradient(circle_at_100%_100%,transparent_27.5px,#FFFFFF_28px)]" />
                   {/* concave corner where the photo's left edge meets the notch */}
-                  <span aria-hidden className="absolute left-0 top-full h-7 w-7 bg-[radial-gradient(circle_at_100%_100%,transparent_27.5px,#F5FBFC_28px)]" />
+                  <span aria-hidden className="absolute left-0 top-full h-7 w-7 bg-[radial-gradient(circle_at_100%_100%,transparent_27.5px,#FFFFFF_28px)]" />
                 </div>
               </div>
             </div>

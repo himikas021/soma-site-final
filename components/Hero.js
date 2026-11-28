@@ -15,7 +15,7 @@ export default function Hero(props) {
 
   return (
     <section
-      className={`relative overflow-hidden bg-soma-mist pt-[88px] ${
+      className={`relative overflow-hidden bg-white pt-[88px] ${
         // large: hero fills the first screen
         large ? "flex min-h-[100svh] flex-col" : ""
       }`}

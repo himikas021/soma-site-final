@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import Placeholder from "@/components/Placeholder";
+import GetInTouch from "@/components/GetInTouch";
 import SectionHeading from "@/components/SectionHeading";
 import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "@/components/buttons";
 
@@ -150,6 +151,8 @@ export default function Employers() {
         </div>
       </section>
 
+      {/* Get in touch: the two hands meet as you scroll */}
+      <GetInTouch />
     </>
   );
 }

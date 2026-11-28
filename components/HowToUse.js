@@ -175,7 +175,7 @@ function Step({ s, i }) {
 
 export default function HowToUse() {
   return (
-    <section className="overflow-x-clip bg-soma-mist pb-32">
+    <section className="overflow-x-clip bg-white pb-32">
       {/* Photo banner with the heading overlapping its bottom edge (like GO) */}
       <div className="relative">
         <Rv type="wipe" dir="left" className="h-[320px] md:h-[420px]">

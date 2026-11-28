@@ -6,13 +6,16 @@
 
 html, body {
   font-family: 'Hiragino Kaku Gothic ProN', 'ヒラギノ角ゴ ProN W3', 'Hiragino Sans', sans-serif;
-  background: #F5FBFC; /* = soma-mist: one page colour site-wide (cards are white on it) */
+  background: #ffffff; /* one page colour site-wide: white */
   color: #1f2a37;
   -webkit-font-smoothing: antialiased;
   /* Japanese line breaking: wrap only between phrases (bunsetsu), never inside a word, and avoid
      a lone last character/word on a paragraph's final line. Needs <html lang="ja"> (set in layout).
      Browsers without support fall back to normal breaking. */
   word-break: auto-phrase;
+  /* Fallback: a phrase longer than its box (e.g. a long katakana run) may break anywhere rather than
+     overflow. Only kicks in when no phrase break fits. */
+  overflow-wrap: anywhere;
   text-wrap: pretty;
 }
 h1, h2, h3, h4 { text-wrap: balance; }
@@ -347,7 +350,7 @@ html { scroll-behavior: smooth; }
 
 /* ---------- あなたへ hero (app/(marketing)/for-you) ----------
    Background is <MeshGradient shape={2}> (WebGL vortex). This only melts its bottom edge into the
-   page mist so the next section joins cleanly. */
+   page so the next section joins cleanly. */
 
 /* ---------- Card marquee (components/Marquee.js) ---------- */
 .marquee {
@@ -388,3 +391,13 @@ html { scroll-behavior: smooth; }
 /* The VOICES image wall keeps moving under the pointer (only the horizontal card rows pause). */
 .marquee.marquee-v:hover .marquee-track,
 .marquee.marquee-v:focus-within .marquee-track { animation-play-state: running; }
+/* Hero overlap copy (where the text crosses the ribbon): bright teal gradient fill. A true
+   color-dodge was tried: on this white/yellow/teal ribbon it only brightens (text turns near-white,
+   never pink), so a gradient fill is used instead. Bright teal by request: reads on the yellow/white
+   parts, but nearly vanishes where the ribbon itself is teal (the original deep teal #0b5c5a didn't). */
+.hero-ink-pink .block {
+  background: linear-gradient(90deg, #12D8D2 0%, #00C9D6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

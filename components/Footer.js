@@ -69,7 +69,9 @@ function Dot() {
 
 export default function Footer() {
   return (
-    <footer className="relative bg-soma-mist">
+    // No background of its own above the band: the page (white) shows through, and a section that
+    // runs underneath (GetInTouch's gradient) carries on right down to the footer band.
+    <footer className="relative">
       {/* Characters standing right on top of the footer band, evenly spaced edge to edge and drifting
           slowly to the left forever. The track holds the 9 characters 4 times (each half ~2,900px at
           desktop, wider than a 2560px screen) and moves by exactly -50%, so the loop is seamless.

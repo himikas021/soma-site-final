@@ -19,7 +19,7 @@ const SOFT = "linear-gradient(135deg,#8FE3D6 0%,#62C9C8 45%,#67C1E3 100%)";
 
 export default function ConceptHero() {
   return (
-    <section className="relative overflow-x-clip bg-soma-mist pt-[88px]">
+    <section className="relative overflow-x-clip bg-white pt-[88px]">
       {/* Shapes (desktop): positioned from the hero's bottom so the tip always dips ~120px below it */}
       <Rv type="fade" aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
         {/* Soft, blurred shapes: very round corners + blur, so the edges melt into the page */}

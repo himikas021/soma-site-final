@@ -9,7 +9,7 @@ export default function Features() {
     <>
       {/* No hero: the page opens on HOW TO USE; its gradient banner runs up to the top of the page,
           behind the floating navbar. */}
-      <div className="bg-soma-mist">
+      <div className="bg-white">
         <HowToUse />
       </div>
     </>

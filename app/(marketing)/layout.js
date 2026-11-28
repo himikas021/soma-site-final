@@ -9,7 +9,7 @@ export default function MarketingLayout({ children }) {
       <div className="sticky top-0 z-50 h-0">
         <Header />
       </div>
-      <main className="bg-soma-mist">{children}</main>
+      <main className="bg-white">{children}</main>
       <Footer />
       <ChatWidget />
     </>

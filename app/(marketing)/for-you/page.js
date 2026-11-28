@@ -163,7 +163,7 @@ function Part({ p, i }) {
 
 export default function ForYou() {
   return (
-    <div className="overflow-hidden bg-soma-mist">
+    <div className="overflow-hidden bg-white">
       {/* Hero: same layout as the 使い方 page (components/HowToUse.js): the MeshGradient shape-1 banner
           (h-[320px] md:h-[420px], wipes in from the left, runs up behind the floating navbar) with no
           text on it, then a GO-style SectionHeading overlapping its bottom edge, offset 30% on desktop.

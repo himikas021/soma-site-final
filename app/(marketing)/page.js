@@ -26,7 +26,7 @@ export default function Home() {
       </Hero>
 
       {/* ABOUT SOMA on a white band (like GO) */}
-      <section id="about" className="scroll-mt-24 bg-soma-mist">
+      <section id="about" className="scroll-mt-24 bg-white">
         <div className="mx-auto max-w-[1180px] px-3 pb-24 pt-20 md:pb-32 md:pt-32">
           <AboutSoma />
         </div>

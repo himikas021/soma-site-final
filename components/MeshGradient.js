@@ -85,7 +85,11 @@ void main() {
   // passing behind the tail of the headline (like Stripe's hero).
   float edge = 0.28 + 0.60 * pow(p.y, 1.3)
              + 0.035 * sin(p.y * 3.4 + t * 0.55)
-             + 0.025 * sin(p.y * 5.1 - t * 0.23 + 1.7) * cos(t * 0.11); // mirrored in edgeX() (JS)
+             + 0.025 * sin(p.y * 5.1 - t * 0.23 + 1.7) * cos(t * 0.11) // mirrored in edgeX() (JS)
+             // Finish the ribbon inside the hero: below the headline the edge sweeps out to the right,
+             // so the band tapers off through the right side (~80% down) instead of being cut by the
+             // hero's bottom edge; the bottom stays white and joins the next section cleanly.
+             + 0.55 * smoothstep(0.62, 1.0, p.y);
   // Portrait / phone screens: shift the wave right so it doesn't swallow the headline.
   edge += 0.3 * smoothstep(1.0, 0.5, aspect);
   float d = (p.x - edge) * aspect;          // distance from the wave, in hero-height units
@@ -176,6 +180,7 @@ export function edgeX(y, t, aspect) {
     0.28 + 0.6 * Math.pow(y, 1.3) +
     0.035 * Math.sin(y * 3.4 + t * 0.55) +
     0.025 * Math.sin(y * 5.1 - t * 0.23 + 1.7) * Math.cos(t * 0.11) +
+    0.55 * smoothstep(0.62, 1.0, y) +
     0.3 * smoothstep(1.0, 0.5, aspect)
   );
 }

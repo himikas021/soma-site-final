@@ -35,7 +35,7 @@ export default function HeroFx({ frame, ...copy }) {
     <>
       <MeshGradient className="pointer-events-none absolute inset-0 h-full w-full" onFrame={onFrame} />
 
-      <div ref={ink} aria-hidden style={hidden} className={`${overlay} hero-ink-teal select-none`}>
+      <div ref={ink} aria-hidden style={hidden} className={`${overlay} hero-ink-pink select-none`}>
         <div className={frame}>
           <HeroCopy {...copy} variant="overlay" />
         </div>
