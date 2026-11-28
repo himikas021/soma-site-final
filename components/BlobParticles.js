@@ -134,7 +134,7 @@ export default function BlobParticles({ className = "", ...opts }) {
 
     const tick = () => {
       raf = requestAnimationFrame(tick);
-      const { radius, push, ease, friction, hoverColor, dot } = optsRef.current;
+      const { radius, push, ease, friction, hoverColor, dot, onTouch } = optsRef.current;
       const mx = mouse.current.x;
       const my = mouse.current.y;
       if (!dirty && !mouse.current.moved) return; // everything at rest: nothing to do
@@ -145,6 +145,7 @@ export default function BlobParticles({ className = "", ...opts }) {
       const d = Math.max(1, Math.round(dot * dpr));
       const r2 = radius * radius;
       buf.fill(0);
+      let touching = false;
 
       for (let k = 0; k < n; k++) {
         let x = px[k], y = py[k];
@@ -160,6 +161,7 @@ export default function BlobParticles({ className = "", ...opts }) {
           vx[k] += (dx / distance) * force * push;
           vy[k] += (dy / distance) * force * push;
           active[k] = 1;
+          touching = true;
         }
 
         if (active[k]) {
@@ -193,6 +195,7 @@ export default function BlobParticles({ className = "", ...opts }) {
         }
       }
       ctx.putImageData(image, 0, 0);
+      if (touching) onTouch?.(); // at most once per frame while the cursor is on the dots
     };
 
     img.onload = () => {

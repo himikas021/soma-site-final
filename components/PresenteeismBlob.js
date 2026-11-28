@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import BlobParticles from "./BlobParticles";
 
 // Closing section of the concept page (sits right above the footer): a row of presenteeism
@@ -20,8 +20,24 @@ const STATS = [
   { n: "約3兆円", label: "首・肩こり、腰痛それぞれによる\nプレゼンティーズムの年間損失" },
 ];
 
+const HINT_IDLE_MS = 2 * 60 * 1000;
+
 export default function PresenteeismBlob() {
   const ref = useRef(null);
+  // Hover hint: shown on arrival, hidden while/after the cursor touches the blob, and shown again
+  // once the blob has been left alone for HINT_IDLE_MS.
+  const [hint, setHint] = useState(true);
+  const lastTouch = useRef(0);
+  const onTouch = () => {
+    lastTouch.current = Date.now();
+    setHint(false); // no re-render when already false
+  };
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (lastTouch.current && Date.now() - lastTouch.current >= HINT_IDLE_MS) setHint(true);
+    }, 5000);
+    return () => clearInterval(id);
+  }, []);
 
   // Ease the accent's centre (--ax, % of the card width) toward the cursor; it stays where the
   // cursor left it. Writes a CSS variable only, so there are no React re-renders.
@@ -49,10 +65,10 @@ export default function PresenteeismBlob() {
   }, []);
 
   return (
-    // Full-bleed white band (edge to edge of the screen); content stays on the site frame
-    // (1180px), like the other white bands (hero, story band).
+    // Full-bleed band on the site-wide page colour (soma-mist); content stays on the site frame
+    // (1180px).
     <section className="pb-16">
-      <div ref={ref} className="relative overflow-hidden bg-white">
+      <div ref={ref} className="relative overflow-hidden bg-soma-mist">
         {/* Stats row */}
         <div className="relative">
           <span aria-hidden className="stat-accent absolute inset-x-0 top-0 h-px" />
@@ -74,7 +90,22 @@ export default function PresenteeismBlob() {
         {/* Clean white panel with the fine-grain particle blob, centred on the bottom edge */}
         {/* fit > 1 because the artwork has transparent padding; fitWidth keeps it inside phones. */}
         <div className="relative h-[420px] md:h-[740px]">
-          <BlobParticles hoverColor="#1ECDCA" radius={110} anchor="bottom" fit={1.22} fitWidth={0.95} />
+          <BlobParticles hoverColor="#1ECDCA" radius={110} anchor="bottom" fit={1.22} fitWidth={0.95} onTouch={onTouch} />
+
+          {/* Hover hint above the blob's head (over the leaves), pointing down at it. Mouse/trackpad
+              only: the canvas doesn't react to touch. */}
+          <div
+            aria-hidden
+            className={`pointer-events-none absolute left-1/2 top-10 hidden -translate-x-1/2 flex-col items-center gap-2.5 transition-opacity duration-700 [@media(hover:hover)]:flex ${hint ? "opacity-100" : "opacity-0"}`}
+          >
+            <span className="whitespace-nowrap rounded-full bg-white/85 px-3.5 py-1.5 text-[12px] tracking-[0.08em] text-slate-600 shadow-soft backdrop-blur-sm">
+              カーソルでなでてみてください
+            </span>
+            <span className="relative flex h-5 w-5 items-center justify-center">
+              <span className="blob-hint-ring absolute inset-0 rounded-full border border-[#1ECDCA]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#1ECDCA] shadow-[0_0_0_4px_rgba(30,205,202,0.18)]" />
+            </span>
+          </div>
         </div>
 
         <p className="px-6 py-4 text-center text-[11px] leading-relaxed text-slate-400 md:px-10">

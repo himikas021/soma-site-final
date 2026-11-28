@@ -14,20 +14,20 @@ export default function Home() {
     <>
       <Hero
         large
-        eyebrow="暖かく、折れない心へ。"
-        lines={["働く人と組織の", "しなやかな成長を支える", "ソマティック・ケアプログラム。"]}
+        eyebrow="あたたかく、折れないココロへ。"
+        lines={["Somaは、社員の心身をケアし", "成長を支える、企業向けの", "ソマティック・ケアプログラム。"]}
         sub="音楽とマイクロムーブメントで、自律神経に自然な余白を。"
       >
         <div className="flex flex-wrap gap-4">
           {/* Same looks as the navbar buttons (components/buttons.js), hero-sized. */}
           <Link href="/demo" className={`inline-flex h-14 px-8 text-[17px] ${BTN_PRIMARY}`}><BtnDot />デモを依頼</Link>
-          <Link href="/pricing" className={`inline-flex h-14 bg-white/80 px-8 text-[17px] backdrop-blur ${BTN_OUTLINE}`}>料金体系を見る</Link>
+          <Link href="/concept" className={`inline-flex h-14 bg-white/80 px-8 text-[17px] backdrop-blur ${BTN_OUTLINE}`}>ソマティック・ケアとは？</Link>
         </div>
       </Hero>
 
       {/* ABOUT SOMA on a white band (like GO) */}
-      <section id="about" className="scroll-mt-24 bg-white">
-        <div className="mx-auto max-w-[1180px] px-3 pb-24 md:pb-32">
+      <section id="about" className="scroll-mt-24 bg-soma-mist">
+        <div className="mx-auto max-w-[1180px] px-3 pb-24 pt-20 md:pb-32 md:pt-32">
           <AboutSoma />
         </div>
       </section>

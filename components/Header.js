@@ -33,8 +33,8 @@ const NAV = [
     id: "res",
     label: "リソース",
     items: [
+      { href: "/resources/evidence", label: "研究" },
       { href: "/resources/news", label: "お知らせ" },
-      { href: "/resources/articles", label: "健康コラム" },
     ],
   },
 ];

@@ -1,11 +1,13 @@
 import TileFx from "./TileFx";
+import DotField from "./DotField";
 import { PhoneTap, SessionPlayer, CheckInChat, BodyCheckIn } from "./Mockups";
 import RoiGauge from "./RoiGauge";
 import WeeklyProgress from "./WeeklyProgress";
 
-function Tile({ title, bg, big, soft, className = "", children }) {
+function Tile({ title, bg, big, soft, layer, className = "", children }) {
   return (
     <TileFx bg={bg} soft={soft} className={className}>
+      {layer}
       <h3 className={`relative z-10 whitespace-pre-line px-5 pt-8 md:px-10 font-normal leading-[1.5] tracking-[0.03em] text-slate-900 ${big ? "text-[22px] lg:text-[30px]" : "text-[22px] lg:text-[24px]"}`}>
         {title}
       </h3>
@@ -40,7 +42,7 @@ export default function Bento() {
         <Tile title={"体チェックイン"} bg="tile-lines" soft className="min-h-[560px]">
           <div className="flex justify-center px-6 pb-10 pt-12"><BodyCheckIn /></div>
         </Tile>
-        <Tile title={"評価されない、\n急かされない時間"} bg="tile-dots" className="min-h-[560px]">
+        <Tile title={"評価されない、\n急かされない時間"} bg="tile-dots" layer={<DotField />} className="min-h-[560px]">
           <div className="flex justify-center px-6 pb-10 pt-12"><CheckInChat /></div>
         </Tile>
         <Tile title={"見えない損失を\n可視化するROI"} bg="tile-roi" className="roi-tile min-h-[560px]">

@@ -32,8 +32,8 @@ const COLS = [
     links: [
       { href: "/demo", label: "デモを依頼" },
       { href: "/login", label: "管理者ログイン" },
+      { href: "/resources/evidence", label: "研究" },
       { href: "/resources/news", label: "お知らせ" },
-      { href: "/resources/articles", label: "健康コラム" },
     ],
   },
 ];
@@ -113,25 +113,25 @@ export default function Footer() {
           <div className="flex flex-col gap-4 md:col-span-4">
             <Link
               href="/demo"
-              className="flex items-center gap-3 rounded-[14px] px-5 py-4 ring-1 ring-white/60 transition hover:bg-white/10"
+              className="flex items-center gap-3 rounded-[14px] px-5 py-4 group ring-1 ring-white/60 transition-colors duration-300 hover:bg-white hover:text-[#1ECDCA] hover:ring-white hover:[text-shadow:none]"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <rect x="3" y="4" width="18" height="17" rx="2.5" />
                 <path d="M3 9h18M8 2v4M16 2v4" />
               </svg>
               <span className="text-[14px] font-semibold tracking-[0.08em]">デモを依頼</span>
-              <span className="ml-auto text-[11px] tracking-[0.12em] text-white/70">Demo</span>
+              <span className="ml-auto text-[11px] tracking-[0.12em] text-white/70 transition-colors duration-300 group-hover:text-[#1ECDCA]/70">Demo</span>
             </Link>
             <Link
               href="/demo"
-              className="flex items-center gap-3 rounded-[14px] px-5 py-4 ring-1 ring-white/60 transition hover:bg-white/10"
+              className="flex items-center gap-3 rounded-[14px] px-5 py-4 group ring-1 ring-white/60 transition-colors duration-300 hover:bg-white hover:text-[#1ECDCA] hover:ring-white hover:[text-shadow:none]"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <rect x="3" y="5" width="18" height="14" rx="2.5" />
                 <path d="m4 7 8 6 8-6" />
               </svg>
               <span className="text-[14px] font-semibold tracking-[0.08em]">お問い合わせ</span>
-              <span className="ml-auto text-[11px] tracking-[0.12em] text-white/70">Contact</span>
+              <span className="ml-auto text-[11px] tracking-[0.12em] text-white/70 transition-colors duration-300 group-hover:text-[#1ECDCA]/70">Contact</span>
             </Link>
           </div>
         </div>
@@ -141,7 +141,7 @@ export default function Footer() {
           <div className="flex flex-col gap-3 border-t border-white/30 py-8 text-[12px] tracking-[0.08em] text-white/85 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-[18px] font-semibold tracking-[0.1em] text-white">Soma</p>
-              <p className="mt-1">暖かく、折れない心へ。はたらく人のこころのウェルビーイング・プログラム</p>
+              <p className="mt-1">あたたかく、折れないココロへ。はたらく人のこころのウェルビーイング・プログラム</p>
             </div>
             <p className="tracking-[0.14em]">© Soma. All rights reserved.</p>
           </div>

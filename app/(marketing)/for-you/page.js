@@ -2,7 +2,8 @@ import Image from "next/image";
 import MeshGradient from "@/components/MeshGradient";
 import Link from "next/link";
 import Rv, { Lines } from "@/components/Rv";
-import { BtnDot } from "@/components/buttons";
+import { BtnDot, BTN_PRIMARY_ON_DARK } from "@/components/buttons";
+import SectionHeading from "@/components/SectionHeading";
 
 export const metadata = { title: "あなたへ | Soma" };
 
@@ -163,32 +164,33 @@ function Part({ p, i }) {
 export default function ForYou() {
   return (
     <div className="overflow-hidden bg-soma-mist">
-      {/* Hero: one short benefit + product headline (Hinge Health's "Get rapid migraine relief with
-          Enso" pattern), a one-line explainer, centred (no CTA here; the closing band has it).
-          Background: the same live WebGL gradient as the 使い方 banner (components/MeshGradient.js),
-          but shape 2: a full-bleed vortex that slowly curls around the headline, deep teal at the
-          centre, white only in the corners, no grain. All hero text is white. Bottom-edge fade: .fy-hero-fade in globals.css. */}
-      {/* Same dimensions as the 使い方 hero banner (components/HowToUse.js: h-[320px] md:h-[420px], full width,
-          running up behind the floating navbar); text is centred in the area below the navbar. */}
-      <section className="relative isolate flex h-[320px] flex-col justify-center overflow-hidden px-6 pb-3 pt-[72px] text-center md:h-[420px] md:px-[52px] md:pb-6 md:pt-[84px]">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <MeshGradient shape={2} className="absolute inset-0 h-full w-full" />
-          <span className="fy-hero-fade" />
-        </div>
-        <div className="relative mx-auto max-w-[880px]">
-          <Rv type="fade">
-            <p className="text-[12px] font-semibold tracking-[0.2em] text-white [text-shadow:0_1px_2px_rgba(10,110,108,0.55),0_0_16px_rgba(12,130,128,0.5)] md:text-[13px]">はたらくあなたへ</p>
-          </Rv>
-          <Rv as="h1" type="fade" delay={0.08} className="mt-3 text-[28px] font-semibold leading-[1.4] tracking-[0.06em] text-white [text-shadow:0_1px_2px_rgba(10,110,108,0.45),0_2px_24px_rgba(12,130,128,0.45)] md:mt-4 md:text-[52px] md:leading-[1.35]">
-            からだのこわばりを、
-            <br />
-            Somaでほどく。
-          </Rv>
-          <Rv as="p" type="fade" delay={0.16} className="mx-auto mt-4 max-w-[560px] text-[14px] font-medium leading-[1.9] tracking-[0.06em] text-white [text-shadow:0_1px_2px_rgba(10,110,108,0.55),0_0_18px_rgba(12,130,128,0.5)] md:mt-5 md:text-[16px]">
-            ストレス、眠り、肩・胸・腰の痛みに。
-            <br />
-            1日3分のソマティック・ケアで、からだからととのえます。
-          </Rv>
+      {/* Hero: same layout as the 使い方 page (components/HowToUse.js): the MeshGradient shape-1 banner
+          (h-[320px] md:h-[420px], wipes in from the left, runs up behind the floating navbar) with no
+          text on it, then a GO-style SectionHeading overlapping its bottom edge, offset 30% on desktop.
+          The Japanese benefit headline (Hinge Health's "Get rapid migraine relief with Enso" pattern)
+          and one-line explainer sit under the heading on the same text column. */}
+      <section className="relative pb-6 md:pb-10">
+        <Rv type="wipe" dir="left" className="h-[320px] md:h-[420px]">
+          <div className="relative h-full w-full">
+            <MeshGradient shape={1} className="pointer-events-none absolute inset-0 h-full w-full" />
+          </div>
+        </Rv>
+        <div className="mx-auto max-w-[1180px] px-3">
+          <div className="relative z-10 -mt-[60px] md:-mt-[92px] md:ml-[30%]">
+            <SectionHeading size="go" eyebrow="はたらくあなたへ" title="FOR YOU" />
+            <div className="mt-8 px-5 md:mt-10 md:px-10">
+              <Rv as="h1" type="fade" delay={0.3} className="text-[24px] font-semibold leading-[1.5] tracking-[0.06em] text-slate-900 md:text-[34px]">
+                からだのこわばりを、
+                <br />
+                Somaでほどく。
+              </Rv>
+              <Rv as="p" type="fade" delay={0.4} className="mt-4 max-w-[560px] text-[14px] leading-[1.9] tracking-[0.06em] text-slate-600 md:mt-5 md:text-[16px]">
+                ストレス、眠り、肩・胸・腰の痛みに。
+                <br />
+                1日5〜10分のソマティック・ケアで、からだからととのえます。
+              </Rv>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -228,7 +230,7 @@ export default function ForYou() {
               あなたの勤務先が導入しているか、かんたんに確認できます。
             </Rv>
             <Rv type="fade" delay={0.18} className="mt-10 flex justify-center">
-              <Link href="/demo" className="inline-flex h-14 items-center gap-2 rounded-full bg-white px-8 text-[17px] font-semibold text-[#14a3a0] shadow-[0_10px_24px_-10px_rgba(13,60,80,0.45)] transition hover:brightness-105 active:scale-[0.98]">
+              <Link href="/demo" className={`inline-flex h-14 px-8 text-[17px] ${BTN_PRIMARY_ON_DARK}`}>
                 利用資格を確認
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </Link>

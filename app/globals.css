@@ -6,7 +6,7 @@
 
 html, body {
   font-family: 'Hiragino Kaku Gothic ProN', 'ヒラギノ角ゴ ProN W3', 'Hiragino Sans', sans-serif;
-  background: #ffffff;
+  background: #F5FBFC; /* = soma-mist: one page colour site-wide (cards are white on it) */
   color: #1f2a37;
   -webkit-font-smoothing: antialiased;
   /* Japanese line breaking: wrap only between phrases (bunsetsu), never inside a word, and avoid
@@ -78,7 +78,7 @@ div.tile-bg.tile-lines {
 @media (prefers-reduced-motion: reduce) { div.tile-bg.tile-lines { animation: none; } }
 .tile-dots {
   background:
-    radial-gradient(circle, rgba(64,127,235,0.35) 1px, transparent 1.6px) 0 0 / 14px 14px,
+    /* The dot grid itself is drawn by components/DotField.js (canvas, pointer-reactive). */
     radial-gradient(ellipse at 50% 60%, rgba(103,193,227,0.25), transparent 65%);
   -webkit-mask-image: radial-gradient(ellipse at 50% 60%, #000 30%, transparent 70%);
   mask-image: radial-gradient(ellipse at 50% 60%, #000 30%, transparent 70%);
@@ -224,6 +224,11 @@ div.tile-bg.tile-lines {
   opacity: 0.85;
 }
 
+/* Hover hint on the concept blob: a soft ring that keeps pulsing out from the dot. */
+.blob-hint-ring { animation: blobHint 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+@keyframes blobHint { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .blob-hint-ring { animation: none; opacity: 0.6; } }
+
 /* ---------- Scroll reveals (components/Rv.js), GO-style: slow, eased, staggered ---------- */
 html { scroll-behavior: smooth; }
 .rv { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
@@ -343,4 +348,43 @@ html { scroll-behavior: smooth; }
 /* ---------- あなたへ hero (app/(marketing)/for-you) ----------
    Background is <MeshGradient shape={2}> (WebGL vortex). This only melts its bottom edge into the
    page mist so the next section joins cleanly. */
-.fy-hero-fade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(245,251,252,0) 86%, #F5FBFC 100%); }
+
+/* ---------- Card marquee (components/Marquee.js) ---------- */
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.marquee-track { animation: marqueeX var(--marquee-dur, 60s) linear infinite; will-change: transform; }
+.marquee-track.marquee-reverse { animation-direction: reverse; }
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes marqueeX { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; }
+  .marquee-dup { display: none; }
+}
+
+/* ---------- TECHNOLOGY × THERAPY leaf (components/TechTherapy.js) ---------- */
+/* Each facet's image drifts between two offsets (per-facet --x0/--y0 → --x1/--y1, own duration). */
+.leaf-pan { animation: leafPan 20s ease-in-out infinite alternate; will-change: transform; }
+@keyframes leafPan {
+  from { transform: translate3d(var(--x0, 0), var(--y0, 0), 0) scale(1); }
+  to { transform: translate3d(var(--x1, 0), var(--y1, 0), 0) scale(1.03); }
+}
+.leaf-float { animation: leafFloat 9s ease-in-out infinite; }
+@keyframes leafFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .leaf-pan, .leaf-float { animation: none; } }
+/* Vertical variant (Marquee vertical): solid edges (no fade), slides up by one copy. */
+.marquee.marquee-v { -webkit-mask-image: none; mask-image: none; }
+.marquee-track.marquee-y { animation-name: marqueeY; }
+@keyframes marqueeY { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee.marquee-v { overflow-y: auto; overflow-x: hidden; } }
+
+/* Small mascot poses (Voices, hero notch): a gentle bob that never leaves their box much. */
+.mascot-bob { animation: mascotBob 4.5s ease-in-out infinite; }
+@keyframes mascotBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .mascot-bob { animation: none; } }
+/* The VOICES image wall keeps moving under the pointer (only the horizontal card rows pause). */
+.marquee.marquee-v:hover .marquee-track,
+.marquee.marquee-v:focus-within .marquee-track { animation-play-state: running; }
