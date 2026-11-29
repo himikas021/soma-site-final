@@ -9,7 +9,7 @@ import HeroFx from "./HeroFx";
 
 export default function Hero(props) {
   const { large = false } = props;
-  const frame = `mx-auto w-full max-w-[1180px] px-8 md:px-[52px] ${
+  const frame = `mx-auto w-full max-w-[1280px] px-8 md:px-[52px] lg:px-8 ${
     large ? "flex flex-1 flex-col justify-center py-12" : "pb-28 pt-16 md:pt-20"
   }`;
 

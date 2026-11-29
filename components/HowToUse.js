@@ -184,14 +184,14 @@ export default function HowToUse() {
             <MeshGradient shape={1} className="pointer-events-none absolute inset-0 h-full w-full" />
           </div>
         </Rv>
-        <div className="mx-auto max-w-[1180px] px-3">
+        <div className="mx-auto max-w-[1280px] px-3">
           <div className="relative z-10 -mt-[60px] md:-mt-[92px] md:ml-[30%]">
             <SectionHeading size="go" eyebrow="Somaの使い方" title="HOW TO USE" />
           </div>
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1180px] px-3">
+      <div className="mx-auto max-w-[1280px] px-3">
         {STEPS.map((s, i) => (
           <Step key={s.title} s={s} i={i} />
         ))}

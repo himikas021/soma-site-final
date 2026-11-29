@@ -8,8 +8,15 @@ export default function Login() {
   return (
     <main className="relative flex min-h-screen flex-col">
       <Orbs />
-      <header className="mx-auto flex h-24 w-full max-w-[1180px] items-center justify-between px-6">
-        <Link href="/" className="text-[26px] font-semibold tracking-[0.06em] text-slate-900">Soma</Link>
+      <header className="mx-auto flex h-24 w-full max-w-[1280px] items-center justify-between px-8 md:px-[52px] lg:px-8">
+        {/* Same logo lockup as the site navbar (mascot blob | wordmark), without the pill */}
+        <Link href="/" aria-label="Soma ホーム" className="flex items-center gap-3 sm:gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/soma-blob.svg" alt="" width="52" height="45" className="h-9 w-auto sm:h-[45px]" />
+          <span aria-hidden className="h-7 w-px bg-slate-900/10 sm:h-8" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/soma-wordmark.svg" alt="Soma" width="88" height="27" className="h-[22px] w-auto sm:h-[27px]" />
+        </Link>
         <Link href="/demo" className="text-[14px] font-semibold text-soma-blue">デモを依頼 ›</Link>
       </header>
       <section className="flex flex-1 items-center justify-center px-6 pb-24">

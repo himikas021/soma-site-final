@@ -26,7 +26,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-soma-mist">
       <header className="border-b border-slate-900/[0.06] bg-white">
-        <div className="mx-auto flex h-20 max-w-[1180px] items-center justify-between px-6">
+        <div className="mx-auto flex h-20 max-w-[1280px] items-center justify-between px-8 md:px-[52px] lg:px-8">
           <div className="flex items-center gap-4">
             <Link href="/" className="text-[24px] font-semibold tracking-[0.06em] text-slate-900">Soma</Link>
             <span className="rounded-full bg-soma-yellow px-3 py-1 text-[12px] font-semibold text-slate-800">HR</span>
@@ -38,7 +38,7 @@ export default function Dashboard() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1180px] px-6 py-12">
+      <main className="mx-auto max-w-[1280px] px-8 md:px-[52px] lg:px-8 py-12">
         <div className="fade-up">
           <p className="text-[13px] font-semibold tracking-[0.2em] text-soma-teal">2026年11月</p>
           <h1 className="mt-2 text-[30px] tracking-[0.04em] text-slate-900">組織ウェルビーイング概況</h1>

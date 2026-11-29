@@ -76,7 +76,7 @@ export default function Evidence() {
       <Voices />
 
       {/* Sources */}
-      <section className="mx-auto max-w-[1180px] px-3 pb-24 pt-24">
+      <section className="mx-auto max-w-[1280px] px-3 pb-24 pt-24">
         <Rv type="fade">
           <div className="rounded-[24px] bg-white px-6 py-10 shadow-soft ring-1 ring-slate-900/[0.05] md:px-10 md:py-12">
             <p className="text-[13px] tracking-[0.2em] text-slate-400">REFERENCES</p>

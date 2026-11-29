@@ -128,7 +128,7 @@ function QuoteRotator() {
 export default function Voices() {
   return (
     <section id="voices" className="relative scroll-mt-28 overflow-x-clip pt-36 md:pt-44">
-      <div className="mx-auto grid max-w-[1180px] gap-12 px-3 lg:h-[calc(100svh-120px)] lg:max-h-[760px] lg:min-h-[500px] lg:grid-cols-2 lg:gap-10">
+      <div className="mx-auto grid max-w-[1280px] gap-12 px-3 lg:h-[calc(100svh-120px)] lg:max-h-[760px] lg:min-h-[500px] lg:grid-cols-2 lg:gap-10">
         {/* Copy: vertically centred in the one-screen block */}
         <div className="flex flex-col justify-center">
           {/* Heading with the coffee mascot standing right beside the title */}
@@ -139,7 +139,7 @@ export default function Voices() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/img/mascot/coffee.svg" alt="" aria-hidden draggable={false} className="pointer-events-none absolute bottom-0 left-[170px] h-[80px] w-auto select-none md:left-[300px] md:h-[104px]" />
           </div>
-          <div className="mt-8 px-5 md:px-10 [@media(max-height:720px)]:mt-5">
+          <div className="mt-8 px-5 md:px-10 lg:px-5 [@media(max-height:720px)]:mt-5">
             <Rv type="fade" delay={0.16} className="relative">
               <QuoteRotator />
             </Rv>
@@ -156,7 +156,7 @@ export default function Voices() {
         <div className="relative h-[420px] lg:h-full">
           <div
             className="absolute inset-0 grid grid-cols-2 gap-5 px-3 lg:pl-6 lg:pr-0"
-            style={{ marginRight: "min(0px, calc((1180px - 100vw) / 2))" }}
+            style={{ marginRight: "min(0px, calc((1280px - 100vw) / 2))" }}
           >
             <Marquee vertical duration={46} className="h-full">
               {COL_A.map(([f, r, x, c, m]) => <WallPhoto key={f} f={f} ratio={r} x={x} corner={c} pose={m} />)}

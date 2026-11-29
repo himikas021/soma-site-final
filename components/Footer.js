@@ -91,7 +91,7 @@ export default function Footer() {
         <div aria-hidden className="footer-glow-a pointer-events-none absolute -left-24 -top-24 h-[360px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(143,227,214,0.55),rgba(143,227,214,0))] blur-[30px]" />
         <div aria-hidden className="footer-glow-b pointer-events-none absolute -right-16 top-10 h-[320px] w-[460px] rounded-full bg-[radial-gradient(closest-side,rgba(251,255,140,0.35),rgba(251,255,140,0))] blur-[40px]" />
 
-        <div className="relative mx-auto grid max-w-[1180px] gap-12 px-8 pb-10 pt-14 md:grid-cols-12 md:gap-8 md:px-[52px]">
+        <div className="relative mx-auto grid max-w-[1280px] gap-12 px-8 pb-10 pt-14 md:grid-cols-12 md:gap-8 md:px-[52px] lg:px-8">
           {/* Link columns */}
           <nav className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 md:col-span-8">
             {COLS.map((c) => (
@@ -139,7 +139,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom row */}
-        <div className="relative mx-auto max-w-[1180px] px-8 md:px-[52px]">
+        <div className="relative mx-auto max-w-[1280px] px-8 md:px-[52px] lg:px-8">
           <div className="flex flex-col gap-3 border-t border-white/30 py-8 text-[12px] tracking-[0.08em] text-white/85 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-[18px] font-semibold tracking-[0.1em] text-white">Soma</p>

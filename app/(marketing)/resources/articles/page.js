@@ -18,7 +18,7 @@ export default function Articles() {
   return (
     <>
       <Hero eyebrow="リソース" lines={["健康コラム"]} sub="はたらく人のこころとからだに役立つ、セルフケアのヒントをお届けします。" />
-      <section className="mx-auto max-w-[1180px] px-3 py-24">
+      <section className="mx-auto max-w-[1280px] px-3 py-24">
         <div className="grid gap-6 md:grid-cols-3">
           {ARTICLES.map((a, i) => (
             <Rv key={a.t} type="fade" delay={0.08 * (i % 3)}>

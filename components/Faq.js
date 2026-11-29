@@ -153,7 +153,7 @@ export default function Faq({
     });
 
   return (
-    <section className="mx-auto max-w-[1180px] px-8 py-20 md:px-[52px] md:py-28">
+    <section className="mx-auto max-w-[1280px] px-8 py-20 md:px-[52px] lg:px-8 md:py-28">
       <div>
         <div className="flex flex-col gap-10 md:flex-row md:gap-16">
           <div className="md:w-[34%] md:shrink-0">

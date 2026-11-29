@@ -17,7 +17,7 @@ export default function Pricing() {
         lines={["組織の規模に合わせたプラン"]}
         sub="法定外福利厚生費として導入可能。利用実績に応じたPayPayポイント還元に対応。"
       />
-      <section className="mx-auto grid max-w-[1180px] gap-6 px-3 py-24 md:grid-cols-2">
+      <section className="mx-auto grid max-w-[1280px] gap-6 px-3 py-24 md:grid-cols-2">
         {PLANS.map((p) => (
           <div key={p.t} className="relative overflow-hidden rounded-[24px] bg-white px-5 py-10 shadow-soft ring-1 ring-slate-900/[0.05] md:px-10 md:py-14">
             <div className={`tile-bg ${p.bg} absolute inset-0 opacity-70`} aria-hidden />

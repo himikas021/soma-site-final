@@ -86,7 +86,7 @@ const PILLARS = [
 
 export default function ConceptPillars() {
   return (
-    <section className="relative z-10 mx-auto max-w-[1180px] px-3 pb-8 pt-24 md:pt-40">
+    <section className="relative z-10 mx-auto max-w-[1280px] px-3 pb-8 pt-24 md:pt-40">
       {/* relative z-10: paints above the concept hero's diamond, which dips into this section */}
       {/* PayPay-style centred heading */}
       <div className="text-center">

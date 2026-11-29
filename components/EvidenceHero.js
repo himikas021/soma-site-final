@@ -19,13 +19,16 @@ const PARAS = [
 export default function EvidenceHero() {
   return (
     <section className="relative overflow-hidden bg-white pt-[88px]">
-      <div className="relative mx-auto grid max-w-[1180px] items-center gap-14 px-8 pb-10 pt-16 md:px-[52px] md:pb-14 md:pt-24 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <div className="relative mx-auto grid max-w-[1280px] items-center gap-14 px-8 pb-10 pt-16 md:px-[52px] lg:px-8 md:pb-14 md:pt-24 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         {/* Photo card (left on desktop, below the text on mobile), modelled on the clinic hero:
             a rounded photo with a notch cut into its top-left corner, where the mascot sits. The notch
             is page-coloured and its two concave corners are radial-gradient pieces (radius R). */}
         <div className="fade-up order-2 lg:order-1" style={{ animationDelay: "0.3s" }}>
           <div className="relative mx-auto w-full max-w-[620px]">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] lg:aspect-[5/4]">
+            {/* Taller crop (user asked for a longer image): square on phones, slightly portrait on desktop.
+                The photo is a 1.9:1 panorama with both women in its left half, so the crop keeps to the
+                photo's left edge (object-position 0%), which pushes the people as far right as possible so the smiling face sits clear of the mascot notch; the window is dropped. */}
+            <div className="relative aspect-square overflow-hidden rounded-[28px] lg:aspect-[1/1.1]">
               <Image
                 src={hero}
                 alt="ソファで向かい合い、笑顔で話す2人の女性"

@@ -237,7 +237,7 @@ export default function TechTherapy() {
     <section id="technology" className="relative scroll-mt-28 overflow-x-clip pt-24">
       {/* Soft white arc sweeping behind the text (daico's curved band) */}
       <div aria-hidden className="pointer-events-none absolute -right-[25%] top-[4%] h-[620px] w-[95%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.9),rgba(255,255,255,0.6)_65%,rgba(255,255,255,0))]" />
-      <div className="relative mx-auto grid max-w-[1180px] gap-14 px-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
+      <div className="relative mx-auto grid max-w-[1280px] gap-14 px-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
         {/* Leaf: large, sticky, starting level with the heading */}
         <div className="order-2 px-4 pb-8 lg:order-1 lg:px-0 lg:pb-0">
           <div className="lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:items-center">
@@ -245,7 +245,7 @@ export default function TechTherapy() {
           </div>
         </div>
 
-        <div className="order-1 px-5 md:px-10 lg:order-2 lg:px-0 lg:pt-6">
+        <div className="order-1 px-5 md:px-10 lg:order-2 lg:px-5 lg:pt-6">
           {/* Section heading in the site-wide ABOUT SOMA style, at the top of the text column (daico) */}
           <SectionHeading eyebrow="TECHNOLOGY" title="Somaのテクノロジー" nowrap titleClassName="mt-3 text-[28px] leading-[1.2] md:mt-4 md:text-[40px] lg:text-[36px] xl:text-[42px]" className="!px-0" />
           <Rv type="fade" className="mt-10 md:mt-14">

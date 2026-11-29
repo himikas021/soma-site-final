@@ -65,7 +65,7 @@ export default function Employers() {
       </Hero>
 
       {/* Intro: text + image (Hinge's hero split, as the first section under our shared hero) */}
-      <section className="mx-auto max-w-[1180px] px-3 pt-24">
+      <section className="mx-auto max-w-[1280px] px-3 pt-24">
         <div className="grid items-center gap-10 rounded-[24px] bg-white px-5 py-12 shadow-soft ring-1 ring-slate-900/[0.05] md:grid-cols-2 md:gap-14 md:px-10 md:py-16">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-soma-mist px-4 py-2 text-[13px] font-semibold tracking-[0.06em] text-slate-700 ring-1 ring-slate-900/[0.06]">
@@ -91,7 +91,7 @@ export default function Employers() {
       </section>
 
       {/* Benefits */}
-      <section className="mx-auto max-w-[1180px] px-3 pt-24">
+      <section className="mx-auto max-w-[1280px] px-3 pt-24">
         <SectionHeading eyebrow="導入のメリット" title="BENEFITS" />
         <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-2">
           {BENEFITS.map((b, i) => (
@@ -105,7 +105,7 @@ export default function Employers() {
       </section>
 
       {/* How it works */}
-      <section className="mx-auto max-w-[1180px] px-3 pt-24">
+      <section className="mx-auto max-w-[1280px] px-3 pt-24">
         <SectionHeading eyebrow="導入の流れ" title="HOW IT WORKS" />
         <div className="mt-10 rounded-[24px] bg-white px-5 py-12 shadow-soft ring-1 ring-slate-900/[0.05] md:mt-14 md:px-10 md:py-16">
           <ol className="grid gap-10 md:grid-cols-3 md:gap-10">
@@ -122,7 +122,7 @@ export default function Employers() {
       </section>
 
       {/* Privacy + ROI */}
-      <section className="mx-auto max-w-[1180px] px-3 pb-24 pt-24">
+      <section className="mx-auto max-w-[1280px] px-3 pb-24 pt-24">
         <div className="grid items-center gap-10 rounded-[24px] bg-white px-5 py-12 shadow-soft ring-1 ring-slate-900/[0.05] md:grid-cols-2 md:gap-14 md:px-10 md:py-16">
           <Placeholder label="人事ダッシュボード（画面）" />
           <div>

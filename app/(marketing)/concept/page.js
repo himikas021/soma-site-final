@@ -14,7 +14,7 @@ export default function Concept() {
       {/* CONCEPT: 心・成長・植物 (PayPay-style heading, Upwork-style cards) */}
       <ConceptPillars />
 
-      <section className="mx-auto max-w-[1180px] px-3 py-24">
+      <section className="mx-auto max-w-[1280px] px-3 py-24">
         <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
           <div className="rounded-[24px] bg-white px-5 py-10 shadow-soft md:px-10 md:py-14">
             <p className="text-[13px] tracking-[0.2em] text-slate-400">PRESENTEEISM</p>

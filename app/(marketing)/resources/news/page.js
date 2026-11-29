@@ -82,7 +82,7 @@ export default function News() {
       {/* PICK UP: endless horizontal scroll (full-bleed). No hero: top padding clears the floating
           header, and this heading is the page's h1. */}
       <section className="pt-36 md:pt-44">
-        <div className="mx-auto max-w-[1180px] px-3">
+        <div className="mx-auto max-w-[1280px] px-3">
           <SectionHeading as="h1" eyebrow="お知らせ" title="PICK UP" />
         </div>
         <Rv type="fade" delay={0.1} className="mt-10 md:mt-14">
@@ -93,7 +93,7 @@ export default function News() {
       </section>
 
       {/* All news: 3-column cards */}
-      <section className="mx-auto max-w-[1180px] px-3 pb-24 pt-24">
+      <section className="mx-auto max-w-[1280px] px-3 pb-24 pt-24">
         <SectionHeading eyebrow="すべてのお知らせ" title="NEWS" />
         <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
           {NEWS.map((n, i) => (

@@ -10,7 +10,7 @@ import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "./buttons";
 export default function StoryBand() {
   return (
     <section id="story" className="scroll-mt-0 bg-white">
-      <div className="mx-auto max-w-[1180px] px-3 py-16">
+      <div className="mx-auto max-w-[1280px] px-3 py-16">
         <Reveal>
           <div className="relative min-h-[460px] overflow-hidden rounded-[24px] ring-1 ring-slate-900/[0.06] md:min-h-[520px]">
             <Image

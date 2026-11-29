@@ -55,9 +55,9 @@ export default function ConceptHero() {
       {/* Phones: rounded gradient band behind the copy */}
       <div aria-hidden className="absolute inset-x-0 top-0 h-[540px] rounded-b-[64px] blur-[10px] md:hidden" style={{ background: MAIN }} />
 
-      <div className="relative mx-auto grid min-h-[620px] max-w-[1180px] items-center gap-6 px-3 pb-16 pt-10 md:min-h-[680px] md:grid-cols-12 md:pb-20 md:pt-6">
+      <div className="relative mx-auto grid min-h-[620px] max-w-[1280px] items-center gap-6 px-3 pb-16 pt-10 md:min-h-[680px] md:grid-cols-12 md:pb-20 md:pt-6">
         {/* Copy */}
-        <div className="px-5 text-white [text-shadow:0_1px_14px_rgba(10,70,90,0.22)] md:col-span-6 md:px-10">
+        <div className="px-5 text-white [text-shadow:0_1px_14px_rgba(10,70,90,0.22)] md:col-span-6 md:px-10 lg:px-5">
           <Rv as="p" type="fade" delay={0.2} className="text-[15px] font-semibold tracking-[0.2em] text-white/90">
             コンセプト
           </Rv>

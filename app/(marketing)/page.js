@@ -27,12 +27,12 @@ export default function Home() {
 
       {/* ABOUT SOMA on a white band (like GO) */}
       <section id="about" className="scroll-mt-24 bg-white">
-        <div className="mx-auto max-w-[1180px] px-3 pb-24 pt-20 md:pb-32 md:pt-32">
+        <div className="mx-auto max-w-[1280px] px-3 pb-24 pt-20 md:pb-32 md:pt-32">
           <AboutSoma />
         </div>
       </section>
 
-      <section id="features" className="mx-auto max-w-[1180px] scroll-mt-24 px-3 py-24">
+      <section id="features" className="mx-auto max-w-[1280px] scroll-mt-24 px-3 py-24">
         <SectionHeading eyebrow="Somaの機能" title="FEATURES" className="mb-10 md:mb-14" />
         <Rv type="fade">
           <Bento />

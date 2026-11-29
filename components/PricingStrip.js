@@ -4,7 +4,7 @@ import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "./buttons";
 // Stripe-style one-line pricing summary that leads into the closing CTA.
 export default function PricingStrip() {
   return (
-    <section className="mx-auto flex max-w-[1180px] flex-col gap-8 px-8 py-16 md:flex-row md:items-end md:justify-between md:px-[52px]">
+    <section className="mx-auto flex max-w-[1280px] flex-col gap-8 px-8 py-16 md:flex-row md:items-end md:justify-between md:px-[52px] lg:px-8">
       <div>
         <h2 className="text-[26px] font-normal tracking-[0.06em] text-slate-900 md:text-[32px]">
           会社が導入して、従業員は無料。

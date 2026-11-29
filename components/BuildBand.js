@@ -85,7 +85,7 @@ export default function BuildBand() {
           visibly softened the gradient). */}
       <Image src={bg} alt="" fill unoptimized placeholder="blur" className="object-cover" />
 
-      <div className="relative mx-auto flex h-[560px] max-w-[1180px] flex-col items-center justify-center px-6 text-center sm:h-[620px] md:h-[680px]">
+      <div className="relative mx-auto flex h-[560px] max-w-[1280px] flex-col items-center justify-center px-8 md:px-[52px] lg:px-8 text-center sm:h-[620px] md:h-[680px]">
         <h2 className="text-[34px] font-semibold leading-[1.25] tracking-[0.02em] md:text-[56px]">
           さあ、はじめよう。
           <br />

@@ -35,7 +35,9 @@ button, .whitespace-nowrap { text-wrap: nowrap; }
 .fade-up { animation: fadeUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }
 
-/* ---------- Bento tile backgrounds (palette, slowly drifting) ---------- */
+/* ---------- Bento tile backgrounds (pastel palette, slowly drifting) ---------- */
+/* Pastel versions of the brand colours (user: full-strength gradients felt harsh; wants calm):
+   yellow #FCFFD0, teal #A8EAE5, sky #C3E7F4, blue #C2D5F8, mint #D2F3EE, aqua #B8E8E6. */
 /* Seamless loop: the gradient travels a circle (one registered angle, linear, 0 -> 360deg), so
    there is no stop-and-reverse and the end of each cycle is identical to the start.
    `div.tile-bg` out-specifies the per-tile `background:` shorthands below, which would otherwise
@@ -48,12 +50,12 @@ div.tile-bg {
 @keyframes drift { to { --drift: 360deg; } }
 
 .tile-sweep {
-  background: linear-gradient(160deg, transparent 38%, #FBFF8C 50%, #1ECDCA 62%, #67C1E3 76%, #407FEB 90%, #1ECDCA 100%);
+  background: linear-gradient(160deg, transparent 38%, #FCFFD0 50%, #A8EAE5 62%, #C3E7F4 76%, #C2D5F8 90%, #A8EAE5 100%);
   background-size: 200% 200%;
   clip-path: polygon(0 100%, 0 70%, 40% 50%, 100% 22%, 100% 100%);
 }
 .tile-rise {
-  background: linear-gradient(180deg, transparent 30%, #F5FBFC 45%, #FBFF8C 60%, #1ECDCA 74%, #67C1E3 86%, #407FEB 100%);
+  background: linear-gradient(180deg, transparent 30%, #F5FBFC 45%, #FCFFD0 60%, #A8EAE5 74%, #C3E7F4 86%, #C2D5F8 100%);
   background-size: 100% 200%;
   /* Fixed mask (doesn't move with the drift/parallax): the top ~45% of the tile always stays white,
      colour only rises in from the lower part. */
@@ -61,17 +63,17 @@ div.tile-bg {
   mask-image: linear-gradient(180deg, transparent 0%, transparent 42%, #000 72%);
 }
 .tile-lines {
-  background: linear-gradient(200deg, #F5FBFC 0%, #8FE3D6 22%, #1ECDCA 42%, #67C1E3 62%, #407FEB 80%, #1ECDCA 100%);
+  background: linear-gradient(200deg, #F5FBFC 0%, #D2F3EE 22%, #A8EAE5 42%, #C3E7F4 62%, #C2D5F8 80%, #A8EAE5 100%);
   /* Distinct stops (not a near-flat teal) so the 200% drift is clearly visible. */
   background-size: 200% 200%;
   clip-path: polygon(55% 0, 100% 0, 100% 100%, 0 100%, 0 60%);
 }
 /* 体チェックイン tile: livelier than the other tiles. The colours travel a wider circle (300%) at
    twice the speed, and the diagonal edge slowly sweeps back and forth like a tide. Both animations
-   also run on the hover colour-dodge copy (same classes), so the two layers stay in sync. */
+   also run on the hover colour-dodge copy. Slowed down (22s / 18s) to keep it calm (same classes), so the two layers stay in sync. */
 div.tile-bg.tile-lines {
   background-size: 300% 300%;
-  animation: drift 10s linear infinite, linesEdge 9s ease-in-out infinite;
+  animation: drift 22s linear infinite, linesEdge 18s ease-in-out infinite;
 }
 @keyframes linesEdge {
   0%, 100% { clip-path: polygon(55% 0, 100% 0, 100% 100%, 0 100%, 0 60%); }
@@ -82,13 +84,13 @@ div.tile-bg.tile-lines {
 .tile-dots {
   background:
     /* The dot grid itself is drawn by components/DotField.js (canvas, pointer-reactive). */
-    radial-gradient(ellipse at 50% 60%, rgba(103,193,227,0.25), transparent 65%);
+    radial-gradient(ellipse at 50% 60%, rgba(103,193,227,0.18), transparent 65%);
   -webkit-mask-image: radial-gradient(ellipse at 50% 60%, #000 30%, transparent 70%);
   mask-image: radial-gradient(ellipse at 50% 60%, #000 30%, transparent 70%);
 }
 .tile-arc {
   background:
-    radial-gradient(circle at 110% 110%, #1ECDCA 0%, #62C9C8 22%, #67C1E3 38%, #FBFF8C 55%, transparent 70%);
+    radial-gradient(circle at 110% 110%, #A8EAE5 0%, #B8E8E6 22%, #C3E7F4 38%, #FCFFD0 55%, transparent 70%);
   background-size: 200% 200%;
 }
 
@@ -106,29 +108,30 @@ div.tile-bg.tile-lines {
   animation: none; /* no background drift: the tide above is the motion */
   background-size: 100% 100%;
   background: radial-gradient(circle at 104% 106%,
-    #407FEB calc(var(--roi-p) * 26%),
-    #1ECDCA calc(8% + var(--roi-p) * 50%),
-    #62C9C8 calc(16% + var(--roi-p) * 54%),
-    #8FE3D6 calc(26% + var(--roi-p) * 54%),
-    #FBFF8C calc(40% + var(--roi-p) * 50%),
+    #C2D5F8 calc(var(--roi-p) * 26%),
+    #A8EAE5 calc(8% + var(--roi-p) * 50%),
+    #B8E8E6 calc(16% + var(--roi-p) * 54%),
+    #D2F3EE calc(26% + var(--roi-p) * 54%),
+    #FCFFD0 calc(40% + var(--roi-p) * 50%),
     transparent calc(54% + var(--roi-p) * 46%));
   /* Top-left corner (behind the title) always stays white. */
   -webkit-mask-image: linear-gradient(140deg, transparent 0%, transparent 30%, #000 58%);
   mask-image: linear-gradient(140deg, transparent 0%, transparent 30%, #000 58%);
 }
-/* Each line turns white as the blue front (moving from the bottom-right corner) reaches it:
-   the small lines first, then 推定目標, then the big score — 0 = original colour, 1 = white. */
+/* Each line shifts colour as the blue front (moving from the bottom-right corner) reaches it:
+   the small lines first, then 推定目標, then the big score. With the pastel background the text
+   deepens (not white) so it stays readable — 0 = original colour, 1 = deeper shade. */
 .roi-ink-sub {
   --ink: clamp(0, calc((var(--roi-p) - 0.42) / 0.12), 1);
-  color: color-mix(in srgb, #ffffff calc(var(--ink) * 100%), #64748b);
+  color: color-mix(in srgb, #334155 calc(var(--ink) * 100%), #64748b);
 }
 .roi-ink-accent {
   --ink: clamp(0, calc((var(--roi-p) - 0.45) / 0.12), 1);
-  color: color-mix(in srgb, #ffffff calc(var(--ink) * 100%), #1ECDCA);
+  color: color-mix(in srgb, #0b8f8c calc(var(--ink) * 100%), #1ECDCA);
 }
 .roi-ink-main {
   --ink: clamp(0, calc((var(--roi-p) - 0.74) / 0.12), 1);
-  color: color-mix(in srgb, #ffffff calc(var(--ink) * 100%), #22313a);
+  color: color-mix(in srgb, #0f2a33 calc(var(--ink) * 100%), #22313a);
 }
 @media (prefers-reduced-motion: reduce) { .roi-tile { animation: none; } }
 
@@ -147,7 +150,7 @@ div.tile-bg.tile-lines {
   transition: transform 3.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* Hover: the gradient gently swells; the complementary-colour flip is local to the pointer (below). */
-.tile-fx:hover .tile-bg { transform: scale(1.08); filter: saturate(1.18) brightness(1.03); }
+.tile-fx:hover .tile-bg { transform: scale(1.06); filter: saturate(1.06); }
 /* Pointer-local colour dodge: a copy of the tile's gradient (same shape and transparency) is
    colour-dodged onto the tile through a soft circle that sits exactly under the cursor (--rx/--ry,
    raw from TileFx), so the colours there blow out into a bright, luminous glow (blue -> cyan-white,
@@ -171,7 +174,7 @@ div.tile-bg.tile-lines {
 .tile-fx[data-live]:hover .tile-flip { --flip-r: 170px; }
 /* The dodge copy keeps the tile's own colours (no hue change). */
 .tile-bg.tile-bg-flip,
-.tile-fx:hover .tile-bg.tile-bg-flip { filter: saturate(1.15); }
+.tile-fx:hover .tile-bg.tile-bg-flip { filter: saturate(1.04); }
 .tile-spot {
   opacity: 0;
   transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1);

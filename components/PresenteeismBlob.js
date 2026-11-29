@@ -66,14 +66,14 @@ export default function PresenteeismBlob() {
 
   return (
     // Full-bleed band on the site-wide page colour (white); content stays on the site frame
-    // (1180px).
+    // (1280px).
     <section className="pb-16">
       <div ref={ref} className="relative overflow-hidden bg-white">
         {/* Stats row */}
         <div className="relative">
           <span aria-hidden className="stat-accent absolute inset-x-0 top-0 h-px" />
           <span aria-hidden className="stat-accent absolute inset-x-0 -bottom-px h-px" />
-          <dl className="mx-auto grid max-w-[1180px] grid-cols-2 gap-x-6 gap-y-10 px-6 py-12 md:grid-cols-4 md:px-10 md:py-14">
+          <dl className="mx-auto grid max-w-[1280px] grid-cols-2 gap-x-6 gap-y-10 px-8 md:px-[52px] lg:px-8 py-12 md:grid-cols-4 md:py-14">
             {STATS.map((s) => (
               // Each stat darkens on hover (number to near-black, label a step darker).
               <div key={s.n} className="group cursor-default text-center">
@@ -89,9 +89,9 @@ export default function PresenteeismBlob() {
 
         {/* Clean white panel with the fine-grain particle blob, centred on the bottom edge */}
         {/* fit > 1 because the artwork has transparent padding; fitWidth keeps it inside phones.
-            radius = size of the teal circle the cursor opens in the dots (was 110, user asked for smaller). */}
+            radius = size of the teal circle the cursor opens in the dots (110 felt too big, 60 too small). */}
         <div className="relative h-[420px] md:h-[740px]">
-          <BlobParticles hoverColor="#1ECDCA" radius={60} anchor="bottom" fit={1.22} fitWidth={0.95} onTouch={onTouch} />
+          <BlobParticles hoverColor="#1ECDCA" radius={85} anchor="bottom" fit={1.22} fitWidth={0.95} onTouch={onTouch} />
 
           {/* Hover hint above the blob's head (over the leaves), pointing down at it. Mouse/trackpad
               only: the canvas doesn't react to touch. */}
@@ -109,7 +109,7 @@ export default function PresenteeismBlob() {
           </div>
         </div>
 
-        <p className="px-6 py-4 text-center text-[11px] leading-relaxed text-slate-400 md:px-10">
+        <p className="mx-auto max-w-[1280px] px-8 md:px-[52px] lg:px-8 py-4 text-center text-[11px] leading-relaxed text-slate-400">
           出典：Yoshimoto T, et al. J Occup Environ Med. 2020;62(10):883–888（日本の労働者10,000人を対象としたオンライン調査、2019年）。
           金額は論文の米ドル値を1ドル＝109.97円で換算。{" "}
           <a

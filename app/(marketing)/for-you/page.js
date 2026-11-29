@@ -136,7 +136,7 @@ const PAIN_ART = {
 function Part({ p, i }) {
   const flip = i % 2 === 1; // alternate: text left / art right, then art left / text right
   return (
-    <section className="mx-auto max-w-[1180px] px-8 py-20 md:px-[52px] md:py-28">
+    <section className="mx-auto max-w-[1280px] px-8 py-20 md:px-[52px] lg:px-8 md:py-28">
       <div className={`flex flex-col items-center gap-12 md:flex-row md:gap-20 ${flip ? "md:flex-row-reverse" : ""}`}>
         <div className="w-full md:w-1/2">
           <Rv type="fade">
@@ -176,10 +176,10 @@ export default function ForYou() {
             <MeshGradient shape={1} className="pointer-events-none absolute inset-0 h-full w-full" />
           </div>
         </Rv>
-        <div className="mx-auto max-w-[1180px] px-3">
+        <div className="mx-auto max-w-[1280px] px-3">
           <div className="relative z-10 -mt-[60px] md:-mt-[92px] md:ml-[30%]">
             <SectionHeading size="go" eyebrow="はたらくあなたへ" title="FOR YOU" />
-            <div className="mt-8 px-5 md:mt-10 md:px-10">
+            <div className="mt-8 px-5 md:mt-10 md:px-10 lg:px-5">
               <Rv as="h1" type="fade" delay={0.3} className="text-[24px] font-semibold leading-[1.5] tracking-[0.06em] text-slate-900 md:text-[34px]">
                 からだのこわばりを、
                 <br />
@@ -212,7 +212,7 @@ export default function ForYou() {
           <path d="M0 70 C 240 10, 460 10, 720 90 S 1200 150, 1440 40 V160 H0 Z" fill="url(#fyWave)" />
         </svg>
         <div className="bg-gradient-to-r from-[#1ECDCA] via-[#67C1E3] to-[#62C9C8] pb-24 pt-6 text-white md:pb-32">
-          <div className="mx-auto max-w-[1180px] px-8 text-center md:px-[52px]">
+          <div className="mx-auto max-w-[1280px] px-8 text-center md:px-[52px] lg:px-8">
             {/* Closing CTA, after Hinge Health's "$0 cost to you / Build your care plan today / Check
                 eligibility" block: eyebrow with a dot (the cost claim matches PricingStrip: employees
                 pay nothing), headline, one supporting line, then the eligibility button. No eligibility

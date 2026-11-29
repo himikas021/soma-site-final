@@ -21,7 +21,7 @@ export default function SectionHeading({ eyebrow, title, accent, className = "",
   const go = size === "go";
   const label = accent ? `${title} ${accent}` : title;
   return (
-    <div className={`px-5 md:px-10 ${className}`}>
+    <div className={`px-5 md:px-10 lg:px-5 ${className}`}>
       <div className="relative flex items-center">
         <Rv type="line" aria-hidden className={`absolute right-full mr-3 h-px w-5 bg-gradient-to-r from-soma-teal to-soma-blue ${go ? "md:mr-5 md:w-[84px]" : "md:w-7"}`} />
         <Rv as="p" type="fade" delay={0.1} className={`text-[14px] font-semibold tracking-[0.2em] text-slate-900 ${go ? "md:text-[18px]" : "md:text-[15px]"}`}>
