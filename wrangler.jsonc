@@ -1,0 +1,12 @@
+// Cloudflare deploy config: serves the static export (npm run build:static -> out/) as a
+// Workers static-assets site. Deploy with `npm run deploy`.
+{
+  "name": "soma-site",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./out",
+    // /concept serves concept.html; unknown paths get the exported 404 page.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
