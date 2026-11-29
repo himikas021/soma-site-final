@@ -90,8 +90,15 @@ void main() {
              // so the band tapers off through the right side (~80% down) instead of being cut by the
              // hero's bottom edge; the bottom stays white and joins the next section cleanly.
              + 0.55 * smoothstep(0.62, 1.0, p.y);
-  // Portrait / phone screens: shift the wave right so it doesn't swallow the headline.
-  edge += 0.3 * smoothstep(1.0, 0.5, aspect);
+  // Portrait / phone screens (Stripe's mobile hero): the ribbon only fills the top-right corner.
+  // It starts ~24% across at the top (behind the logo pill) and curves out to leave the right edge ~62% down, so the
+  // headline sits mostly on white with just its tail running into the colour. Blends in as the
+  // screen turns portrait (aspect 1.0 -> 0.6). Mirrored in edgeX() (JS).
+  float pf = smoothstep(1.0, 0.6, aspect);
+  float edgeP = 0.24 + 0.76 * pow(p.y / 0.62, 1.5)
+              + 0.03 * sin(p.y * 4.0 + t * 0.55)
+              + 0.02 * sin(p.y * 6.3 - t * 0.23 + 1.7) * cos(t * 0.11);
+  edge = mix(edge, edgeP, pf);
   float d = (p.x - edge) * aspect;          // distance from the wave, in hero-height units
   vec2 flow = vec2(d, p.y);
   if (uShape > 0.5) {
@@ -104,13 +111,18 @@ void main() {
   }
   // Misty, diffused boundary (~30px each side of the wave). Only the diagonal is feathered:
   // nothing fades toward the top/right/bottom, so colour runs cleanly to every outer edge.
-  float mask = smoothstep(-0.035, 0.035, d);
+  // Portrait: d is compressed by the narrow aspect, so tighten the feather to keep a crisp,
+  // Stripe-like ribbon edge (~12px) instead of a wide haze.
+  float fe = 0.035 * mix(1.0, 0.35, pf);
+  float mask = smoothstep(-fe, fe, d);
 
   // Domain-warped noise flowing along the ribbon.
   vec2 q = flow;
   float n1 = snoise(vec3(q * vec2(1.2, 1.6), t * 0.07));
   float n2 = snoise(vec3(q * 2.4 + n1 * 0.7, t * 0.11 + 10.0));
-  float k = clamp(d * 1.25 + n1 * 0.2 + n2 * 0.09, 0.0, 1.0);
+  // On portrait the band is narrow in hero-height units, so stretch the colour ramp to still run
+  // the full yellow -> teal -> sky range across it (like Stripe's purple -> pink -> orange).
+  float k = clamp(d * mix(1.25, 3.2, pf) + n1 * 0.2 + n2 * 0.09, 0.0, 1.0);
 
   // Palette ramp from the wave edge outward: white -> yellow -> teal -> sky.
   // Starts already tinted so the wave has a clean, visible edge against the white page.
@@ -176,13 +188,17 @@ const smoothstep = (e0, e1, x) => {
   return k * k * (3 - 2 * k);
 };
 export function edgeX(y, t, aspect) {
-  return (
+  const land =
     0.28 + 0.6 * Math.pow(y, 1.3) +
     0.035 * Math.sin(y * 3.4 + t * 0.55) +
     0.025 * Math.sin(y * 5.1 - t * 0.23 + 1.7) * Math.cos(t * 0.11) +
-    0.55 * smoothstep(0.62, 1.0, y) +
-    0.3 * smoothstep(1.0, 0.5, aspect)
-  );
+    0.55 * smoothstep(0.62, 1.0, y);
+  const port =
+    0.24 + 0.76 * Math.pow(y / 0.62, 1.5) +
+    0.03 * Math.sin(y * 4.0 + t * 0.55) +
+    0.02 * Math.sin(y * 6.3 - t * 0.23 + 1.7) * Math.cos(t * 0.11);
+  const pf = smoothstep(1.0, 0.6, aspect);
+  return land + (port - land) * pf;
 }
 
 export default function MeshGradient({ className = "", onFrame, shape = 0 }) {

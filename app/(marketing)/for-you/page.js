@@ -4,6 +4,7 @@ import Link from "next/link";
 import Rv, { Lines } from "@/components/Rv";
 import { BtnDot, BTN_PRIMARY_ON_DARK } from "@/components/buttons";
 import SectionHeading from "@/components/SectionHeading";
+import Faq from "@/components/Faq";
 
 export const metadata = { title: "あなたへ | Soma" };
 
@@ -241,6 +242,9 @@ export default function ForYou() {
           </div>
         </div>
       </div>
+
+      {/* FAQ sits after the closing CTA band, right above the footer. */}
+      <Faq />
     </div>
   );
 }

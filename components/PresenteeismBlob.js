@@ -88,9 +88,10 @@ export default function PresenteeismBlob() {
         </div>
 
         {/* Clean white panel with the fine-grain particle blob, centred on the bottom edge */}
-        {/* fit > 1 because the artwork has transparent padding; fitWidth keeps it inside phones. */}
+        {/* fit > 1 because the artwork has transparent padding; fitWidth keeps it inside phones.
+            radius = size of the teal circle the cursor opens in the dots (was 110, user asked for smaller). */}
         <div className="relative h-[420px] md:h-[740px]">
-          <BlobParticles hoverColor="#1ECDCA" radius={110} anchor="bottom" fit={1.22} fitWidth={0.95} onTouch={onTouch} />
+          <BlobParticles hoverColor="#1ECDCA" radius={60} anchor="bottom" fit={1.22} fitWidth={0.95} onTouch={onTouch} />
 
           {/* Hover hint above the blob's head (over the leaves), pointing down at it. Mouse/trackpad
               only: the canvas doesn't react to touch. */}
