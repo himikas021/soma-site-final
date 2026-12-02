@@ -3,7 +3,7 @@ import Link from "next/link";
 import Reveal from "./Reveal";
 // Airy version of the closing BuildBand CTA artwork (same clean teal → mint → white ramp + yellow, no greys);
 // this band has dark text, so it can use the lighter, calmer variant.
-import gradient from "@/public/img/soma-cta-bg-fresh.png";
+import gradient from "@/public/img/soma-cta-bg-fresh-2560.jpg";
 import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "./buttons";
 
 // Stripe-style band: copy on the white left, a short employee ↔ Soma exchange floating on the gradient right.

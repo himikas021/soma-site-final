@@ -89,6 +89,9 @@ export default function ConceptHero() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/img/concept-hero.svg"
+            width={3060}
+            height={1640}
+            fetchPriority="high"
             alt="同僚がデスクの社員に声をかけ、笑顔で会話するイラスト"
             className="h-auto w-full md:origin-left md:scale-[1.08]"
           />

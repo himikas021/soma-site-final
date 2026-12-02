@@ -38,7 +38,8 @@ export default function LoginForm() {
         <label className="flex items-center gap-2 text-slate-600">
           <input type="checkbox" className="h-4 w-4 accent-soma-blue" /> ログイン状態を保持
         </label>
-        <a href="#" className="text-soma-blue hover:underline">パスワードをお忘れの方</a>
+        {/* Password reset isn't built yet: shown as text, not a dead "#" link. */}
+        <span aria-disabled="true" className="cursor-default text-soma-blue">パスワードをお忘れの方</span>
       </div>
       <button
         disabled={busy}

@@ -17,10 +17,10 @@ import SectionHeading, { SUBHEAD, SUBHEAD_EN } from "./SectionHeading";
 // Photos are shown greyscale and recoloured with that pillar's TINTS (colour blend), so the leaf's
 // palette sits over every image. null = soft gradient placeholder.
 const LEAF_IMAGES = [
-  ["/img/voices/v05.jpg", "/img/voices/v03.jpg", "/img/voices/v07.jpg"], // 01 いまの自分の状態に、気づける
-  ["/img/voices/v02.jpg", "/img/voices/v04.jpg", "/img/voices/v08.jpg"], // 02 つらいと感じたら、その場ですぐケア
-  ["/img/voices/v06.jpg", "/img/voices/v12.jpg", "/img/voices/v11.jpg"], // 03 スマホにかざすだけ
-  ["/img/voices/v10.jpg", "/img/voices/v01.jpg", "/img/voices/v09.jpg"], // 04 チームの元気がわかる
+  ["/img/voices/v05.webp", "/img/voices/v03.webp", "/img/voices/v07.webp"], // 01 いまの自分の状態に、気づける
+  ["/img/voices/v02.webp", "/img/voices/v04.webp", "/img/voices/v08.webp"], // 02 つらいと感じたら、その場ですぐケア
+  ["/img/voices/v06.webp", "/img/voices/v12.webp", "/img/voices/v11.webp"], // 03 スマホにかざすだけ
+  ["/img/voices/v10.webp", "/img/voices/v01.webp", "/img/voices/v09.webp"], // 04 チームの元気がわかる
 ];
 // Where the main face sits in each photo: [x, y] as fractions of the photo, plus the photo's aspect
 // (width / height). Each facet places its photo so this face lands on the facet's visible centre.

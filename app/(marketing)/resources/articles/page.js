@@ -1,8 +1,13 @@
 import Hero from "@/components/Hero";
 import Rv from "@/components/Rv";
 import Placeholder from "@/components/Placeholder";
+import { pageMeta } from "@/lib/site";
 
-export const metadata = { title: "健康コラム | Soma" };
+export const metadata = pageMeta({
+  title: "健康コラム",
+  description: "はたらく人のこころとからだに役立つ、セルフケアのヒントをお届けします。",
+  path: "/resources/articles",
+});
 
 // Health articles index. Placeholder articles (titles / summaries) until real posts exist.
 const ARTICLES = [

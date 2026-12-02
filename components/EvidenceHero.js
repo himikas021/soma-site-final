@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import hero from "@/public/img/evidence-hero.jpg";
+import hero from "@/public/img/evidence-hero.webp";
 import SectionHeading from "./SectionHeading";
 
 // Hero of the 研究 page: split-screen editorial layout (modelled on daico.co.jp's top block).

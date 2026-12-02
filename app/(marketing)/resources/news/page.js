@@ -2,8 +2,13 @@ import Rv from "@/components/Rv";
 import Image from "next/image";
 import SectionHeading from "@/components/SectionHeading";
 import Marquee from "@/components/Marquee";
+import { pageMeta } from "@/lib/site";
 
-export const metadata = { title: "お知らせ | Soma" };
+export const metadata = pageMeta({
+  title: "お知らせ",
+  description: "Somaからのお知らせ。サービスの最新情報やイベント・セミナーのご案内を掲載しています。",
+  path: "/resources/news",
+});
 
 // News / announcements (layout modelled on linknavi.fukushima.jp): an endless "PICK UP" card row
 // (thumbnail + boxed English tag + title), then a 3-column grid of cards (framed image, date + tag,
@@ -15,7 +20,7 @@ const NEWS = [
     tag: "お知らせ",
     en: "NEWS",
     t: "Somaのウェブサイトをリニューアルしました",
-    img: "/img/news/renewal.jpg", fit: "cover", pos: "50% 50%",
+    img: "/img/news/renewal.webp", fit: "cover", pos: "50% 50%",
     d: "Somaの考え方や機能が、よりわかりやすく伝わるデザインに生まれ変わりました。",
   },
   {
@@ -23,7 +28,7 @@ const NEWS = [
     tag: "アップデート",
     en: "UPDATE",
     t: "Oura Ring・Apple Watchとの連携機能を追加しました",
-    img: "/img/news/wearable.jpg", fit: "cover", pos: "55% 45%",
+    img: "/img/news/wearable.webp", fit: "cover", pos: "55% 45%",
     d: "ウェアラブルデバイスのデータを、日々のセルフケアに活かせるようになりました。",
   },
   {
@@ -31,7 +36,7 @@ const NEWS = [
     tag: "アップデート",
     en: "UPDATE",
     t: "「からだのチェックイン」機能をリリースしました",
-    img: "/img/news/checkin.png", fit: "contain", pos: "50% 50%",
+    img: "/img/news/checkin.webp", fit: "contain", pos: "50% 50%",
     d: "からだの部位をタップして、いまの感覚を記録できる新しい機能です。",
   },
   {
@@ -39,7 +44,7 @@ const NEWS = [
     tag: "イベント",
     en: "EVENT",
     t: "人事ご担当者さま向けオンラインセミナーを開催します",
-    img: "/img/news/seminar.jpg", fit: "cover", pos: "50% 40%",
+    img: "/img/news/seminar.webp", fit: "cover", pos: "50% 40%",
     d: "プレゼンティーズム対策とソマティック・ケアについて、事例を交えてご紹介します。",
   },
   {
@@ -47,7 +52,7 @@ const NEWS = [
     tag: "お知らせ",
     en: "NEWS",
     t: "法定外福利厚生費としての導入に関するご案内を公開しました",
-    img: "/img/news/about.jpg", fit: "cover", pos: "0% 50%",
+    img: "/img/news/about.webp", fit: "cover", pos: "0% 50%",
     d: "Somaを法定外福利厚生費として導入する際の手続きやポイントをまとめました。",
   },
 ];

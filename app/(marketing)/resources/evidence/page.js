@@ -6,12 +6,14 @@ import { SUBHEAD } from "@/components/SectionHeading";
 import Marquee from "@/components/Marquee";
 import TechTherapy from "@/components/TechTherapy";
 import Voices from "@/components/Voices";
+import { pageMeta } from "@/lib/site";
 
-export const metadata = {
-  title: "研究 | Soma",
+export const metadata = pageMeta({
+  title: "研究",
   description:
     "Somaは、プレゼンティーズムに関する研究データと、ソマティック・セラピーの知見に基づいて設計されています。",
-};
+  path: "/resources/evidence",
+});
 
 // Research page (リソース > 研究, also reachable at /evidence via a redirect).
 // Layout: split editorial hero (components/EvidenceHero.js) → endless card marquee of the research referenced (no heading) →
@@ -44,7 +46,7 @@ function ResearchCard({ tag, t, s, href, img, x }) {
       className="group flex w-[340px] flex-none items-center gap-5 rounded-[20px] bg-white p-4 shadow-soft ring-1 ring-slate-900/[0.05] transition-shadow duration-300 hover:shadow-[0_20px_50px_-10px_rgba(30,205,202,0.25)] md:w-[540px]"
     >
       <div className="relative hidden aspect-[4/3] w-[42%] flex-none overflow-hidden rounded-[20px] md:block">
-        <Image src={`/img/research/${img}.jpg`} alt="" fill sizes="230px" className="object-cover" style={{ objectPosition: `${x}% 40%` }} />
+        <Image src={`/img/research/${img}.webp`} alt="" fill sizes="230px" className="object-cover" style={{ objectPosition: `${x}% 40%` }} />
       </div>
       <div className="min-w-0 py-2 pr-2">
         <span className="inline-block rounded-[6px] px-2.5 py-0.5 text-[12px] font-semibold tracking-[0.14em] text-slate-700 ring-1 ring-slate-300">{tag}</span>

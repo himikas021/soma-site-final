@@ -24,10 +24,7 @@ const NAV = [
   {
     id: "org",
     label: "法人の方へ",
-    items: [
-      { href: "/employers", label: "人事ご担当者さまへ" },
-      { href: "/pricing", label: "料金体系" },
-    ],
+    href: "/employers", // plain link, no dropdown
   },
   {
     id: "res",

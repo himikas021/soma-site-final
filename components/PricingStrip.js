@@ -14,11 +14,11 @@ export default function PricingStrip() {
         </p>
       </div>
       <Link
-        href="/pricing"
+        href="/demo"
         className={`inline-flex h-14 shrink-0 self-start px-8 text-[16px] md:self-auto ${BTN_PRIMARY}`}
       >
         <BtnDot />
-        料金の詳細はこちら
+        料金について問い合わせる
       </Link>
     </section>
   );

@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { animate, cubicBezier, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
-import bg from "@/public/img/soma-cta-bg-fresh-strong.png";
+import bg from "@/public/img/soma-cta-bg-fresh-strong-2560.jpg";
 
 // Closing CTA band (modelled on the Base44 "Go ahead. Build it yourself." footer CTA):
 //   1. the headline and the link first sit together in the middle of the band
@@ -19,7 +19,7 @@ import bg from "@/public/img/soma-cta-bg-fresh-strong.png";
 
 function Sticker({ src, alt }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt={alt} className="h-full w-full object-contain" draggable={false} />;
+  return <img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-contain" draggable={false} />;
 }
 
 // Illustrated stickers (from Desktop/SVG/Layer_1*.svg), each sized to its own aspect ratio.

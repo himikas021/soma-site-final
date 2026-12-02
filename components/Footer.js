@@ -23,7 +23,6 @@ const COLS = [
     links: [
       { href: "/features", label: "使い方" },
       { href: "/for-you", label: "従業員の皆さまへ" },
-      { href: "/pricing", label: "料金体系" },
       { href: "/employers", label: "企業・人事ご担当者さまへ" },
     ],
   },
@@ -41,7 +40,7 @@ const COLS = [
 // Each character's left / right edge in footer-characters.svg units (viewBox "0 66 1653.84 200.6"),
 // measured from a render on a black background (so near-white gradient areas count) and padded by
 // 4 units so anti-aliased edges aren't clipped.
-const CHAR_SRC = "/img/footer-characters.svg?v=4";
+const CHAR_SRC = "/img/footer-characters.webp"; // 2400×291 raster of the SVG (same aspect, so the units below still apply)
 const SVG_W = 1653.84;
 const SVG_H = 200.6;
 const CHARS = [[93, 181], [255, 362], [435, 570], [643, 733], [806, 898], [971, 1075], [1149, 1238], [1312, 1416], [1489, 1579]];
@@ -55,6 +54,8 @@ function Character({ x0, x1 }) {
       <img
         src={CHAR_SRC}
         alt=""
+        loading="lazy"
+        decoding="async"
         draggable={false}
         className="block max-w-none"
         style={{ width: `calc(${SVG_W}px * var(--s))`, height: `calc(${SVG_H}px * var(--s))`, marginLeft: `calc(${-x0}px * var(--s))` }}

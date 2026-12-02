@@ -1,7 +1,12 @@
 import Hero from "@/components/Hero";
 import DemoForm from "@/components/DemoForm";
+import { pageMeta } from "@/lib/site";
 
-export const metadata = { title: "デモを依頼 | Soma" };
+export const metadata = pageMeta({
+  title: "デモを依頼",
+  description: "Somaを、あなたの組織で。企業向けソマティック・ケアプログラムSomaのデモのご依頼はこちら。担当者より2営業日以内にご連絡いたします。",
+  path: "/demo",
+});
 
 export default function Demo() {
   return (

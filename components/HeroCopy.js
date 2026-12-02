@@ -24,27 +24,31 @@ export default function HeroCopy({ eyebrow, lines, sub, children, large, variant
           {eyebrow}
         </p>
       )}
+      {/* text-wrap is set explicitly so the h1 and its div copies always break lines identically
+          (globals.css gives h1 `balance` but other elements `pretty`, which made the copies drift). */}
       <Heading
         aria-hidden={!base || undefined}
         style={{ animationDelay: "0.15s", ...(base ? { color: INK.title } : null) }}
-        className={`fade-up max-w-[1080px] font-normal tracking-[0.1em] ${hideText} ${
+        className={`fade-up max-w-[1080px] font-normal tracking-[0.1em] [text-wrap:balance] ${hideText} ${
           large ? "mt-6 text-[30px] leading-[1.45] md:text-[46px]" : "mt-8 text-[30px] leading-[1.6] md:text-[46px]"
         }`}
       >
         {lines.map((l) => (
           <span key={l} className="block">{l}</span>
         ))}
-        {sub && (
-          <span
-            style={base ? { color: INK.sub } : undefined}
-            className={`block leading-[1.7] tracking-[0.12em] ${
-              large ? "mt-4 text-[18px] md:text-[24px]" : "mt-6 text-[18px] md:text-[24px]"
-            }`}
-          >
-            {sub}
-          </span>
-        )}
       </Heading>
+      {/* Subtitle: outside the h1 (the h1 holds only the headline), same look and timing as before. */}
+      {sub && (
+        <p
+          aria-hidden={!base || undefined}
+          style={{ animationDelay: "0.15s", ...(base ? { color: INK.sub } : null) }}
+          className={`fade-up block max-w-[1080px] font-normal leading-[1.7] tracking-[0.12em] [text-wrap:balance] ${hideText} ${
+            large ? "mt-4 text-[18px] md:text-[24px]" : "mt-6 text-[18px] md:text-[24px]"
+          }`}
+        >
+          {sub}
+        </p>
+      )}
       {children && (
         <div
           style={{ animationDelay: "0.4s" }}

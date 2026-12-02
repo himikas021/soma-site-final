@@ -15,7 +15,7 @@ const BG = [
   "linear-gradient(180deg, #8CD6F6 0%, #6ED7F5 45%, #7EE6EC 70%, #A8E3D2 100%)",
 ].join(", ");
 
-// The hands: public/img/hands/join.mp4 (5 s, 2560 × 1440 upscaled from the 720p Gemini clip with
+// The hands: public/img/hands/join-1920.mp4 (5 s, 1920 × 1080 re-encode of the 2560 × 1440 join.mp4, itself upscaled from the 720p Gemini clip with
 // denoise + Lanczos + edge sharpening, silent, keyframe every 6 frames so it scrubs smoothly). The stage is 16:9 (≈ one screen tall) and the video
 // is shown whole at 100% (no zoom). The stage is pinned to the screen while scrolling: the join plays
 // over the first part of the pinned scroll, then the clasp holds for the rest; scrolling back
@@ -39,7 +39,7 @@ const CARDS = [
     tone: "bg-[#67C1E3]/55 text-white ring-1 ring-white/40", sub: "text-white/90", arrow: "bg-white text-[#3AA9D2]",
   },
   {
-    en: "Pricing", t: "料金体系", d: "企業の規模に合わせた\nプランをご覧いただけます。", href: "/pricing",
+    en: "Pricing", t: "料金体系", d: "プランや料金について\nお気軽にご相談ください。", href: "/demo",
     cx: 45.5, cy: 44.5, size: "clamp(160px, 16vw, 310px)",
     tone: "bg-white/85 text-slate-900 ring-1 ring-slate-900/[0.06]", sub: "text-slate-600", arrow: "bg-[#1ECDCA] text-white",
     compact: true, // smallest circle: smaller type + more inner padding so nothing crowds the edge
@@ -95,6 +95,27 @@ export default function GetInTouch() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduce]);
 
+  // Start buffering the whole clip when the section comes within ~1 screen of the viewport.
+  useEffect(() => {
+    const v = video.current;
+    const el = ref.current;
+    if (!v || !el || !("IntersectionObserver" in window)) {
+      if (v) v.preload = "auto";
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        v.preload = "auto";
+        if (v.readyState < 3) v.load();
+      },
+      { rootMargin: "100% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section
       // Runs on under the footer's character row (footer top ≈ 206px mobile / 268px desktop is
@@ -108,11 +129,13 @@ export default function GetInTouch() {
         {/* Hands joining (scroll-scrubbed video) */}
         <video
           ref={video}
-          src="/img/hands/join.mp4"
-          poster="/img/hands/join-poster.jpg"
+          src="/img/hands/join-1920.mp4"
+          poster="/img/hands/join-poster-1920.jpg"
           muted
           playsInline
-          preload="auto"
+          // Only the metadata at first; the full clip starts buffering once the section is about a
+          // screen away (effect below), so it doesn't compete with the page's first load.
+          preload="metadata"
           aria-hidden
           tabIndex={-1}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"

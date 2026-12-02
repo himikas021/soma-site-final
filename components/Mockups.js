@@ -1,5 +1,6 @@
 // Placeholder "screenshots" of the Soma app, drawn in HTML/CSS.
 // Swap any of these for a real <Image src="/app/xxx.png" /> when screenshots exist.
+import LazyVideo from "./LazyVideo";
 
 export function PhoneTap() {
   // Real app prototype recording (public/videos/soma-sample.mp4, 540x1126 H.264, faststart).
@@ -9,14 +10,10 @@ export function PhoneTap() {
   return (
     <div className="w-[230px] rounded-[38px] bg-slate-900 p-3 shadow-2xl">
       <div className="relative h-[440px] overflow-hidden rounded-[28px] bg-slate-900">
-        <video
+        <LazyVideo
           className="absolute left-[-3.8%] top-[-2.5%] h-[105.4%] w-[108%] max-w-none object-cover"
           src="/videos/soma-sample.mp4"
           poster="/videos/soma-sample-poster.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
           aria-label="Somaアプリのデモ"
         />
       </div>
@@ -166,6 +163,10 @@ export function BodyCheckIn() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/img/app-body-checkin.svg"
+        width={393}
+        height={852}
+        loading="lazy"
+        decoding="async"
         alt="Somaのからだのチェックイン画面。からだのイラストの「あたま」「むね」「かた」「おなか」をタップして感覚を選ぶ"
         className="absolute left-0 top-[-48px] h-auto w-full max-w-none"
       />

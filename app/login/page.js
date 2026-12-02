@@ -2,7 +2,10 @@ import Link from "next/link";
 import Orbs from "@/components/Orbs";
 import LoginForm from "@/components/LoginForm";
 
-export const metadata = { title: "管理者ログイン | Soma HR" };
+export const metadata = {
+  title: { absolute: "管理者ログイン | Soma HR" },
+  robots: { index: false, follow: false },
+};
 
 export default function Login() {
   return (

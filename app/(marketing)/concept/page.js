@@ -2,8 +2,13 @@ import ConceptHero from "@/components/ConceptHero";
 import { CheckInChat } from "@/components/Mockups";
 import PresenteeismBlob from "@/components/PresenteeismBlob";
 import ConceptPillars from "@/components/ConceptPillars";
+import { pageMeta } from "@/lib/site";
 
-export const metadata = { title: "コンセプト | Soma" };
+export const metadata = pageMeta({
+  title: "コンセプト",
+  description: "出社していても、こころやからだの不調で本来の力を発揮できない「プレゼンティーズム」。Somaは、はたらく人のこころに寄り添い、この見えない損失を防ぎます。",
+  path: "/concept",
+});
 
 export default function Concept() {
   return (

@@ -1,11 +1,15 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
-import Placeholder from "@/components/Placeholder";
 import GetInTouch from "@/components/GetInTouch";
 import SectionHeading from "@/components/SectionHeading";
 import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "@/components/buttons";
+import { pageMeta } from "@/lib/site";
 
-export const metadata = { title: "企業・人事ご担当者さまへ | Soma" };
+export const metadata = pageMeta({
+  title: "企業・人事ご担当者さまへ",
+  description: "従業員のこころに、よりよいケアを届けよう。Somaは、アプリとウェルカムキットで、はたらく一人ひとりに毎日3分の余白を届けます。",
+  path: "/employers",
+});
 
 // Employers page (modelled on Hinge Health's "For employers" page), written from the brand notes:
 // B2B mental well-being for companies; presenteeism -> productivity -> avoided cost; app + welcome
@@ -36,16 +40,19 @@ const STEPS = [
   {
     n: "01",
     t: "導入・ウェルカムキットのお届け",
+    img: { src: "/img/about-i2port.webp", alt: "ウェルカムキットを開けて、スマホのアプリを使う人のイラスト" },
     d: "ご契約後、従業員の皆さまに感情別トークン入りのウェルカムキットをお届けします。面倒な初期設定はありません。",
   },
   {
     n: "02",
     t: "毎日3分、トークンをかざすだけ",
+    img: { src: "/img/employers-step2.webp", alt: "トークンをスマホにかざす人と、Somaのマスコットのイラスト" },
     d: "その日の気分に合ったトークンをスマホにかざすと、音楽とマイクロムーブメントのセッションがはじまります。体力や経験は問いません。",
   },
   {
     n: "03",
     t: "ダッシュボードで、組織の回復を確認",
+    img: { src: "/img/about-i4port.webp", alt: "人事担当者がダッシュボードでチームの状態を確認するイラスト" },
     d: "人事ご担当者さまは、チームごとの状態の推移と、防ぐことができたプレゼンティーズム損失の金額を確認できます。",
   },
 ];
@@ -60,7 +67,6 @@ export default function Employers() {
       >
         <div className="flex flex-wrap gap-4">
           <Link href="/demo" className={`inline-flex h-14 px-8 text-[17px] ${BTN_PRIMARY}`}><BtnDot />法人向けデモを依頼</Link>
-          <Link href="/pricing" className={`inline-flex h-14 bg-white/80 px-8 text-[17px] backdrop-blur ${BTN_OUTLINE}`}>料金体系を見る</Link>
         </div>
       </Hero>
 
@@ -86,7 +92,13 @@ export default function Employers() {
               </p>
             </div>
           </div>
-          <Placeholder label="従業員がSomaを使う様子（写真）" ratio="aspect-[4/5] md:aspect-[4/5]" />
+          <img
+            src="/img/employers-team.webp"
+            alt="オフィスで前を向いて立つ、はたらく人たちのチーム"
+            width={1000}
+            height={1250}
+            className="aspect-[4/5] w-full rounded-[20px] object-cover ring-1 ring-slate-900/[0.05]"
+          />
         </div>
       </section>
 
@@ -111,7 +123,14 @@ export default function Employers() {
           <ol className="grid gap-10 md:grid-cols-3 md:gap-10">
             {STEPS.map((s) => (
               <li key={s.n}>
-                <Placeholder label={`STEP ${s.n}（写真）`} ratio="aspect-[4/3]" />
+                <img
+                  src={s.img.src}
+                  alt={s.img.alt}
+                  width={1300}
+                  height={725}
+                  loading="lazy"
+                  className="aspect-[16/9] w-full rounded-[20px] object-cover ring-1 ring-slate-900/[0.05]"
+                />
                 <p className="mt-6 bg-gradient-to-r from-soma-teal to-soma-blue bg-clip-text text-[28px] font-light tracking-[0.06em] text-transparent">{s.n}</p>
                 <h3 className="mt-2 text-[18px] font-semibold leading-[1.6] tracking-[0.08em] text-slate-900 md:text-[20px]">{s.t}</h3>
                 <p className="mt-3 text-[15px] leading-[2.1] tracking-[0.06em] text-slate-600">{s.d}</p>
@@ -124,7 +143,14 @@ export default function Employers() {
       {/* Privacy + ROI */}
       <section className="mx-auto max-w-[1280px] px-3 pb-24 pt-24">
         <div className="grid items-center gap-10 rounded-[24px] bg-white px-5 py-12 shadow-soft ring-1 ring-slate-900/[0.05] md:grid-cols-2 md:gap-14 md:px-10 md:py-16">
-          <Placeholder label="人事ダッシュボード（画面）" />
+          <img
+            src="/img/employers-privacy.webp"
+            alt="オフィスビルの前で前を向く、ビジネスパーソンの二人"
+            width={1200}
+            height={900}
+            loading="lazy"
+            className="aspect-[4/3] w-full rounded-[20px] object-cover ring-1 ring-slate-900/[0.05]"
+          />
           <div>
             <p className="text-[13px] tracking-[0.2em] text-slate-400">PRIVACY &amp; ROI</p>
             <h2 className="mt-4 text-[26px] font-semibold leading-[1.6] tracking-[0.08em] text-slate-900 md:text-[30px]">

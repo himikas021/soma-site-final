@@ -19,7 +19,7 @@ import { useEffect, useRef } from "react";
 // The canvas fills its parent, so give the parent a size (e.g. h-[600px] or h-screen).
 
 const DEFAULTS = {
-  src: "/img/blobbport.png",
+  src: "/img/blobbport.webp", // lossless WebP of blobbport.png (identical visible pixels)
   step: 0.95, // sampling spacing in CSS px (smaller = denser)
   dot: 1, // dot size in CSS px
   grain: 0.32, // max random lift toward white per dot (0 = no colour noise)
@@ -132,8 +132,10 @@ export default function BlobParticles({ className = "", ...opts }) {
       }
     };
 
+    // The loop only runs while the canvas is on screen and the tab is visible (no idle wake-ups).
+    let onScreen = true;
     const tick = () => {
-      raf = requestAnimationFrame(tick);
+      raf = onScreen && !document.hidden ? requestAnimationFrame(tick) : 0;
       const { radius, push, ease, friction, hoverColor, dot, onTouch } = optsRef.current;
       const mx = mouse.current.x;
       const my = mouse.current.y;
@@ -209,8 +211,20 @@ export default function BlobParticles({ className = "", ...opts }) {
     raf = requestAnimationFrame(tick);
     window.addEventListener("resize", onResize);
 
+    const resume = () => {
+      if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      resume();
+    });
+    io.observe(canvas);
+    document.addEventListener("visibilitychange", resume);
+
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
+      document.removeEventListener("visibilitychange", resume);
       window.removeEventListener("resize", onResize);
       img.onload = null;
     };

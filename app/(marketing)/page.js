@@ -8,10 +8,37 @@ import AboutSoma from "@/components/AboutSoma";
 import Rv from "@/components/Rv";
 import SectionHeading from "@/components/SectionHeading";
 import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "@/components/buttons";
+import { pageMeta, SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION } from "@/lib/site";
+
+export const metadata = pageMeta({ path: "/" });
+
+// Structured data for search engines: who publishes the site, and the site itself.
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/brand/soma-blob.svg`,
+      description: DEFAULT_DESCRIPTION,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      inLanguage: "ja",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <Hero
         large
         eyebrow="あたたかく、折れないココロへ。"

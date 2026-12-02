@@ -28,7 +28,7 @@ const STEPS = [
     },
     note: "※会社のメールアドレスがわからない場合は、人事ご担当者さまにお問い合わせください。",
     screen: "アプリ画面：ログイン",
-    img: "/img/howto-step1.png",
+    img: "/img/howto-step1.webp",
   },
   {
     title: "セッションを始めて、気になる部分を入力",
@@ -42,7 +42,7 @@ const STEPS = [
       chips: ["あたま", "かた", "むね", "おなか"],
     },
     screen: "アプリ画面：からだのチェックイン",
-    img: "/img/howto-step2.png",
+    img: "/img/howto-step2.webp",
   },
   {
     title: "Oura Ring・Apple Watchと連携",
@@ -56,7 +56,7 @@ const STEPS = [
       chips: ["Oura Ring", "Apple Watch"],
     },
     screen: "アプリ画面：デバイス連携",
-    img: "/img/howto-step3.png",
+    img: "/img/howto-step3.webp",
   },
   {
     title: "健康データを記録・確認",
@@ -66,7 +66,7 @@ const STEPS = [
     ],
     note: "※人事ご担当者さまに共有されるのはチーム単位の集計データのみです。個人が特定されることはありません。",
     screen: "アプリ画面：健康データ",
-    img: "/img/howto-step4.png",
+    img: "/img/howto-step4.webp",
   },
 ];
 
@@ -186,7 +186,7 @@ export default function HowToUse() {
         </Rv>
         <div className="mx-auto max-w-[1280px] px-3">
           <div className="relative z-10 -mt-[60px] md:-mt-[92px] md:ml-[30%]">
-            <SectionHeading size="go" eyebrow="Somaの使い方" title="HOW TO USE" />
+            <SectionHeading as="h1" size="go" eyebrow="Somaの使い方" title="HOW TO USE" />
           </div>
         </div>
       </div>

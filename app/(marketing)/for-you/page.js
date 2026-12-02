@@ -5,8 +5,13 @@ import Rv, { Lines } from "@/components/Rv";
 import { BtnDot, BTN_PRIMARY_ON_DARK } from "@/components/buttons";
 import SectionHeading from "@/components/SectionHeading";
 import Faq from "@/components/Faq";
+import { pageMeta } from "@/lib/site";
 
-export const metadata = { title: "あなたへ | Soma" };
+export const metadata = pageMeta({
+  title: "あなたへ",
+  description: "はたらくあなたへ。からだのこわばりを、Somaでほどく。1日5〜10分のソマティック・ケアで、からだからととのえます。",
+  path: "/for-you",
+});
 
 // "For You" (employee page), laid out like yamatoen.or.jp: lots of air, large, calm Japanese copy
 // that fades up line by line, rows that alternate text / illustration, soft organic shapes, and a
@@ -85,10 +90,10 @@ function Art({ kind }) {
       <div className="relative mx-auto w-full max-w-[420px] py-4">
         <span aria-hidden className="fy-blob absolute inset-x-[2%] bottom-[2%] top-[30%] bg-gradient-to-br from-[#FAFF77]/60 via-[#8FE3D6]/50 to-[#67C1E3]/40" />
         <Image
-          src="/img/foryou-01.png"
+          src="/img/foryou-01.webp"
           alt="腕を組んで、瞑想するSomaのキャラクターを見下ろす人のイラスト"
-          width={1060}
-          height={1370}
+          width={900}
+          height={1163}
           className="fy-breathe relative h-auto w-full"
           sizes="(min-width: 768px) 420px, 90vw"
         />
@@ -99,7 +104,7 @@ function Art({ kind }) {
     return (
       <div className="relative mx-auto w-full max-w-[540px] py-6">
         <span aria-hidden className="fy-blob absolute inset-x-[4%] inset-y-[8%] bg-gradient-to-br from-[#67C1E3]/35 via-[#8FE3D6]/45 to-[#FAFF77]/55" />
-        <Image src="/img/foryou-sleep.png" alt="Somaのキャラクターに、やさしく布団をかけてあげる人のイラスト" width={1800} height={1230} className="fy-breathe relative h-auto w-full" sizes="(min-width: 768px) 540px, 100vw" />
+        <Image src="/img/foryou-sleep.webp" alt="Somaのキャラクターに、やさしく布団をかけてあげる人のイラスト" width={1100} height={752} className="fy-breathe relative h-auto w-full" sizes="(min-width: 768px) 540px, 100vw" />
         <Star className="left-[38%] top-[2%] h-5 w-5" style={{ "--tw": "0s" }} />
         <Star className="right-[4%] top-[18%] h-4 w-4" style={{ "--tw": "1.1s" }} />
         <Star className="right-[22%] top-[0%] h-3 w-3" style={{ "--tw": "2s" }} />
@@ -122,12 +127,12 @@ const PAIN_ART = {
   // ~25% smaller. It gets a wider box (580px on desktop ≈ the same figure height as 01/04/05, ~545px),
   // centred on its column and spilling evenly into the column gap / page padding.
   肩: {
-    src: "/img/foryou-shoulder.png?v=2", w: 1483, h: 1396, alt: "肩をおさえて腕をのばす人と、手をふるSomaのキャラクターのイラスト",
+    src: "/img/foryou-shoulder.webp", w: 1200, h: 1130, alt: "肩をおさえて腕をのばす人と、手をふるSomaのキャラクターのイラスト",
     box: "left-1/2 w-[calc(100%+48px)] max-w-none -translate-x-1/2 md:w-[580px]",
     sizes: "(min-width: 768px) 580px, 100vw",
   },
-  胸: { src: "/img/foryou-chest.png?v=3", w: 1069, h: 1396, alt: "胸に手をあてる人と、となりに座るSomaのキャラクターのイラスト" },
-  腰: { src: "/img/foryou-back.png?v=2", w: 1150, h: 1396, alt: "腰に手をあてる人と、見上げるSomaのキャラクターのイラスト" },
+  胸: { src: "/img/foryou-chest.webp", w: 900, h: 1175, alt: "胸に手をあてる人と、となりに座るSomaのキャラクターのイラスト" },
+  腰: { src: "/img/foryou-back.webp", w: 900, h: 1093, alt: "腰に手をあてる人と、見上げるSomaのキャラクターのイラスト" },
 };
 
 // Type hierarchy in each part: title (h2, 36px regular weight, the 見出し; set apart by size, not boldness) > number (light gradient 40px, a

@@ -56,7 +56,7 @@ function WallPhoto({ f, ratio, x, corner, pose }) {
   const concave = n && { background: `radial-gradient(circle at ${n.at}, transparent 19.5px, ${MIST} 20px)` };
   return (
     <div className={`relative w-full overflow-hidden rounded-[24px] ${ratio}`}>
-      <Image src={`/img/voices/${f}.jpg`} alt="" fill sizes="(min-width: 1024px) 320px, 50vw" className="object-cover" style={{ objectPosition: `${x}% 50%` }} />
+      <Image src={`/img/voices/${f}.webp`} alt="" fill sizes="(min-width: 1024px) 320px, 50vw" className="object-cover" style={{ objectPosition: `${x}% 50%` }} />
       {n && (
         <div className={`absolute h-[84px] w-[84px] bg-white ${n.box}`}>
           <span aria-hidden className={`absolute h-5 w-5 ${n.a}`} style={concave} />
@@ -72,7 +72,7 @@ function WallPhoto({ f, ratio, x, corner, pose }) {
 function Mascot({ src, className = "", delay = 0 }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt="" aria-hidden draggable={false} className={`mascot-bob pointer-events-none select-none ${className}`} style={{ animationDelay: `${delay}s` }} />
+    <img src={src} alt="" aria-hidden loading="lazy" decoding="async" draggable={false} className={`mascot-bob pointer-events-none select-none ${className}`} style={{ animationDelay: `${delay}s` }} />
   );
 }
 
@@ -137,7 +137,7 @@ export default function Voices() {
             {/* Stands right after the "VOICES" title (title ≈ 130px wide on mobile, ≈ 235px from md),
                 still, no bob. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/mascot/coffee.svg" alt="" aria-hidden draggable={false} className="pointer-events-none absolute bottom-0 left-[170px] h-[80px] w-auto select-none md:left-[300px] md:h-[104px]" />
+            <img src="/img/mascot/coffee.svg" alt="" aria-hidden loading="lazy" decoding="async" draggable={false} className="pointer-events-none absolute bottom-0 left-[170px] h-[80px] w-auto select-none md:left-[300px] md:h-[104px]" />
           </div>
           <div className="mt-8 px-5 md:px-10 lg:px-5 [@media(max-height:720px)]:mt-5">
             <Rv type="fade" delay={0.16} className="relative">

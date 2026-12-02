@@ -2,7 +2,10 @@ import Link from "next/link";
 import VitalityRing from "@/components/dashboard/VitalityRing";
 import PdfButton from "@/components/dashboard/PdfButton";
 
-export const metadata = { title: "ダッシュボード | Soma HR" };
+export const metadata = {
+  title: { absolute: "ダッシュボード | Soma HR" },
+  robots: { index: false, follow: false },
+};
 
 // Aggregate, anonymised figures only — no individual employee data is shown.
 const WEEKS = [61, 63, 62, 66, 68, 67, 71, 74];
