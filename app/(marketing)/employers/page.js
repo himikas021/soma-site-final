@@ -47,6 +47,7 @@ const STEPS = [
     n: "02",
     t: "毎日3分、トークンをかざすだけ",
     img: { src: "/img/employers-step2.webp", alt: "トークンをスマホにかざす人と、Somaのマスコットのイラスト" },
+    zoom: 1.12, // the art has wide white margins; zoom in so the people read larger
     d: "その日の気分に合ったトークンをスマホにかざすと、音楽とマイクロムーブメントのセッションがはじまります。体力や経験は問いません。",
   },
   {
@@ -123,14 +124,17 @@ export default function Employers() {
           <ol className="grid gap-10 md:grid-cols-3 md:gap-10">
             {STEPS.map((s) => (
               <li key={s.n}>
-                <img
-                  src={s.img.src}
-                  alt={s.img.alt}
-                  width={1300}
-                  height={725}
-                  loading="lazy"
-                  className="aspect-[16/9] w-full rounded-[20px] object-cover ring-1 ring-slate-900/[0.05]"
-                />
+                <div className="overflow-hidden rounded-[20px] ring-1 ring-slate-900/[0.05]">
+                  <img
+                    src={s.img.src}
+                    alt={s.img.alt}
+                    width={1300}
+                    height={725}
+                    loading="lazy"
+                    className="aspect-[16/9] w-full object-cover"
+                    style={s.zoom ? { transform: `scale(${s.zoom})` } : undefined}
+                  />
+                </div>
                 <p className="mt-6 bg-gradient-to-r from-soma-teal to-soma-blue bg-clip-text text-[28px] font-light tracking-[0.06em] text-transparent">{s.n}</p>
                 <h3 className="mt-2 text-[18px] font-semibold leading-[1.6] tracking-[0.08em] text-slate-900 md:text-[20px]">{s.t}</h3>
                 <p className="mt-3 text-[15px] leading-[2.1] tracking-[0.06em] text-slate-600">{s.d}</p>
