@@ -52,8 +52,20 @@ export default function ConceptHero() {
         />
       </Rv>
 
-      {/* Phones: rounded gradient band behind the copy */}
-      <div aria-hidden className="absolute inset-x-0 top-0 h-[540px] rounded-b-[64px] blur-[10px] md:hidden" style={{ background: MAIN }} />
+      {/* Desktop: solid gradient across the very top (behind the header), fading into the diamond,
+          so no white shows along the top edge or corners */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 hidden h-[360px] md:block"
+        style={{
+          background: MAIN,
+          WebkitMaskImage: "linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%)",
+          maskImage: "linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%)",
+        }}
+      />
+
+      {/* Phones: rounded gradient band behind all of the copy, flush with the top */}
+      <div aria-hidden className="absolute inset-x-0 -top-6 rounded-b-[64px] md:hidden" style={{ background: MAIN, bottom: "calc((100vw - 24px) * 0.536 + 48px)" }} />
 
       <div className="relative mx-auto grid min-h-[620px] max-w-[1280px] items-center gap-6 px-3 pb-16 pt-10 md:min-h-[680px] md:grid-cols-12 md:pb-20 md:pt-6">
         {/* Copy */}
@@ -79,8 +91,13 @@ export default function ConceptHero() {
             <Rv type="line" delay={1.15} className="ml-1 h-0 w-full max-w-[420px] border-t-2 border-dotted border-white/80" />
           </div>
 
-          <Rv as="p" type="fade" delay={1.35} className="mt-8 max-w-[460px] text-[16px] leading-[2] tracking-[0.08em] text-white md:text-[17px]">
-            出社していても、こころやからだの不調で本来の力を発揮できない「プレゼンティーズム」。Somaは、はたらく人のこころに寄り添い、この見えない損失を防ぎます。
+          <Rv as="div" type="fade" delay={1.35} className="mt-8 max-w-[520px] space-y-4 text-[15px] leading-[2] tracking-[0.06em] text-white md:text-[16px]">
+            <p>
+              ソマティック・セラピーとは、「心」ではなく「身体の感覚」からストレスや心の疲れを癒やすアプローチのことです。強いストレスや不安を感じると、頭で大丈夫と思っていても、身体は無意識に緊張して固まってしまいます。
+            </p>
+            <p>
+              深呼吸をしたり、軽く体を伸ばしたりして身体の緊張をほどくことで、自律神経が整い、自然と心もリラックスできるようになります。ゆったりとした音楽に合わせて身体をゆっくり動かすことも、心の健康を保つ助けになります。
+            </p>
           </Rv>
         </div>
 
