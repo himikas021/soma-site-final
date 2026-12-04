@@ -2,7 +2,7 @@ import Rv, { Chars } from "./Rv";
 
 // Section heading (GO-style): a brand-gradient rule in the left gutter that draws in, a Japanese
 // eyebrow that fades up, and a large bold English title whose letters slide up one by one
-// (the accent word rises as one piece; it uses the same charcoal as the title).
+// (the accent uses the same charcoal as the title).
 //
 // Alignment: the text starts on the site's text column (52px from the frame on desktop, 32px on
 // mobile, matching card content and the hero); the rule sits in the gutter to its left, running
@@ -15,8 +15,8 @@ export const SUBHEAD_EN = "text-[14px] font-bold tracking-[0.1em] text-soma-blue
 
 // `as` sets the heading level (h2 by default; h1 when used as a page's main heading).
 // `titleClassName` replaces the title's size classes (e.g. a smaller title in a narrow column).
-// `nowrap` keeps the title in one piece: the letters are separate inline-blocks (for the rise-in),
-// so without it a line can break mid-word ("TECHNOLO / GY"); with it, it can only break before the accent.
+// Letters rise in one by one, the accent too. Lines only break between words (see <Chars>);
+// `nowrap` keeps a multi-word title in one piece, so it can only break before the accent.
 export default function SectionHeading({ eyebrow, title, accent, className = "", size = "default", as: H = "h2", titleClassName, nowrap = false }) {
   const go = size === "go";
   const label = accent ? `${title} ${accent}` : title;
@@ -30,16 +30,8 @@ export default function SectionHeading({ eyebrow, title, accent, className = "",
       </div>
       <H aria-label={label} className={`mt-3 font-bold tracking-[0.04em] text-slate-900 ${titleClassName ?? `text-[32px] leading-none ${go ? "md:mt-5 md:text-[88px]" : "md:mt-4 md:text-[56px]"}`}`}>
         <Rv as="span" type="chars" delay={0.2}>
-          {nowrap ? <span className="whitespace-nowrap"><Chars text={title} /></span> : <Chars text={title} />}
-          {accent && (
-            <>
-              {/* plain space (not an inline-block NBSP) so it vanishes when the accent wraps */}
-              {" "}
-              <span className="word" style={{ "--i": title.length + 1 }} aria-hidden>
-                {accent}
-              </span>
-            </>
-          )}
+          {/* nowrap: the title's spaces become no-break spaces, so it's one unit */}
+          <Chars parts={[nowrap ? title.replace(/ /g, "\u00a0") : title, ...(accent ? [" ", accent.replace(/ /g, "\u00a0")] : [])]} />
         </Rv>
       </H>
     </div>

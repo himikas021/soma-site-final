@@ -42,7 +42,7 @@ export default function Home() {
       <Hero
         large
         eyebrow="あたたかく、折れないココロへ。"
-        lines={["Somaは、社員の心身をケアし", "成長を支える、企業向けの", "ソマティック・ケアプログラム。"]}
+        lines={["Somaは、社員の|心身を|ケアし", "成長を支える、企業向けの", "ソマティック・|ケア|プログラム。"]}
         sub="音楽とマイクロムーブメントで、自律神経に自然な余白を。"
       >
         <div className="flex flex-wrap gap-4">

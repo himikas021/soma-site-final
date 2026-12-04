@@ -1,4 +1,5 @@
 "use client";
+import { RvHeading } from "./Rv";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
@@ -148,7 +149,7 @@ export default function GetInTouch() {
             <span aria-hidden className="h-px w-7 bg-white/80" />
             お問い合わせ
           </p>
-          <h2 className="mt-2 whitespace-nowrap text-[10vw] font-bold leading-[0.95] tracking-[-0.02em] text-white [text-shadow:0_2px_30px_rgba(20,90,120,0.28)]">Get In Touch</h2>
+          <RvHeading as="h2" text={"Get\u00a0In\u00a0Touch"} className="mt-2 whitespace-nowrap text-[10vw] font-bold leading-[0.95] tracking-[-0.02em] text-white [text-shadow:0_2px_30px_rgba(20,90,120,0.28)]" />
         </div>
 
         {/* Circles (desktop): goodpatch's arrangement */}

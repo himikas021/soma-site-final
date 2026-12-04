@@ -1,3 +1,4 @@
+import { RvHeading } from "@/components/Rv";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import GetInTouch from "@/components/GetInTouch";
@@ -63,7 +64,7 @@ export default function Employers() {
     <>
       <Hero
         eyebrow="企業・人事ご担当者さまへ"
-        lines={["従業員のこころに、", "よりよいケアを届けよう。"]}
+        lines={["従業員の|こころに、", "よりよい|ケアを|届けよう。"]}
         sub="アプリとウェルカムキットで、はたらく一人ひとりに毎日3分の余白を。"
       >
         <div className="flex flex-wrap gap-4">
@@ -79,11 +80,7 @@ export default function Employers() {
               <span aria-hidden className="h-2 w-2 rounded-full bg-[#1ECDCA]" />
               法定外福利厚生費として導入可能
             </p>
-            <h2 className="mt-6 text-[26px] font-semibold leading-[1.6] tracking-[0.08em] text-slate-900 md:text-[34px]">
-              こころの健康は、
-              <br />
-              会社の力になる。
-            </h2>
+            <RvHeading as="h2" text={"こころの健康は、\n会社の力になる。"} className="mt-6 text-[26px] font-semibold leading-[1.6] tracking-[0.08em] text-slate-900 md:text-[34px]" />
             <div className="mt-6 space-y-4 text-[15px] leading-[2.1] tracking-[0.06em] text-slate-600 md:text-[16px]">
               <p>
                 出社していても、こころやからだの不調で本来の力を発揮できない状態、プレゼンティーズム。目に見えにくいこの損失は、気づかないうちに組織の生産性を下げ、間接的なコストとして積み重なっていきます。
@@ -157,11 +154,7 @@ export default function Employers() {
           />
           <div>
             <p className="text-[13px] tracking-[0.2em] text-slate-400">PRIVACY &amp; ROI</p>
-            <h2 className="mt-4 text-[26px] font-semibold leading-[1.6] tracking-[0.08em] text-slate-900 md:text-[30px]">
-              個人を守りながら、
-              <br />
-              投資の効果を見える化。
-            </h2>
+            <RvHeading as="h2" text={"個人を守りながら、\n投資の効果を|見える化。"} className="mt-4 text-[26px] font-semibold leading-[1.6] tracking-[0.08em] text-slate-900 md:text-[30px]" />
             <ul className="mt-6 space-y-4 text-[15px] leading-[2.1] tracking-[0.06em] text-slate-600">
               <li className="flex gap-3">
                 <span aria-hidden className="mt-[13px] h-1.5 w-1.5 flex-none rounded-full bg-[#1ECDCA]" />

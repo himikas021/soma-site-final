@@ -1,4 +1,5 @@
 import "./globals.css";
+import JaLineBreak from "@/components/JaLineBreak";
 import { SITE_URL, SITE_NAME, DEFAULT_TITLE, DEFAULT_DESCRIPTION, OG_IMAGE } from "@/lib/site";
 
 export const metadata = {
@@ -27,7 +28,10 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ja">
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        {children}
+        <JaLineBreak />
+      </body>
     </html>
   );
 }

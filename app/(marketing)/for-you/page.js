@@ -1,7 +1,7 @@
 import Image from "next/image";
 import MeshGradient from "@/components/MeshGradient";
 import Link from "next/link";
-import Rv, { Lines } from "@/components/Rv";
+import Rv, { Lines, RvHeading } from "@/components/Rv";
 import { BtnDot, BTN_PRIMARY_ON_DARK } from "@/components/buttons";
 import SectionHeading from "@/components/SectionHeading";
 import Faq from "@/components/Faq";
@@ -26,7 +26,7 @@ const PARTS = [
   {
     n: "01",
     tags: ["トラウマ", "慢性的なストレス", "言葉にできない気持ち"],
-    title: "「見えないストレス」を、\n体から手放す",
+    title: "「見えない|ストレス」を、\n体から|手放す",
     lines: [
       "頭で考えすぎる前に、まずは体を動かす。",
       "微細なムーブメント（動き）を通して、心の中に溜まった不安やプレッシャーを自然に解きほぐします。",
@@ -36,7 +36,7 @@ const PARTS = [
   {
     n: "02",
     tags: ["寝つけない", "夜中に目が覚める"],
-    title: "睡眠の質を改善し、\n深く穏やかな眠りへ導く",
+    title: "睡眠の質を|改善し、\n深く穏やかな|眠りへ導く",
     lines: [
       "常にオンになっている交感神経を、ソマティックなアプローチでリセット。",
       "就寝前に自律神経の波を整えることで、心地よく深い眠りをサポートします。",
@@ -46,7 +46,7 @@ const PARTS = [
   {
     n: "03",
     tags: ["肩こり"],
-    title: "無意識の「力み」を抜き、\n肩をふっと軽くする",
+    title: "無意識の|「力み」を抜き、\n肩をふっと|軽くする",
     lines: [
       "緊張や焦りからくる、肩周りの無意識のこわばり。",
       "痛みを無理にほぐすのではなく、体が安心感を取り戻すことで、自然と肩の力が抜けていきます。",
@@ -56,7 +56,7 @@ const PARTS = [
   {
     n: "04",
     tags: ["胸のつかえ"],
-    title: "ストレスによる息苦しさを\n手放し、胸をすっと軽くする",
+    title: "ストレスによる|息苦しさを\n手放し、胸をすっと|軽くする",
     lines: [
       "ストレスを感じると、無意識のうちに呼吸は浅く、胸は閉じてしまいます。",
       "心臓周辺の緊張を優しくほどき、深く穏やかな呼吸を取り戻します。",
@@ -66,7 +66,7 @@ const PARTS = [
   {
     n: "05",
     tags: ["腰痛"],
-    title: "こわばった背中と腰に、\nしなやかさを取り戻す",
+    title: "こわばった|背中と腰に、\nしなやかさを|取り戻す",
     lines: [
       "働き詰めの姿勢と感情の重圧は、背骨や腰に蓄積されます。",
       "無理なストレッチではなく、自分自身の心地よいペースで、本来の体のしなやかさを回復させます。",
@@ -152,9 +152,7 @@ function Part({ p, i }) {
               <span key={t} className="rounded-full bg-white px-3.5 py-1 text-[12px] tracking-[0.08em] text-slate-600 ring-1 ring-[#1ECDCA]/40">{t}</span>
             ))}
           </Rv>
-          <Rv as="h2" type="fade" delay={0.14} className="mt-5 whitespace-pre-line text-[24px] font-normal leading-[1.5] tracking-[0.02em] text-slate-900 md:text-[36px]">
-            {p.title}
-          </Rv>
+          <RvHeading as="h2" text={p.title} delay={0.14} className="mt-5 text-[24px] font-normal leading-[1.5] tracking-[0.02em] text-slate-900 md:text-[36px]" />
           <Rv as="p" type="lines" delay={0.2} className="mt-5 text-[15px] leading-[2.1] tracking-[0.08em] text-slate-600 md:text-[16px] [&_.ln+.ln]:mt-3">
             <Lines lines={p.lines} />
           </Rv>
@@ -185,11 +183,7 @@ export default function ForYou() {
           <div className="relative z-10 -mt-[60px] md:-mt-[92px] md:ml-[30%]">
             <SectionHeading size="go" eyebrow="はたらくあなたへ" title="FOR YOU" />
             <div className="mt-8 px-5 md:mt-10 md:px-10 lg:px-5">
-              <Rv as="h1" type="fade" delay={0.3} className="text-[24px] font-semibold leading-[1.5] tracking-[0.06em] text-slate-900 md:text-[34px]">
-                からだのこわばりを、
-                <br />
-                Somaでほどく。
-              </Rv>
+              <RvHeading as="h1" text={"からだの|こわばりを、\nSomaでほどく。"} delay={0.3} className="text-[24px] font-semibold leading-[1.5] tracking-[0.06em] text-slate-900 md:text-[34px]" />
               <Rv as="p" type="fade" delay={0.4} className="mt-4 max-w-[560px] text-[14px] leading-[1.9] tracking-[0.06em] text-slate-600 md:mt-5 md:text-[16px]">
                 ストレス、眠り、肩・胸・腰の痛みに。
                 <br />
@@ -227,9 +221,7 @@ export default function ForYou() {
                 <BtnDot />従業員の自己負担 0円
               </p>
             </Rv>
-            <Rv as="h2" type="fade" delay={0.06} className="mt-4 text-[28px] font-medium leading-[1.6] tracking-[0.08em] md:text-[40px]">
-              今日から、からだのケアをはじめよう。
-            </Rv>
+            <RvHeading as="h2" text="今日から、からだの|ケアを|はじめよう。" delay={0.06} className="mt-4 text-[28px] font-medium leading-[1.6] tracking-[0.08em] md:text-[40px]" />
             <Rv as="p" type="fade" delay={0.12} className="mx-auto mt-4 max-w-[560px] text-[15px] leading-[2.1] tracking-[0.08em] text-white/90 md:text-[17px]">
               Somaは、会社の福利厚生として使えるプログラムです。
               <br className="hidden md:block" />

@@ -1,4 +1,5 @@
 "use client";
+import { RvHeading } from "./Rv";
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -86,13 +87,11 @@ export default function BuildBand() {
       <Image src={bg} alt="" fill unoptimized placeholder="blur" className="object-cover" />
 
       <div className="relative mx-auto flex h-[560px] max-w-[1280px] flex-col items-center justify-center px-8 md:px-[52px] lg:px-8 text-center sm:h-[620px] md:h-[680px]">
-        <h2 className="text-[34px] font-semibold leading-[1.25] tracking-[0.02em] md:text-[56px]">
-          さあ、はじめよう。
-          <br />
-          やさしい職場を、
-          <br className="md:hidden" />
-          自分たちの手で。
-        </h2>
+        <RvHeading
+          as="h2"
+          parts={["さあ、はじめよう。\nやさしい職場を、", { br: "md:hidden" }, "自分たちの手で。"]}
+          className="text-[34px] font-semibold leading-[1.25] tracking-[0.02em] md:text-[56px]"
+        />
 
         {/* Row frame: its height grows with scroll (pushing the text apart). The row inside stays
             vertically centred and is clipped by the frame, so it's revealed from the middle out. */}

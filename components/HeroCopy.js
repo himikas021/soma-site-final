@@ -4,6 +4,8 @@
 //   "overlay" — aria-hidden duplicate; colour comes from the wrapper (deep teal, ribbon-clipped)
 //   "ui"    — text hidden (keeps layout), real clickable buttons on top of everything
 
+import { Chars } from "./Rv";
+
 export const INK = { title: "#1a1a1a", sub: "#4a4f57" };
 
 export default function HeroCopy({ eyebrow, lines, sub, children, large, variant = "base" }) {
@@ -28,13 +30,18 @@ export default function HeroCopy({ eyebrow, lines, sub, children, large, variant
           (globals.css gives h1 `balance` but other elements `pretty`, which made the copies drift). */}
       <Heading
         aria-hidden={!base || undefined}
-        style={{ animationDelay: "0.15s", ...(base ? { color: INK.title } : null) }}
-        className={`fade-up max-w-[1080px] font-normal tracking-[0.1em] [text-wrap:balance] ${hideText} ${
+        style={base ? { color: INK.title } : undefined}
+        aria-label={base ? lines.join("").replace(/\|/g, "") : undefined}
+        className={`max-w-[1080px] font-normal tracking-[0.1em] [text-wrap:balance] ${hideText} ${
           large ? "mt-6 text-[30px] leading-[1.45] md:text-[46px]" : "mt-8 text-[30px] leading-[1.6] md:text-[46px]"
         }`}
       >
-        {lines.map((l) => (
-          <span key={l} className="block">{l}</span>
+        {/* Letters rise one by one on load (CSS animation, .rv-chars-load in globals.css), so the
+            h1 and its overlay copies animate in step. "|" in a line marks where it may wrap. */}
+        {lines.map((l, i) => (
+          <span key={l} className="rv-chars rv-chars-load block" style={{ "--d": `${0.15 + i * 0.18}s` }}>
+            <Chars text={l} />
+          </span>
         ))}
       </Heading>
       {/* Subtitle: outside the h1 (the h1 holds only the headline), same look and timing as before. */}

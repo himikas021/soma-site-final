@@ -42,13 +42,84 @@ export default function Rv({ as: Tag = "div", type = "fade", dir = "left", delay
   );
 }
 
-// Splits a string into per-character spans for type="chars" (spaces kept).
-export function Chars({ text, offset = 0 }) {
-  return Array.from(text).map((c, i) => (
-    <span key={i} className="ch" style={{ "--i": i + offset }} aria-hidden>
-      {c === " " ? " " : c}
-    </span>
-  ));
+// Letters for type="chars": every character rises in one after another.
+//   <Chars text="CONCEPT" />
+//   <Chars parts={["からだのこわばりを、", "\n", "Somaでほどく。"]} />
+// `parts` items: a string, { text, className } (styled run), or { br: "md:hidden" } (a <br> with
+// a class). In strings, "\n" is a line break, " " a normal space (a line may break there) and "|"
+// an invisible spot where a long Japanese line may break. Everything between two break spots is
+// one unit that never splits (so no "C / ONCEPT" or one-character last lines); each unit is also
+// the mask its letters rise out of. A break spot is added after 、 and 。 automatically.
+// The stagger shrinks for long text so the whole heading lands within ~0.8s + 0.95s.
+const JA = /[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]/; // kana, kanji, JP punctuation, full-width forms
+
+export function Chars({ text, parts, step }) {
+  const items = parts ?? [text];
+  // tokens: { c, cls } | { sp: true } (space) | { soft: true } | { br: className|"" }
+  const tokens = [];
+  items.forEach((it) => {
+    if (it && typeof it === "object" && "br" in it) return tokens.push({ br: it.br || "" });
+    const str = typeof it === "string" ? it : it.text;
+    const cls = typeof it === "string" ? "" : it.className || "";
+    for (const c of Array.from(str)) {
+      if (c === "\n") tokens.push({ br: "" });
+      else if (c === " ") tokens.push({ sp: true });
+      else if (c === "|") tokens.push({ soft: true });
+      else {
+        tokens.push({ c: c === " " ? " " : c, cls });
+        if (c === "、" || c === "。") tokens.push({ soft: true });
+      }
+    }
+  });
+
+  // Japanese headings stay still (no letter rise); only Latin titles animate.
+  const still = tokens.some((t) => t.c && JA.test(t.c));
+  const count = tokens.filter((t) => t.c).length;
+  const st = step ?? Math.min(0.045, 0.8 / Math.max(count, 1));
+  const out = [];
+  let unit = [];
+  let n = 0;
+  const flush = () => {
+    if (!unit.length) return;
+    out.push(
+      <span key={`u${out.length}`} className="u" aria-hidden>
+        {unit}
+      </span>
+    );
+    unit = [];
+  };
+  tokens.forEach((t, k) => {
+    if (t.c) {
+      unit.push(
+        <span key={k} className={`ch ${still ? "ch-still" : ""} ${t.cls}`} style={{ "--t": `${(n++ * st).toFixed(3)}s` }}>
+          {t.c}
+        </span>
+      );
+      return;
+    }
+    flush();
+    if (t.sp) out.push(" ");
+    else if (t.br !== undefined) out.push(<br key={`b${k}`} className={t.br || undefined} />);
+    // soft: flushing the unit is enough (units are inline-blocks, so the line may break between them)
+  });
+  flush();
+  return out;
+}
+
+// Plain text of `parts`/`text`, for the heading's aria-label (the letters themselves are aria-hidden).
+export function charsLabel({ text, parts }) {
+  return (parts ?? [text]).map((it) => (typeof it === "string" ? it : it.text ?? "")).join("").replace(/[\n|]/g, "").replace(/ /g, " ");
+}
+
+// A heading whose letters rise in one by one: <RvHeading as="h2" parts={[...]} className="..." />.
+export function RvHeading({ as: Tag = "h2", text, parts, delay = 0, className = "", step }) {
+  return (
+    <Tag aria-label={charsLabel({ text, parts })} className={className}>
+      <Rv as="span" type="chars" delay={delay}>
+        <Chars text={text} parts={parts} step={step} />
+      </Rv>
+    </Tag>
+  );
 }
 
 // Renders an array of lines as block spans for type="lines".

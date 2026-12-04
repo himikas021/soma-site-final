@@ -14,13 +14,15 @@ import SectionHeading, { SUBHEAD, SUBHEAD_EN } from "./SectionHeading";
 //    While sticky, the leaf fills the screen height (top to bottom).
 //
 // Images: one array per pillar; facets cycle through it (2-3 photos per pillar, like daico).
-// Photos are shown greyscale and recoloured with that pillar's TINTS (colour blend), so the leaf's
+// Photos are greyscale and recoloured with that pillar's TINTS (colour blend), so the leaf's
 // palette sits over every image. null = soft gradient placeholder.
+// public/img/leaf/*.webp are the voices photos with the grey look baked in (grayscale, brightness
+// 1.15, contrast 0.8, i.e. y = 0.92x + 25.5): a live CSS filter on 8 facets made swaps stutter.
 const LEAF_IMAGES = [
-  ["/img/voices/v05.webp", "/img/voices/v03.webp", "/img/voices/v07.webp"], // 01 いまの自分の状態に、気づける
-  ["/img/voices/v02.webp", "/img/voices/v04.webp", "/img/voices/v08.webp"], // 02 つらいと感じたら、その場ですぐケア
-  ["/img/voices/v06.webp", "/img/voices/v12.webp", "/img/voices/v11.webp"], // 03 スマホにかざすだけ
-  ["/img/voices/v10.webp", "/img/voices/v01.webp", "/img/voices/v09.webp"], // 04 チームの元気がわかる
+  ["/img/leaf/v05.webp", "/img/leaf/v03.webp", "/img/leaf/v07.webp"], // 01 いまの自分の状態に、気づける
+  ["/img/leaf/v02.webp", "/img/leaf/v04.webp", "/img/leaf/v08.webp"], // 02 つらいと感じたら、その場ですぐケア
+  ["/img/leaf/v06.webp", "/img/leaf/v12.webp", "/img/leaf/v11.webp"], // 03 スマホにかざすだけ
+  ["/img/leaf/v10.webp", "/img/leaf/v01.webp", "/img/leaf/v09.webp"], // 04 チームの元気がわかる
 ];
 // Where the main face sits in each photo: [x, y] as fractions of the photo, plus the photo's aspect
 // (width / height). Each facet places its photo so this face lands on the facet's visible centre.
@@ -100,7 +102,6 @@ function photoStyle(src, f) {
     height: "100%",
     backgroundImage: `url(${src})`,
     backgroundSize: "100% 100%",
-    filter: "grayscale(1) brightness(1.15) contrast(0.8)",
   };
 }
 
@@ -112,7 +113,18 @@ function facetBg(set, f, i) {
   };
 }
 
+// Only the set fading in and the one fading out are painted (not all four): fewer clipped,
+// blended layers to repaint on each change.
 function Leaf({ active }) {
+  const [prev, setPrev] = useState(null);
+  const last = useRef(active);
+  useEffect(() => {
+    if (last.current === active) return;
+    setPrev(last.current);
+    last.current = active;
+    const t = setTimeout(() => setPrev(null), 1400 + FACETS.length * 70 + 100);
+    return () => clearTimeout(t);
+  }, [active]);
   return (
     // Sized from the window height so, while sticky, the long 2:3 leaf (tilted 8° ≈ 1.62 × width tall)
     // runs the full screen height; the stem may dip below the bottom edge. Held still: no float.
@@ -154,8 +166,11 @@ function Leaf({ active }) {
                   style={{
                     ...(LEAF_IMAGES[s][f.p % LEAF_IMAGES[s].length] ? null : facetBg(s, f, i)),
                     opacity: s === active ? 1 : 0,
+                    // idle sets aren't painted at all; they stay mounted so the next fade-in runs
+                    visibility: s === active || s === prev ? "visible" : "hidden",
                     transitionDelay: `${i * 70}ms`,
                     isolation: "isolate",
+                    willChange: "opacity",
                   }}
                 >
                   {LEAF_IMAGES[s][f.p % LEAF_IMAGES[s].length] && (
@@ -206,6 +221,30 @@ export default function TechTherapy() {
   const refs = useRef([]);
   const lastScrollPick = useRef(0);
 
+  // Decode every leaf photo before the section comes into view, so a change never waits on a
+  // download or decode mid-fade.
+  const sectionRef = useRef(null);
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        LEAF_IMAGES.flat().filter(Boolean).forEach((src) => {
+          const img = new Image();
+          img.decoding = "async";
+          img.src = src;
+          img.decode?.().catch(() => {});
+          (window.__leafImgs ||= []).push(img); // keep a reference so the decoded image stays cached
+        });
+      },
+      { rootMargin: "1500px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // Pillar in the middle band of the viewport wins.
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -234,7 +273,7 @@ export default function TechTherapy() {
   }, []);
 
   return (
-    <section id="technology" className="relative scroll-mt-28 overflow-x-clip pt-24">
+    <section ref={sectionRef} id="technology" className="relative scroll-mt-28 overflow-x-clip pt-24">
       {/* Soft white arc sweeping behind the text (daico's curved band) */}
       <div aria-hidden className="pointer-events-none absolute -right-[25%] top-[4%] h-[620px] w-[95%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.9),rgba(255,255,255,0.6)_65%,rgba(255,255,255,0))]" />
       <div className="relative mx-auto grid max-w-[1280px] gap-14 px-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">

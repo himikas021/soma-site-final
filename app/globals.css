@@ -247,16 +247,27 @@ html { scroll-behavior: smooth; }
 .rv-wipe.is-in .rv-mask { clip-path: inset(0 0 0 0); }
 .rv-wipe .rv-zoom { transform: scale(1.12); transition: transform 2.2s var(--ease) var(--d, 0s); }
 .rv-wipe.is-in .rv-zoom { transform: none; }
-/* Characters slide up out of a mask; the wrapper clips them until they arrive. */
-.rv-chars { display: block; overflow: hidden; padding-bottom: 0.08em; }
-.rv-chars .ch, .rv-chars .word { display: inline-block; transform: translate3d(0, 110%, 0); transition: transform 1s var(--ease); transition-delay: calc(var(--d, 0s) + var(--i, 0) * 0.045s); }
-.rv-chars.is-in .ch, .rv-chars.is-in .word { transform: none; }
+/* Characters rise one by one (components/Rv.js <Chars>). Each word/phrase (.u) is its own mask, so
+   letters on a wrapped second line never show through the first. The clip reaches a little past the
+   box (accents, descenders); letters start 140% down, below it, and fade in as they rise.
+   Per-letter delay comes from --t (Chars caps the whole stagger at ~0.8s). */
+.rv-chars { display: block; }
+.rv-chars .u { display: inline-block; white-space: nowrap; clip-path: inset(-0.5em -0.3em -0.3em -0.3em); }
+.rv-chars .ch {
+  display: inline-block; opacity: 0; transform: translate3d(0, 140%, 0);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease-out;
+  transition-delay: calc(var(--d, 0s) + var(--t, 0s));
+  backface-visibility: hidden;
+}
+.rv-chars.is-in .ch { opacity: 1; transform: none; }
+/* Japanese headings (<Chars> marks them .ch-still) don't animate: shown in place from the start. */
+.rv-chars .ch.ch-still, .rv-chars-load .ch.ch-still { opacity: 1; transform: none; transition: none; animation: none; }
 /* Lines fade up one after another. */
 .rv-lines .ln { display: block; opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--d, 0s) + var(--i, 0) * 0.07s); }
 .rv-lines.is-in .ln { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rv-fade, .rv-line, .rv-wipe .rv-mask, .rv-wipe .rv-zoom, .rv-chars .ch, .rv-chars .word, .rv-lines .ln { opacity: 1; transform: none; clip-path: none; transition: none; }
+  .rv-fade, .rv-line, .rv-wipe .rv-mask, .rv-wipe .rv-zoom, .rv-chars .ch, .rv-chars .u, .rv-lines .ln { opacity: 1; transform: none; clip-path: none; transition: none; }
 }
 
 /* ---------- Concept pillars (components/ConceptPillars.js): icon motion ---------- */
@@ -398,9 +409,20 @@ html { scroll-behavior: smooth; }
    color-dodge was tried: on this white/yellow/teal ribbon it only brightens (text turns near-white,
    never pink), so a gradient fill is used instead. Bright teal by request: reads on the yellow/white
    parts, but nearly vanishes where the ribbon itself is teal (the original deep teal #0b5c5a didn't). */
-.hero-ink-pink .block {
+/* Applied per letter: each letter is its own animated layer (.ch, the letter rise), and a
+   background-clip: text on the line wouldn't reach into those layers (the letters came out blank). */
+.hero-ink-pink .ch {
   background: linear-gradient(90deg, #12D8D2 0%, #00C9D6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+
+/* Hero headline (components/HeroCopy.js): same letter rise as .rv-chars, but started on load by a CSS
+   animation so the h1 and its overlay copies stay in perfect step. */
+@keyframes ch-rise {
+  from { opacity: 0; transform: translate3d(0, 140%, 0); }
+  to { opacity: 1; transform: none; }
+}
+.rv-chars-load .ch { animation: ch-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--d, 0s) + var(--t, 0s)); transition: none; }
+@media (prefers-reduced-motion: reduce) { .rv-chars-load .ch { animation: none; opacity: 1; transform: none; } }

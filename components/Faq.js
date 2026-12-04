@@ -1,4 +1,5 @@
 "use client";
+import { RvHeading } from "./Rv";
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -158,7 +159,7 @@ export default function Faq({
         <div className="flex flex-col gap-10 md:flex-row md:gap-16">
           <div className="md:w-[34%] md:shrink-0">
             <div className="md:sticky md:top-32">
-              <h2 className="whitespace-pre-line text-[40px] font-bold leading-[1.15] tracking-[-0.01em] text-slate-900 md:text-[56px]">{title}</h2>
+              <RvHeading as="h2" text={title} className="text-[40px] font-bold leading-[1.15] tracking-[-0.01em] text-slate-900 md:text-[56px]" />
               <p className="mt-6 max-w-[340px] text-[15px] leading-[1.9] tracking-[0.06em] text-slate-500 md:text-[17px]">{intro}</p>
             </div>
           </div>

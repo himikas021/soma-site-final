@@ -1,3 +1,4 @@
+import { RvHeading } from "@/components/Rv";
 import ConceptHero from "@/components/ConceptHero";
 import { CheckInChat } from "@/components/Mockups";
 import PresenteeismBlob from "@/components/PresenteeismBlob";
@@ -33,7 +34,7 @@ export default function Concept() {
           </div>
           <div className="relative overflow-hidden rounded-[24px] bg-white px-5 py-10 shadow-soft md:px-10">
             <div className="tile-bg tile-dots absolute inset-0" aria-hidden />
-            <h2 className="relative text-[24px] leading-[1.6] tracking-[0.06em] text-slate-900">評価されない、<br />急かされない時間。</h2>
+            <RvHeading as="h2" text={"評価されない、\n急かされない時間。"} className="relative text-[24px] leading-[1.6] tracking-[0.06em] text-slate-900" />
             <div className="relative mt-10 flex justify-center"><CheckInChat /></div>
           </div>
         </div>

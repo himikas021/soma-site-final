@@ -1,3 +1,4 @@
+import { RvHeading } from "./Rv";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
@@ -29,12 +30,11 @@ export default function StoryBand() {
 
             <div className="relative grid h-full gap-12 px-5 py-8 md:grid-cols-[3fr_2fr] md:px-10 md:py-12">
               <div className="max-w-[640px]">
-                <h2 className="text-[24px] font-normal leading-[1.6] tracking-[0.06em] text-slate-900 md:text-[30px]">
-                  休むことに、許可はいらない。
-                  <span className="text-[#6b7f99]">
-                    毎日5分、からだを動かすだけ。ソマは、はたらく人が自分をいたわる時間を、会社といっしょに届けます。
-                  </span>
-                </h2>
+                <RvHeading
+                  as="h2"
+                  parts={["休むことに、許可は|いらない。", { text: "毎日5分、からだを|動かすだけ。ソマは、はたらく人が|自分を|いたわる時間を、会社と|いっしょに|届けます。", className: "text-[#6b7f99]" }]}
+                  className="text-[24px] font-normal leading-[1.6] tracking-[0.06em] text-slate-900 md:text-[30px]"
+                />
                 <Link
                   href="/concept"
                   className={`mt-10 inline-flex h-14 bg-white/80 px-8 text-[15px] backdrop-blur ${BTN_OUTLINE}`}

@@ -58,7 +58,9 @@ export default function ConceptHero() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 hidden h-[360px] md:block"
         style={{
-          background: MAIN,
+          // No brand-blue stop here: teal -> sky on the left, fading out to white toward the right,
+          // so the top-right corner stays white and the diamond's edge reads clearly.
+          background: "linear-gradient(90deg,#1FA9B3 0%,#2BB8BF 28%,#3FB0D9 50%,rgba(63,176,217,0) 78%)",
           WebkitMaskImage: "linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%)",
           maskImage: "linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%)",
         }}

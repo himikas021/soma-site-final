@@ -1,6 +1,6 @@
 import Link from "next/link";
 import EvidenceHero from "@/components/EvidenceHero";
-import Rv from "@/components/Rv";
+import Rv, { RvHeading } from "@/components/Rv";
 import Image from "next/image";
 import { SUBHEAD } from "@/components/SectionHeading";
 import Marquee from "@/components/Marquee";
@@ -82,7 +82,7 @@ export default function Evidence() {
         <Rv type="fade">
           <div className="rounded-[24px] bg-white px-6 py-10 shadow-soft ring-1 ring-slate-900/[0.05] md:px-10 md:py-12">
             <p className="text-[13px] tracking-[0.2em] text-slate-400">REFERENCES</p>
-            <h2 className={`mt-3 ${SUBHEAD}`}>出典・注記</h2>
+            <RvHeading as="h2" text="出典・注記" delay={0.1} className={`mt-3 ${SUBHEAD}`} />
             <ol className="mt-6 space-y-3 text-[13px] leading-[1.9] tracking-[0.04em] text-slate-600">
               {SOURCES.map((s, i) => (
                 <li key={i} id={`source-${i + 1}`} className="flex scroll-mt-28 gap-3">
