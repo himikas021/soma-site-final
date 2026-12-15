@@ -15,7 +15,7 @@ import bg from "@/public/img/soma-cta-bg-fresh-strong-2560.jpg";
 // restarts the 0.5-second wait. The band has a FIXED height and its content is vertically centred,
 // so the opening row pushes the two texts apart symmetrically without the band or page resizing.
 // Background: the g2 artwork (public/img/soma-cta-bg.png, from Desktop/SVG/g2port.svg) keeps only its light/shade (the wave); every pixel is repainted along a clean palette ramp #1ECDCA → aqua → mint → white (sky blue toward the top right), plus soft #FAFF77 glows on the light areas only, so there are no muddy greys. This band has white text, so it uses the stronger version (soma-cta-bg-fresh-strong.png); StoryBand uses the airier soma-cta-bg-fresh.png. Older versions kept for reverting.
-// 2026-11-28: in soma-cta-bg-fresh-strong.png the yellow glow on the left was turned white and a faint #FAFF77 glow added at the lower right (reference/cta-bg-recolor.py). The previous version is soma-cta-bg-fresh-strong-yellowleft.png.
+// 2026-11-28: in soma-cta-bg-fresh-strong.png the yellow glow on the left was turned white and a faint #FAFF77 glow added at the lower right (script kept outside the repo in ~/Desktop/soma-site-reference). The previous version is soma-cta-bg-fresh-strong-yellowleft.png.
 
 
 function Sticker({ src, alt }) {

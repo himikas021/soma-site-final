@@ -1,48 +1,52 @@
-# Soma（ソマ）企業向けサイト
+# Soma (ソマティック・ケアプラットフォーム)
 
-**公開中のサイト：** https://soma-site.himika-s021.workers.dev
+B2B workplace somatic wellness & mental health web application.
 
-## このサイトについて
+**Live demo:** https://soma-site.himika-s021.workers.dev
 
-Soma は、音楽と小さな体の動き（マイクロムーブメント）で、社員の心と体を整える企業向けのケアプログラムです。
-このリポジトリには、Soma を企業の人事・経営の方に紹介するための Web サイトのコードが入っています。
+Soma helps companies care for their employees' minds and bodies through music and short micro-movements that calm the nervous system. This site introduces Soma to HR teams and employers, and explains the program to employees.
 
-## 制作の流れ
+## Tech stack
 
-1. **デザイン**：画面の構成（ワイヤーフレーム）と UI/UX は、自分で考えて作りました。
-2. **土台づくり**：AI を使って、Next.js と Tailwind CSS でサイトの基本の形を作りました。
-3. **仕上げ**：色・文字・余白・動きなどのデザインは、自分でコードを直接書いて調整しました。
+- **Next.js 14** (App Router, static export)
+- **React 18**
+- **Tailwind CSS**
+- **Framer Motion** for scroll and page animations
+- **Cloudflare Workers** for hosting
 
-## 主なページ
+## Project structure
 
-| ページ | 内容 |
-| --- | --- |
-| `/` | トップページ |
-| `/concept` | Soma の考え方 |
-| `/features` | 機能の紹介 |
-| `/for-you` | 社員の方へ |
-| `/employers` | 企業・人事の方へ |
-| `/app` | アプリの紹介 |
-| `/demo` | デモのお申し込み |
-| `/resources/…` | 研究データ・ニュース・記事 |
-
-## 使っている技術
-
-- Next.js 14（React）
-- Tailwind CSS
-- Framer Motion（アニメーション）
-- Cloudflare Workers（公開）
-
-## 自分のパソコンで動かす方法
-
-```bash
-npm install     # 必要なものをインストール（最初の1回だけ）
-npm run dev     # http://localhost:3000 で表示
+```
+app/          Pages (App Router)
+  (marketing)/  Public site: home, concept, features, for-you, employers, app, demo, resources
+  dashboard/    Employer dashboard (demo data)
+  login/        Login screen (front-end only)
+components/   Reusable UI sections (header, footer, hero, FAQ, pricing, animations…)
+lib/          Site-wide settings (URL, SEO metadata, routes)
+public/       Images, videos, brand logos
 ```
 
-## フォルダの中身
+## Design & development workflow
 
-- `app/`：各ページのコード（トップページは `app/(marketing)/page.js`）
-- `components/`：ページで使う部品（ヘッダー、フッターなど）
-- `public/`：画像・動画・ロゴ
-- `reference/`：画像の元データなど（サイトには表示されません）
+- **Design (my own work):** I led all UX research, information architecture, wireframes, the mascot and brand identity, and the UI design.
+- **Scaffolding (AI-assisted):** I used Claude Code to generate the initial Next.js / Tailwind CSS structure from my designs.
+- **Refinement (hands-on in code):** I inspected and customized the layout, spacing, animations and responsive behavior directly in code to match my design intent.
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+Deploy: `npm run deploy` (builds the static site into `out/` and uploads it to Cloudflare Workers).
+
+---
+
+## 日本語の概要
+
+**Soma** は、音楽と小さな体の動き（マイクロムーブメント）で社員の心と体を整える、企業向けのソマティック・ケアのサービスです。このリポジトリは、Soma を企業の人事担当者や社員に紹介する Web サイトのコードです。
+
+- **公開中のサイト：** https://soma-site.himika-s021.workers.dev
+- **デザイン：** UX リサーチ、情報設計、ワイヤーフレーム、マスコット・ブランド、UI デザインはすべて自分で担当しました。
+- **開発：** AI（Claude Code）で Next.js と Tailwind CSS の土台を作り、レイアウト・余白・アニメーション・スマホ表示は自分でコードを直接調整しました。

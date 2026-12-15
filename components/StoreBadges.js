@@ -1,20 +1,24 @@
 // App Store / Google Play download pills (Bearable / muute style: black, white glyph + two-line label).
-// TODO: replace the "#" hrefs with the real store URLs once the app is published.
-export const APP_STORE_URL = "#";
-export const PLAY_STORE_URL = "#";
+// Store URLs: null until the app is published. A badge without a URL renders as a non-clickable
+// "近日公開" (coming soon) pill, so the page has no dead links.
+export const APP_STORE_URL = null;
+export const PLAY_STORE_URL = null;
 
 function Badge({ href, small, big, children }) {
+  const base = "inline-flex h-[58px] items-center gap-3 rounded-[14px] bg-[#0f1416] pl-4 pr-6 text-white ring-1 ring-white/10 shadow-[0_12px_28px_-14px_rgba(15,20,22,0.6)]";
+  const Tag = href ? "a" : "span";
+  const props = href
+    ? { href, className: `${base} transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-14px_rgba(15,20,22,0.7)] active:scale-[0.98]` }
+    : { "aria-disabled": true, title: "近日公開", className: `${base} cursor-default` };
+  if (!href) small = "近日公開";
   return (
-    <a
-      href={href}
-      className="inline-flex h-[58px] items-center gap-3 rounded-[14px] bg-[#0f1416] pl-4 pr-6 text-white ring-1 ring-white/10 shadow-[0_12px_28px_-14px_rgba(15,20,22,0.6)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-14px_rgba(15,20,22,0.7)] active:scale-[0.98]"
-    >
+    <Tag {...props}>
       {children}
       <span className="flex flex-col leading-none">
         <span className="text-[10px] tracking-[0.04em] text-white/80">{small}</span>
         <span className="mt-1 text-[19px] font-semibold tracking-[0.01em]">{big}</span>
       </span>
-    </a>
+    </Tag>
   );
 }
 
