@@ -31,7 +31,7 @@ export default function Articles() {
                 <Placeholder label="記事サムネイル" ratio="aspect-[16/10]" className="!rounded-none ring-0" />
                 <div className="flex flex-1 flex-col px-5 py-8 md:px-7">
                   <span className="w-fit rounded-full bg-soma-mist px-3 py-1 text-[12px] font-semibold tracking-[0.08em] text-[#10bdd4] ring-1 ring-[#1ECDCA]/30">{a.tag}</span>
-                  <h2 className="mt-4 text-[17px] font-semibold leading-[1.7] tracking-[0.06em] text-slate-900">{a.t}</h2>
+                  <h2 className="mt-4 text-[17px] font-semibold leading-[1.7] tracking-[0.06em] text-[#164246]">{a.t}</h2>
                   <p className="mt-3 text-[14px] leading-[1.9] tracking-[0.04em] text-slate-600">{a.d}</p>
                   <p className="mt-auto pt-6 text-[12px] tracking-[0.12em] text-slate-400">近日公開</p>
                 </div>

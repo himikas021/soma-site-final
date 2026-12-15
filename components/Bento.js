@@ -8,7 +8,7 @@ function Tile({ title, bg, big, soft, layer, className = "", children }) {
   return (
     <TileFx bg={bg} soft={soft} className={className}>
       {layer}
-      <h3 className={`relative z-10 whitespace-pre-line px-5 pt-8 md:px-10 font-normal leading-[1.5] tracking-[0.03em] text-slate-900 ${big ? "text-[22px] lg:text-[30px]" : "text-[22px] lg:text-[24px]"}`}>
+      <h3 className={`relative z-10 whitespace-pre-line px-5 pt-8 md:px-10 font-normal leading-[1.5] tracking-[0.03em] text-[#164246] ${big ? "text-[22px] lg:text-[30px]" : "text-[22px] lg:text-[24px]"}`}>
         {title}
       </h3>
       <div className="relative z-10">{children}</div>

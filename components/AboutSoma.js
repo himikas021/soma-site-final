@@ -72,7 +72,7 @@ const PANEL = "bg-[#EEF6F8]";
 function Copy({ r }) {
   return (
     <div className={`rounded-[20px] ${PANEL} px-5 py-8 md:rounded-none md:bg-transparent md:p-0`}>
-      <Rv as="h3" type="fade" className="whitespace-pre-line text-[18px] font-bold leading-[1.6] tracking-[0.1em] text-slate-900 md:text-[20px]">
+      <Rv as="h3" type="fade" className="whitespace-pre-line text-[18px] font-bold leading-[1.6] tracking-[0.1em] text-[#164246] md:text-[20px]">
         {r.title}
       </Rv>
       <Rv as="p" type="fade" delay={0.08} className="mt-2 text-[14px] font-bold tracking-[0.1em] text-soma-blue">

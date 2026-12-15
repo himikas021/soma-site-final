@@ -5,8 +5,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 // Front-end only: replies are canned. Wire `send` to a real inbox (Intercom, HubSpot, etc.) before launch.
 const QUICK = [
-  { q: "料金について知りたい", a: "従業員数に応じたプランをご用意しています。法定外福利厚生費として導入でき、PayPayポイント還元にも対応しています。", link: { href: "/demo", label: "お問い合わせ" } },
-  { q: "デモを依頼したい", a: "ありがとうございます。フォームから2分ほどでお申し込みいただけます。担当者より2営業日以内にご連絡します。", link: { href: "/demo", label: "デモを依頼する" } },
+  { q: "料金について知りたい", a: "従業員数に応じたプランをご用意しています。法定外福利厚生費として導入でき、PayPayポイント還元にも対応しています。", link: { href: "/demo", label: "お問合せ" } },
+  { q: "導入について相談したい", a: "ありがとうございます。フォームから2分ほどでお問合せいただけます。担当者より2営業日以内にご連絡します。", link: { href: "/demo", label: "お問合せ" } },
   { q: "従業員の個人データは見えますか？", a: "いいえ。管理画面に表示されるのは匿名化・集計済みの指標のみで、個人を特定できる情報は表示されません。" },
   { q: "導入までの期間は？", a: "最短2週間でご利用を開始いただけます。詳細は担当者よりご案内いたします。" },
 ];

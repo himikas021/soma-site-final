@@ -20,12 +20,12 @@ export default function Login() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/soma-wordmark.svg" alt="Soma" width="88" height="27" className="h-[22px] w-auto sm:h-[27px]" />
         </Link>
-        <Link href="/demo" className="text-[14px] font-semibold text-soma-blue">デモを依頼 ›</Link>
+        <Link href="/demo" className="text-[14px] font-semibold text-soma-blue">お問合せ ›</Link>
       </header>
       <section className="flex flex-1 items-center justify-center px-6 pb-24">
         <div className="fade-up w-full max-w-[460px] rounded-[24px] bg-white p-10 shadow-soft md:p-12">
           <p className="text-[13px] font-semibold tracking-[0.2em] text-soma-teal">SOMA HR</p>
-          <h1 className="mt-3 text-[28px] tracking-[0.04em] text-slate-900">管理者ログイン</h1>
+          <h1 className="mt-3 text-[28px] tracking-[0.04em] text-[#164246]">管理者ログイン</h1>
           <p className="mt-3 text-[14px] leading-relaxed text-slate-500">
             組織全体のウェルビーイング指標を確認できます。個人を特定できる情報は表示されません。
           </p>

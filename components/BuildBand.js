@@ -117,7 +117,7 @@ export default function BuildBand() {
             <path d="M8 12h8M13 8l4 4-4 4" />
           </svg>
           <span className="underline decoration-[3px] underline-offset-[10px] md:decoration-4 md:underline-offset-[14px]">
-            デモを依頼する
+            お問合せ
           </span>
         </Link>
       </div>

@@ -6,7 +6,7 @@
 
 import { Chars } from "./Rv";
 
-export const INK = { title: "#1a1a1a", sub: "#4a4f57" };
+export const INK = { title: "#164246", sub: "#4a4f57" };
 
 export default function HeroCopy({ eyebrow, lines, sub, children, large, variant = "base" }) {
   const base = variant === "base";
@@ -27,12 +27,14 @@ export default function HeroCopy({ eyebrow, lines, sub, children, large, variant
         </p>
       )}
       {/* text-wrap is set explicitly so the h1 and its div copies always break lines identically
-          (globals.css gives h1 `balance` but other elements `pretty`, which made the copies drift). */}
+          (globals.css gives h1 `balance` but other elements `pretty`, which made the copies drift).
+          `wrap`, not `balance`: the lines are already set by hand, and Safari sometimes keeps a balance
+          computed during an early, narrow layout, splitting every phrase onto its own line on reload. */}
       <Heading
         aria-hidden={!base || undefined}
         style={base ? { color: INK.title } : undefined}
         aria-label={base ? lines.join("").replace(/\|/g, "") : undefined}
-        className={`max-w-[1080px] font-normal tracking-[0.1em] [text-wrap:balance] ${hideText} ${
+        className={`max-w-[1080px] font-normal tracking-[0.1em] [text-wrap:wrap] ${hideText} ${
           large ? "mt-6 text-[30px] leading-[1.45] md:text-[46px]" : "mt-8 text-[30px] leading-[1.6] md:text-[46px]"
         }`}
       >

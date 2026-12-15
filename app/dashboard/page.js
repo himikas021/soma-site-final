@@ -44,7 +44,7 @@ export default function Dashboard() {
       <main className="mx-auto max-w-[1280px] px-8 md:px-[52px] lg:px-8 py-12">
         <div className="fade-up">
           <p className="text-[13px] font-semibold tracking-[0.2em] text-soma-teal">2026年11月</p>
-          <h1 className="mt-2 text-[30px] tracking-[0.04em] text-slate-900">組織ウェルビーイング概況</h1>
+          <h1 className="mt-2 text-[30px] tracking-[0.04em] text-[#164246]">組織ウェルビーイング概況</h1>
           <p className="mt-2 text-[14px] text-slate-500">全データは匿名・集計値です。個人を特定できる情報は含まれません。</p>
         </div>
 

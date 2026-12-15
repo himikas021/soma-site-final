@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BTN_PRIMARY, BTN_OUTLINE, BtnDot } from "./buttons";
+import { BTN_PRIMARY, BtnDot } from "./buttons";
 import { motion, AnimatePresence, LayoutGroup, useReducedMotion } from "framer-motion";
 
 // Navbar menus (Japanese versions of: How It Works / For You / For Organizations / Resources).
@@ -18,7 +18,7 @@ const NAV = [
   },
   {
     id: "you",
-    label: "あなたへ",
+    label: "社員の方へ",
     href: "/for-you", // plain link, no dropdown
   },
   {
@@ -28,11 +28,17 @@ const NAV = [
   },
   {
     id: "res",
-    label: "リソース",
+    label: "お知らせ",
     items: [
       { href: "/resources/evidence", label: "研究" },
       { href: "/resources/news", label: "お知らせ" },
     ],
+  },
+  {
+    id: "app",
+    label: "アプリ",
+    href: "/app", // plain link, no dropdown; yellow dot marks the main product
+    dot: true,
   },
 ];
 
@@ -143,10 +149,7 @@ function MobileMenu({ open, onClose, path, reduce }) {
               <div className="mt-5 flex flex-col gap-2 border-t border-slate-100 pt-5">
                 <Link href="/demo" onClick={onClose} className={`flex h-14 justify-center px-6 text-[16px] ${BTN_PRIMARY}`}>
                   <BtnDot />
-                  利用資格を確認
-                </Link>
-                <Link href="/demo" onClick={onClose} className={`flex h-14 justify-center px-6 text-[16px] ${BTN_OUTLINE}`}>
-                  法人向けデモを依頼
+                  お問合せ
                 </Link>
                 <Link
                   href="/login"
@@ -228,6 +231,7 @@ export default function Header() {
                         teal ? "text-[#1ECDCA]" : "text-slate-800"
                       }`}
                     >
+                      {n.dot && <span aria-hidden className="mr-2 inline-block h-2 w-2 rounded-full bg-soma-yellow ring-1 ring-[#164246]/30" />}
                       {n.label}
                     </Link>
                   </li>
@@ -306,7 +310,16 @@ export default function Header() {
             })}
           </ul>
 
-          {/* Admin login (user icon) */}
+          {/* Contact (filled) */}
+          <Link
+            href="/demo"
+            className={`ml-1 hidden h-full px-5 text-[15px] sm:flex md:px-6 ${BTN_PRIMARY}`}
+          >
+            <BtnDot />
+            お問合せ
+          </Link>
+
+          {/* Admin login (user icon, rightmost in desktop navbar) */}
           <Link
             href="/login"
             aria-label="管理者ログイン"
@@ -321,25 +334,8 @@ export default function Header() {
             </svg>
           </Link>
 
-          {/* Check eligibility (filled). No eligibility page yet, so it goes to the demo page. */}
-          <Link
-            href="/demo"
-            className={`ml-1 hidden h-full px-5 text-[15px] sm:flex md:px-6 ${BTN_PRIMARY}`}
-          >
-            <BtnDot />
-            利用資格を確認
-          </Link>
-
-          {/* Request business demo (outline) */}
-          <Link
-            href="/demo"
-            className={`ml-1 hidden h-full px-5 text-[15px] xl:flex md:px-6 ${BTN_OUTLINE}`}
-          >
-            法人向けデモを依頼
-          </Link>
-
           {/* Hamburger (below lg, where the links above are hidden). On phones it is the only control
-              in the pill; 利用資格を確認 moves into the sheet so both pills fit a 375px screen. */}
+              in the pill; お問合せ moves into the sheet so both pills fit a 375px screen. */}
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}

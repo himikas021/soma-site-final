@@ -8,7 +8,7 @@ import Faq from "@/components/Faq";
 import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "あなたへ",
+  title: "社員の方へ",
   description: "はたらくあなたへ。からだのこわばりを、Somaでほどく。1日5〜10分のソマティック・ケアで、からだからととのえます。",
   path: "/for-you",
 });
@@ -152,7 +152,7 @@ function Part({ p, i }) {
               <span key={t} className="rounded-full bg-white px-3.5 py-1 text-[12px] tracking-[0.08em] text-slate-600 ring-1 ring-[#1ECDCA]/40">{t}</span>
             ))}
           </Rv>
-          <RvHeading as="h2" text={p.title} delay={0.14} className="mt-5 text-[24px] font-normal leading-[1.5] tracking-[0.02em] text-slate-900 md:text-[36px]" />
+          <RvHeading as="h2" text={p.title} delay={0.14} className="mt-5 text-[24px] font-normal leading-[1.5] [text-wrap:wrap] tracking-[0.02em] text-[#164246] md:text-[36px]" />
           <Rv as="p" type="lines" delay={0.2} className="mt-5 text-[15px] leading-[2.1] tracking-[0.08em] text-slate-600 md:text-[16px] [&_.ln+.ln]:mt-3">
             <Lines lines={p.lines} />
           </Rv>
@@ -183,7 +183,7 @@ export default function ForYou() {
           <div className="relative z-10 -mt-[60px] md:-mt-[92px] md:ml-[30%]">
             <SectionHeading size="go" eyebrow="はたらくあなたへ" title="FOR YOU" />
             <div className="mt-8 px-5 md:mt-10 md:px-10 lg:px-5">
-              <RvHeading as="h1" text={"からだの|こわばりを、\nSomaでほどく。"} delay={0.3} className="text-[24px] font-semibold leading-[1.5] tracking-[0.06em] text-slate-900 md:text-[34px]" />
+              <RvHeading as="h1" text={"からだの|こわばりを、\nSomaでほどく。"} delay={0.3} className="text-[24px] font-semibold leading-[1.5] tracking-[0.06em] [text-wrap:wrap] text-[#164246] md:text-[34px]" />
               <Rv as="p" type="fade" delay={0.4} className="mt-4 max-w-[560px] text-[14px] leading-[1.9] tracking-[0.06em] text-slate-600 md:mt-5 md:text-[16px]">
                 ストレス、眠り、肩・胸・腰の痛みに。
                 <br />
@@ -221,7 +221,7 @@ export default function ForYou() {
                 <BtnDot />従業員の自己負担 0円
               </p>
             </Rv>
-            <RvHeading as="h2" text="今日から、からだの|ケアを|はじめよう。" delay={0.06} className="mt-4 text-[28px] font-medium leading-[1.6] tracking-[0.08em] md:text-[40px]" />
+            <RvHeading as="h2" text="今日から、からだの|ケアをはじめよう。" delay={0.06} className="mt-4 [text-wrap:wrap] text-[28px] font-medium leading-[1.6] tracking-[0.08em] md:text-[40px]" />
             <Rv as="p" type="fade" delay={0.12} className="mx-auto mt-4 max-w-[560px] text-[15px] leading-[2.1] tracking-[0.08em] text-white/90 md:text-[17px]">
               Somaは、会社の福利厚生として使えるプログラムです。
               <br className="hidden md:block" />

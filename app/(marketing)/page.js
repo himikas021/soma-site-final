@@ -47,7 +47,7 @@ export default function Home() {
       >
         <div className="flex flex-wrap gap-4">
           {/* Same looks as the navbar buttons (components/buttons.js), hero-sized. */}
-          <Link href="/demo" className={`inline-flex h-14 px-8 text-[17px] ${BTN_PRIMARY}`}><BtnDot />デモを依頼</Link>
+          <Link href="/demo" className={`inline-flex h-14 px-8 text-[17px] ${BTN_PRIMARY}`}><BtnDot />お問合せ</Link>
           <Link href="/concept" className={`inline-flex h-14 bg-white/80 px-8 text-[17px] backdrop-blur ${BTN_OUTLINE}`}>ソマティック・ケアとは？</Link>
         </div>
       </Hero>

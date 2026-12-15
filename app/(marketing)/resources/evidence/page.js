@@ -50,7 +50,7 @@ function ResearchCard({ tag, t, s, href, img, x }) {
       </div>
       <div className="min-w-0 py-2 pr-2">
         <span className="inline-block rounded-[6px] px-2.5 py-0.5 text-[12px] font-semibold tracking-[0.14em] text-slate-700 ring-1 ring-slate-300">{tag}</span>
-        <p className="mt-3 text-[15px] font-semibold leading-[1.75] tracking-[0.05em] text-slate-900 transition-colors duration-300 group-hover:text-[#10bdd4]">{t}</p>
+        <p className="mt-3 text-[15px] font-semibold leading-[1.75] tracking-[0.05em] text-[#164246] transition-colors duration-300 group-hover:text-[#10bdd4]">{t}</p>
         <p className="mt-2 text-[12px] leading-[1.6] tracking-[0.04em] text-slate-400">{s}</p>
       </div>
     </Link>

@@ -1,6 +1,7 @@
 // Placeholder "screenshots" of the Soma app, drawn in HTML/CSS.
 // Swap any of these for a real <Image src="/app/xxx.png" /> when screenshots exist.
 import LazyVideo from "./LazyVideo";
+import { PHONE_BEZEL, PHONE_SCREEN } from "./PhoneFrame";
 
 export function PhoneTap() {
   // Real app prototype recording (public/videos/soma-sample.mp4, 540x1126 H.264, faststart).
@@ -8,8 +9,8 @@ export function PhoneTap() {
   // video is over-sized and offset to push that bezel outside this screen's rounded mask —
   // otherwise you'd see a phone inside a phone. (108% / 105.4% keep the video's exact aspect.)
   return (
-    <div className="w-[230px] rounded-[38px] bg-slate-900 p-3 shadow-2xl">
-      <div className="relative h-[440px] overflow-hidden rounded-[28px] bg-slate-900">
+    <div className={`w-[230px] rounded-[38px] p-3 ${PHONE_BEZEL}`}>
+      <div className={`relative h-[440px] overflow-hidden rounded-[28px] bg-slate-900 ${PHONE_SCREEN}`}>
         <LazyVideo
           className="absolute left-[-3.8%] top-[-2.5%] h-[105.4%] w-[108%] max-w-none object-cover"
           src="/videos/soma-sample.mp4"

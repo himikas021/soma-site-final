@@ -10,7 +10,7 @@ import Rv, { Chars } from "./Rv";
 // size="go" uses GO's how-to-use proportions (bigger title and eyebrow, longer rule).
 // Sub-heading looks from ABOUT SOMA (components/AboutSoma.js): Japanese title 20px bold / 0.1em,
 // with an optional English line in brand blue under it. Shared so every heading matches.
-export const SUBHEAD = "text-[18px] font-bold leading-[1.6] tracking-[0.1em] text-slate-900 md:text-[20px]";
+export const SUBHEAD = "text-[18px] font-bold leading-[1.6] tracking-[0.1em] text-[#164246] md:text-[20px]";
 export const SUBHEAD_EN = "text-[14px] font-bold tracking-[0.1em] text-soma-blue";
 
 // `as` sets the heading level (h2 by default; h1 when used as a page's main heading).
@@ -24,11 +24,11 @@ export default function SectionHeading({ eyebrow, title, accent, className = "",
     <div className={`px-5 md:px-10 lg:px-5 ${className}`}>
       <div className="relative flex items-center">
         <Rv type="line" aria-hidden className={`absolute right-full mr-3 h-px w-5 bg-gradient-to-r from-soma-teal to-soma-blue ${go ? "md:mr-5 md:w-[84px]" : "md:w-7"}`} />
-        <Rv as="p" type="fade" delay={0.1} className={`text-[14px] font-semibold tracking-[0.2em] text-slate-900 ${go ? "md:text-[18px]" : "md:text-[15px]"}`}>
+        <Rv as="p" type="fade" delay={0.1} className={`text-[14px] font-semibold tracking-[0.2em] text-[#164246] ${go ? "md:text-[18px]" : "md:text-[15px]"}`}>
           {eyebrow}
         </Rv>
       </div>
-      <H aria-label={label} className={`mt-3 font-bold tracking-[0.04em] text-slate-900 ${titleClassName ?? `text-[32px] leading-none ${go ? "md:mt-5 md:text-[88px]" : "md:mt-4 md:text-[56px]"}`}`}>
+      <H aria-label={label} className={`mt-3 font-bold tracking-[0.04em] text-[#164246] ${titleClassName ?? `text-[32px] leading-none ${go ? "md:mt-5 md:text-[88px]" : "md:mt-4 md:text-[56px]"}`}`}>
         <Rv as="span" type="chars" delay={0.2}>
           {/* nowrap: the title's spaces become no-break spaces, so it's one unit */}
           <Chars parts={[nowrap ? title.replace(/ /g, "\u00a0") : title, ...(accent ? [" ", accent.replace(/ /g, "\u00a0")] : [])]} />

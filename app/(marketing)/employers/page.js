@@ -68,7 +68,7 @@ export default function Employers() {
         sub="アプリとウェルカムキットで、はたらく一人ひとりに毎日3分の余白を。"
       >
         <div className="flex flex-wrap gap-4">
-          <Link href="/demo" className={`inline-flex h-14 px-8 text-[17px] ${BTN_PRIMARY}`}><BtnDot />法人向けデモを依頼</Link>
+          <Link href="/demo" className={`inline-flex h-14 px-8 text-[17px] ${BTN_PRIMARY}`}><BtnDot />お問合せ</Link>
         </div>
       </Hero>
 
@@ -80,7 +80,7 @@ export default function Employers() {
               <span aria-hidden className="h-2 w-2 rounded-full bg-[#1ECDCA]" />
               法定外福利厚生費として導入可能
             </p>
-            <RvHeading as="h2" text={"こころの健康は、\n会社の力になる。"} className="mt-6 text-[26px] font-semibold leading-[1.6] tracking-[0.08em] text-slate-900 md:text-[34px]" />
+            <RvHeading as="h2" text={"こころの健康は、\n会社の力になる。"} className="mt-6 text-[26px] font-semibold leading-[1.6] tracking-[0.08em] text-[#164246] md:text-[34px]" />
             <div className="mt-6 space-y-4 text-[15px] leading-[2.1] tracking-[0.06em] text-slate-600 md:text-[16px]">
               <p>
                 出社していても、こころやからだの不調で本来の力を発揮できない状態、プレゼンティーズム。目に見えにくいこの損失は、気づかないうちに組織の生産性を下げ、間接的なコストとして積み重なっていきます。
@@ -107,7 +107,7 @@ export default function Employers() {
           {BENEFITS.map((b, i) => (
             <div key={b.t} className="rounded-[24px] bg-white px-5 py-10 shadow-soft ring-1 ring-slate-900/[0.05] md:px-10 md:py-12">
               <p className="text-[13px] tracking-[0.2em] text-slate-400">0{i + 1}</p>
-              <h3 className="mt-3 text-[20px] font-semibold leading-[1.6] tracking-[0.08em] text-slate-900 md:text-[22px]">{b.t}</h3>
+              <h3 className="mt-3 text-[20px] font-semibold leading-[1.6] tracking-[0.08em] text-[#164246] md:text-[22px]">{b.t}</h3>
               <p className="mt-4 text-[15px] leading-[2.1] tracking-[0.06em] text-slate-600">{b.d}</p>
             </div>
           ))}
@@ -133,7 +133,7 @@ export default function Employers() {
                   />
                 </div>
                 <p className="mt-6 bg-gradient-to-r from-soma-teal to-soma-blue bg-clip-text text-[28px] font-light tracking-[0.06em] text-transparent">{s.n}</p>
-                <h3 className="mt-2 text-[18px] font-semibold leading-[1.6] tracking-[0.08em] text-slate-900 md:text-[20px]">{s.t}</h3>
+                <h3 className="mt-2 text-[18px] font-semibold leading-[1.6] tracking-[0.08em] text-[#164246] md:text-[20px]">{s.t}</h3>
                 <p className="mt-3 text-[15px] leading-[2.1] tracking-[0.06em] text-slate-600">{s.d}</p>
               </li>
             ))}
@@ -154,7 +154,7 @@ export default function Employers() {
           />
           <div>
             <p className="text-[13px] tracking-[0.2em] text-slate-400">PRIVACY &amp; ROI</p>
-            <RvHeading as="h2" text={"個人を守りながら、\n投資の効果を|見える化。"} className="mt-4 text-[26px] font-semibold leading-[1.6] tracking-[0.08em] text-slate-900 md:text-[30px]" />
+            <RvHeading as="h2" text={"個人を守りながら、\n投資の効果を|見える化。"} className="mt-4 text-[26px] font-semibold leading-[1.6] tracking-[0.08em] text-[#164246] md:text-[30px]" />
             <ul className="mt-6 space-y-4 text-[15px] leading-[2.1] tracking-[0.06em] text-slate-600">
               <li className="flex gap-3">
                 <span aria-hidden className="mt-[13px] h-1.5 w-1.5 flex-none rounded-full bg-[#1ECDCA]" />
@@ -169,7 +169,7 @@ export default function Employers() {
                 防ぐことができたプレゼンティーズム損失を金額で可視化。健康経営の報告にもご活用いただけます。
               </li>
             </ul>
-            <Link href="/demo" className={`mt-10 inline-flex h-14 px-8 text-[16px] ${BTN_PRIMARY}`}><BtnDot />法人向けデモを依頼</Link>
+            <Link href="/demo" className={`mt-10 inline-flex h-14 px-8 text-[16px] ${BTN_PRIMARY}`}><BtnDot />お問合せ</Link>
           </div>
         </div>
       </section>

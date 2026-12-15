@@ -426,3 +426,9 @@ html { scroll-behavior: smooth; }
 }
 .rv-chars-load .ch { animation: ch-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--d, 0s) + var(--t, 0s)); transition: none; }
 @media (prefers-reduced-motion: reduce) { .rv-chars-load .ch { animation: none; opacity: 1; transform: none; } }
+
+/* ---------- アプリ page (app/(marketing)/app) ---------- */
+/* Hero stickers bob gently around the phone. */
+.app-bob { animation: appBob 5s ease-in-out infinite; }
+@keyframes appBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .app-bob { animation: none; } }

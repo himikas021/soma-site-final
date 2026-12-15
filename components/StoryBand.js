@@ -33,7 +33,7 @@ export default function StoryBand() {
                 <RvHeading
                   as="h2"
                   parts={["休むことに、許可は|いらない。", { text: "毎日5分、からだを|動かすだけ。ソマは、はたらく人が|自分を|いたわる時間を、会社と|いっしょに|届けます。", className: "text-[#6b7f99]" }]}
-                  className="text-[24px] font-normal leading-[1.6] tracking-[0.06em] text-slate-900 md:text-[30px]"
+                  className="text-[24px] font-normal leading-[1.6] tracking-[0.06em] text-[#164246] md:text-[30px]"
                 />
                 <Link
                   href="/concept"

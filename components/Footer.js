@@ -24,12 +24,13 @@ const COLS = [
       { href: "/features", label: "使い方" },
       { href: "/for-you", label: "従業員の皆さまへ" },
       { href: "/employers", label: "企業・人事ご担当者さまへ" },
+      { href: "/app", label: "Somaアプリ" },
     ],
   },
   {
     title: "サポート",
     links: [
-      { href: "/demo", label: "デモを依頼" },
+      { href: "/demo", label: "お問合せ" },
       { href: "/login", label: "管理者ログイン" },
       { href: "/resources/evidence", label: "研究" },
       { href: "/resources/news", label: "お知らせ" },
@@ -112,19 +113,8 @@ export default function Footer() {
             ))}
           </nav>
 
-          {/* Action boxes (EHONICA's order / contact boxes) */}
+          {/* Action box */}
           <div className="flex flex-col gap-4 md:col-span-4">
-            <Link
-              href="/demo"
-              className="flex items-center gap-3 rounded-[14px] px-5 py-4 group ring-1 ring-white/60 transition-colors duration-300 hover:bg-white hover:text-[#1ECDCA] hover:ring-white hover:[text-shadow:none]"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <rect x="3" y="4" width="18" height="17" rx="2.5" />
-                <path d="M3 9h18M8 2v4M16 2v4" />
-              </svg>
-              <span className="text-[14px] font-semibold tracking-[0.08em]">デモを依頼</span>
-              <span className="ml-auto text-[11px] tracking-[0.12em] text-white/70 transition-colors duration-300 group-hover:text-[#1ECDCA]/70">Demo</span>
-            </Link>
             <Link
               href="/demo"
               className="flex items-center gap-3 rounded-[14px] px-5 py-4 group ring-1 ring-white/60 transition-colors duration-300 hover:bg-white hover:text-[#1ECDCA] hover:ring-white hover:[text-shadow:none]"
@@ -133,7 +123,7 @@ export default function Footer() {
                 <rect x="3" y="5" width="18" height="14" rx="2.5" />
                 <path d="m4 7 8 6 8-6" />
               </svg>
-              <span className="text-[14px] font-semibold tracking-[0.08em]">お問い合わせ</span>
+              <span className="text-[14px] font-semibold tracking-[0.08em]">お問合せ</span>
               <span className="ml-auto text-[11px] tracking-[0.12em] text-white/70 transition-colors duration-300 group-hover:text-[#1ECDCA]/70">Contact</span>
             </Link>
           </div>

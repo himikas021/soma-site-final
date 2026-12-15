@@ -75,7 +75,7 @@ function PickupCard({ en, date, t, img, fit, pos }) {
           <span className="inline-block rounded-[6px] px-2.5 py-0.5 text-[12px] font-semibold tracking-[0.14em] text-slate-700 ring-1 ring-slate-300">{en}</span>
           <time className="text-[12px] tracking-[0.08em] text-slate-400">{date}</time>
         </div>
-        <p className="mt-3 text-[15px] font-semibold leading-[1.75] tracking-[0.05em] text-slate-900">{t}</p>
+        <p className="mt-3 text-[15px] font-semibold leading-[1.75] tracking-[0.05em] text-[#164246]">{t}</p>
       </div>
     </article>
   );
@@ -113,7 +113,7 @@ export default function News() {
                     <time className="text-[13px] tracking-[0.08em] text-slate-500">{n.date}</time>
                     <span className="rounded-full bg-soma-mist px-3 py-0.5 text-[12px] font-semibold tracking-[0.08em] text-[#10bdd4] ring-1 ring-[#1ECDCA]/30">{n.tag}</span>
                   </div>
-                  <h2 className="mt-4 text-[18px] font-semibold leading-[1.7] tracking-[0.06em] text-slate-900">{n.t}</h2>
+                  <h2 className="mt-4 text-[18px] font-semibold leading-[1.7] tracking-[0.06em] text-[#164246]">{n.t}</h2>
                   <p className="mt-3 text-[14px] leading-[2] tracking-[0.04em] text-slate-600">{n.d}</p>
                   <div className="mt-auto flex justify-center pt-8">
                     <span className="inline-flex h-12 items-center rounded-full px-7 text-[14px] font-semibold tracking-[0.06em] text-slate-700 ring-1 ring-slate-300">

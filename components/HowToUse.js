@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Rv, { Lines } from "./Rv";
 import SectionHeading from "./SectionHeading";
+import { PHONE_BEZEL, PHONE_SCREEN } from "./PhoneFrame";
 import Placeholder from "./Placeholder";
 import MeshGradient from "./MeshGradient";
 
@@ -92,11 +93,11 @@ function Phone({ label, n, img }) {
       <div className="absolute -left-[56px] -top-[64px] z-0 md:-left-[72px] md:-top-[72px]">
         <StepCircle n={n} />
       </div>
-      <Rv type="fade" delay={0.1} className="relative z-20 rounded-[36px] bg-[#2E3236] p-[10px] shadow-[0_24px_60px_-24px_rgba(31,42,55,0.45)] ring-1 ring-black/20">
+      <Rv type="fade" delay={0.1} className={`relative z-20 rounded-[36px] p-[10px] ${PHONE_BEZEL}`}>
         <div aria-hidden className="mx-auto mb-2 mt-1 h-[4px] w-[44px] rounded-full bg-white/25" />
         {img ? (
           // App screenshot, cropped to the phone's screen from the top (status bar stays visible).
-          <div className="relative aspect-[9/19.5] overflow-hidden rounded-[26px] bg-[#F4FCFC]">
+          <div className={`relative aspect-[9/19.5] overflow-hidden rounded-[26px] bg-[#F4FCFC] ${PHONE_SCREEN}`}>
             <Image src={img} alt={label} fill sizes="248px" className="object-cover object-top" />
           </div>
         ) : (
@@ -110,7 +111,7 @@ function Phone({ label, n, img }) {
 function Copy({ s }) {
   return (
     <div>
-      <Rv as="h3" type="fade" className="text-[18px] font-medium tracking-[0.15em] text-slate-900 md:text-[20px]">
+      <Rv as="h3" type="fade" className="text-[18px] font-medium tracking-[0.15em] text-[#164246] md:text-[20px]">
         {s.title}
       </Rv>
       <Rv as="p" type="lines" delay={0.1} className="mt-6 text-[15px] leading-[2] tracking-[0.1em] text-slate-700 md:mt-8 md:text-[16px] [&_.ln+.ln]:mt-4">
@@ -118,7 +119,7 @@ function Copy({ s }) {
       </Rv>
       {s.extra && (
         <Rv type="fade" delay={0.2} className="mt-8 rounded-[16px] bg-soma-mist px-6 py-6 md:px-7">
-          <p className="text-[15px] font-semibold tracking-[0.08em] text-slate-900 md:text-[16px]">{s.extra.title}</p>
+          <p className="text-[15px] font-semibold tracking-[0.08em] text-[#164246] md:text-[16px]">{s.extra.title}</p>
           <p className="mt-3 text-[13px] leading-[1.8] tracking-[0.06em] text-slate-600">{s.extra.text}</p>
           {s.extra.chips && (
           <div className="mt-4 flex flex-wrap gap-2">

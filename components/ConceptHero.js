@@ -52,20 +52,6 @@ export default function ConceptHero() {
         />
       </Rv>
 
-      {/* Desktop: solid gradient across the very top (behind the header), fading into the diamond,
-          so no white shows along the top edge or corners */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 hidden h-[360px] md:block"
-        style={{
-          // No brand-blue stop here: teal -> sky on the left, fading out to white toward the right,
-          // so the top-right corner stays white and the diamond's edge reads clearly.
-          background: "linear-gradient(90deg,#1FA9B3 0%,#2BB8BF 28%,#3FB0D9 50%,rgba(63,176,217,0) 78%)",
-          WebkitMaskImage: "linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%)",
-          maskImage: "linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%)",
-        }}
-      />
-
       {/* Phones: rounded gradient band behind all of the copy, flush with the top */}
       <div aria-hidden className="absolute inset-x-0 -top-6 rounded-b-[64px] md:hidden" style={{ background: MAIN, bottom: "calc((100vw - 24px) * 0.536 + 48px)" }} />
 

@@ -107,7 +107,7 @@ function Item({ item, idx, open, onToggle }) {
           className="group flex w-full items-start gap-4 py-6 text-left md:gap-8 md:py-7"
         >
           <span className="w-6 shrink-0 pt-[5px] font-mono text-[11px] tracking-[0.04em] text-slate-400 md:pt-[8px] md:text-[12px]">{n}</span>
-          <span className="min-w-0 flex-1 text-[16px] font-medium leading-[1.6] tracking-[0.04em] text-slate-900 [text-wrap:pretty] transition-colors group-hover:text-[#0fa9a6] md:text-[20px]">
+          <span className="min-w-0 flex-1 text-[16px] font-medium leading-[1.6] tracking-[0.04em] text-[#164246] [text-wrap:pretty] transition-colors group-hover:text-[#0fa9a6] md:text-[20px]">
             {item.q}
           </span>
           <PlusX open={open} />
@@ -159,7 +159,7 @@ export default function Faq({
         <div className="flex flex-col gap-10 md:flex-row md:gap-16">
           <div className="md:w-[34%] md:shrink-0">
             <div className="md:sticky md:top-32">
-              <RvHeading as="h2" text={title} className="text-[40px] font-bold leading-[1.15] tracking-[-0.01em] text-slate-900 md:text-[56px]" />
+              <RvHeading as="h2" text={title} className="text-[40px] font-bold leading-[1.15] tracking-[-0.01em] text-[#164246] md:text-[56px]" />
               <p className="mt-6 max-w-[340px] text-[15px] leading-[1.9] tracking-[0.06em] text-slate-500 md:text-[17px]">{intro}</p>
             </div>
           </div>

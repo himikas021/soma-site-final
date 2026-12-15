@@ -93,7 +93,7 @@ export default function ConceptPillars() {
         <Rv as="p" type="fade" className="text-[14px] font-semibold tracking-[0.2em] text-slate-500 md:text-[15px]">
           Somaのコンセプト
         </Rv>
-        <h2 aria-label="CONCEPT" className="mt-4 text-[40px] font-bold leading-none tracking-[0.06em] text-slate-900 md:text-[64px]">
+        <h2 aria-label="CONCEPT" className="mt-4 text-[40px] font-bold leading-none tracking-[0.06em] text-[#164246] md:text-[64px]">
           <Rv as="span" type="chars" delay={0.1}>
             <Chars text="CONCEPT" />
           </Rv>
@@ -111,7 +111,7 @@ export default function ConceptPillars() {
             <article className="concept-card group flex h-full flex-col items-center rounded-[24px] bg-white px-5 py-10 text-center shadow-soft ring-1 ring-slate-900/[0.05] md:px-10 md:py-12">
               {p.icon}
               {/* Title centred, English label centred below it */}
-              <h3 className="mt-8 text-[26px] font-bold tracking-[0.1em] text-slate-900">{p.title}</h3>
+              <h3 className="mt-8 text-[26px] font-bold tracking-[0.1em] text-[#164246]">{p.title}</h3>
               <p className="mt-1 text-[13px] font-semibold tracking-[0.16em] text-soma-blue">{p.en}</p>
               <span aria-hidden className="mt-5 block h-[2px] w-12 rounded-full bg-[#1ECDCA]" />
               <p className="mt-6 text-[15px] leading-[2] tracking-[0.06em] text-slate-600">{p.body}</p>
